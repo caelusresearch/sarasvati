@@ -12,6 +12,8 @@ Sharada-specific changes (decided by the user, 2026-12-10):
 - ಸ + Shift+X gives ಸಕ್ಷ, as स + Shift+X gives सक्ष in Bharati. (Bharati's Shift+X action has an
   entry giving ऽ for "Dead Key State 0", but no key leads to that state, so it never fires.)
 - । and ॥ stay as they are: Unicode has no Kannada dandas; Kannada uses U+0964/U+0965.
+- Punctuation (decided by the user, 2026-12-10): . types a full stop (। in Bharati),
+  \ types । (\ in Bharati), and Shift+\ types ॥ as in Bharati.
 - Extra Kannada characters on Shift+Option (Shift+AltGr on Windows), added here because
   Bharati has no partner for them (decided by the user, 2026-12-10):
     Shift+Option+R  ಱ  (behaves like ರ: takes vowel signs, ೃ, …)
@@ -79,6 +81,7 @@ def main(src, dst):
 
     # 4. Sharada-only keys.
     text = add_extra_keys(text)
+    text = set_punctuation(text)
 
     left = sorted({c for c in text if 0x0900 <= ord(c) <= 0x097F and ord(c) not in KEEP})
     if left:
@@ -183,6 +186,17 @@ def add_extra_keys(text):
     # maxout must cover the longest output.
     longest = max(len(html.unescape(v)) for v in re.findall(r'(?:output)="([^"]*)"', text))
     return re.sub(r'maxout="\d+"', f'maxout="{longest}"', text, count=1)
+
+
+def set_punctuation(text):
+    """Full stop on ., danda on \\ (map 0, no modifiers). Shift+\\ is already ॥."""
+    for code, old, new in ((47, "।", "."), (42, "\\", "।")):
+        a, b = keymap_span(text, 0)
+        tag = f'<key code="{code}" output="{old}"/>'
+        if text[a:b].count(tag) != 1:
+            sys.exit(f"key {code} in Bharati no longer types {old}")
+        text = text[:a] + text[a:b].replace(tag, f'<key code="{code}" output="{new}"/>') + text[b:]
+    return text
 
 
 def keymap_span(text, index):
