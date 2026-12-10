@@ -1,11 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.1 (2026-12-10)
+
+### Keyboards
 
 - Both: ₹ on Shift+Option+4 (Shift+AltGr+4 on Windows).
 - Sharada: ಱ (Shift+Option+R) and ೞ (Shift+Option+L), which behave like ರ and ಳ; the nukta ಼
   (Shift+Option+.), after which vowel signs still attach; ZWNJ (Shift+Option+N) and ZWJ
   (Shift+Option+J).
+- Sharada: . types a full stop, \ types the danda । and Shift+\ the double danda ॥ (in
+  Bharati, . types । as before).
+
+### Font
+
+- First preview of **Sarasvati Kannada** (version 0.001): a Kannada typeface based on Noto
+  Serif Kannada, with Latin from Noto Serif, in nine weights. See font/README.md.
 
 ## 1.0 (2026-12-10)
 
