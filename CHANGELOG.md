@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Both: ₹ on Shift+Option+4 (Shift+AltGr+4 on Windows).
+- Sharada: ಱ (Shift+Option+R) and ೞ (Shift+Option+L), which behave like ರ and ಳ; the nukta ಼
+  (Shift+Option+.), after which vowel signs still attach; ZWNJ (Shift+Option+N) and ZWJ
+  (Shift+Option+J).
+
 ## 1.0 (2026-12-10)
 
 First release of Bharati and Sharada for macOS and Windows.

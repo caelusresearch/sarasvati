@@ -21,6 +21,7 @@ Bharati. One set of typing habits serves both scripts.
   type the long ಏ/ೇ and ಓ/ೋ. Shift+L types ಳ.
 - **Native digits.** The number row types Devanagari or Kannada digits; with Option (AltGr
   on Windows) it types ASCII digits.
+- **Rupee sign.** Shift+Option+4 (Shift+AltGr+4 on Windows) types ₹ in both layouts.
 - **The same behaviour on Mac and Windows**, checked by automated tests (see
   [How it works](docs/how-it-works.md)).
 
@@ -48,8 +49,9 @@ uninstall it first in **Keyman Configuration**.
 
 ### Differences on Windows
 
-- **Option on the Mac is AltGr (right Alt) on Windows.** In both layouts it types the ASCII
-  digits 0–9 on the number row.
+- **Option on the Mac is AltGr (right Alt) on Windows.** In both layouts Option types the
+  ASCII digits 0–9 on the number row, and Shift+Option the extra characters (₹, and in
+  Sharada ಱ ೞ ಼ ZWNJ ZWJ).
 - **You see the consonant immediately.** The Mac holds back the consonant until the next key;
   Keyman shows it at once and turns it into consonant + vowel sign when you press the vowel.
 - **Backspace** deletes one character, not a whole cluster: backspacing क्ष leaves क्.
@@ -68,6 +70,16 @@ Devanagari danda signs. The differences:
 | O | ओ / ो | ಒ / ೊ (short o) |
 | Shift + O | ओ / ो | ಓ / ೋ (long o) |
 | Shift + L | ळ | ಳ |
+
+Sharada also has these on **Shift+Option** (Shift+AltGr on Windows):
+
+| Keys | Types | Notes |
+| --- | --- | --- |
+| Shift+Option+R | ಱ | Behaves like ರ: takes vowel signs (ಱಾ) and the halant |
+| Shift+Option+L | ೞ | Behaves like ಳ |
+| Shift+Option+. | ಼ nukta | After a consonant, vowel signs still attach: ಜ಼ಾ |
+| Shift+Option+N | ZWNJ | Stops a conjunct: ಕ್‌ಷ |
+| Shift+Option+J | ZWJ | Joiner, for alternative forms such as ರ‍್ |
 
 ## Building
 
