@@ -1,10 +1,21 @@
-# Sharada layout
+MIT License
 
-Sharada is the Kannada counterpart of the Bharati layout: the same keys, with each Devanagari
-letter replaced by its Kannada partner. It is generated from `bharati.keylayout` by
-`scripts/bharati_to_sharada.py`, and is the work of Bharati's author.
+Copyright (c) 2026 Caelus Research
 
-Kannada-specific keys: E and O type the short vowels ಎ/ೆ and ಒ/ೊ, Shift+E and Shift+O the long
-ಏ/ೇ and ಓ/ೋ, and Shift+L types ಳ.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Licence terms are the same as Bharati's (to be filled in by the author).
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

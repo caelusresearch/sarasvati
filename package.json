@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "Bharati (Devanagari) and Sharada (Kannada) keyboard layouts for macOS and Windows",
+  "author": "Vivekanand Pujar (Caelus Research)",
+  "license": "MIT",
   "scripts": {
     "build": "./build.sh",
     "test": "python3 tests/verify.py layouts/bharati.keylayout build/sharada.keylayout",

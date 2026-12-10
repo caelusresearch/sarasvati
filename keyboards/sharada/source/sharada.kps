@@ -12,8 +12,9 @@
   </Options>
   <Info>
     <Name URL="">Sharada</Name>
-    <Copyright URL="">Derived from the Bharati layout by the same author.</Copyright>
-    <Author URL="">Author of Bharati</Author>
+    <Copyright URL="">© 2026 Caelus Research</Copyright>
+    <Author URL="mailto:opensource@caelusresearch.io">Vivekanand Pujar, Caelus Research</Author>
+    <WebSite URL="https://caelusresearch.io/">caelusresearch.io</WebSite>
     <Description URL="">Sharada Kannada layout: Bharati's key arrangement with Kannada letters, generated from bharati.keylayout.</Description>
   </Info>
   <Files>

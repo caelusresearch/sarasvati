@@ -23,11 +23,12 @@ python3 scripts/bharati_to_sharada.py layouts/bharati.keylayout "$BUILD/sharada.
 echo "==> Generating Keyman sources"
 python3 scripts/to_keyman.py layouts/bharati.keylayout bharati \
   keyboards/bharati/source/bharati.kmn keyboards/bharati/source/bharati.kvks \
-  "Bharati" "Nirmala UI" "Bharati Devanagari layout. Generated from layouts/bharati.keylayout."
+  "Bharati" "Nirmala UI" "Bharati Devanagari layout. Generated from layouts/bharati.keylayout." \
+  "© 2026 Caelus Research"
 python3 scripts/to_keyman.py "$BUILD/sharada.keylayout" sharada \
   keyboards/sharada/source/sharada.kmn keyboards/sharada/source/sharada.kvks \
   "Sharada" "Nirmala UI" "Sharada Kannada layout. Generated from layouts/bharati.keylayout." \
-  "Derived from the Bharati layout by the same author."
+  "© 2026 Caelus Research"
 
 echo "==> Drawing icons"
 iconbin="$BUILD/icon"

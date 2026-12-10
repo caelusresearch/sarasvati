@@ -1,6 +1,6 @@
-The MIT License (MIT)
+MIT License
 
-© 2026 bharati
+Copyright (c) 2026 Caelus Research
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

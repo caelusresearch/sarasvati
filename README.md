@@ -1,6 +1,7 @@
 # Bharati and Sharada
 
 Keyboard layouts for **Devanagari** (Bharati) and **Kannada** (Sharada), for macOS and Windows.
+Made by Vivekanand Pujar and published by [Caelus Research](https://caelusresearch.io/).
 
 Sharada is generated from Bharati: every key types the Kannada partner of what it types in
 Bharati. One set of typing habits serves both scripts.
@@ -123,6 +124,13 @@ regenerated from it; don't edit the generated files. Kannada-only differences li
 Bharati began as **Chintamani**, a Devanagari layout for macOS made in Ukelele. See the
 [changelog](CHANGELOG.md).
 
+## Suggestions and contributions
+
+Suggestions are very welcome. If something is missing, awkward or wrong, please open an issue.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
-To be decided by the author.
+[MIT](LICENSE) © 2026 Caelus Research. You may use, change and share these keyboards for any
+purpose, including commercial ones, as long as the copyright and licence notice comes with
+them. They are provided as is, without warranty of any kind.

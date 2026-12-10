@@ -12,8 +12,9 @@
   </Options>
   <Info>
     <Name URL="">Bharati</Name>
-    <Copyright URL="">© bharati</Copyright>
-    <Author URL="">bharati</Author>
+    <Copyright URL="">© 2026 Caelus Research</Copyright>
+    <Author URL="mailto:opensource@caelusresearch.io">Vivekanand Pujar, Caelus Research</Author>
+    <WebSite URL="https://caelusresearch.io/">caelusresearch.io</WebSite>
     <Description URL="">Bharati Devanagari layout, ported from the macOS keylayout.</Description>
   </Info>
   <Files>
