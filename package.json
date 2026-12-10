@@ -1,0 +1,15 @@
+{
+  "name": "bharati-sharada-keyboards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bharati (Devanagari) and Sharada (Kannada) keyboard layouts for macOS and Windows",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "python3 tests/verify.py layouts/bharati.keylayout build/sharada.keylayout",
+    "build:web": "scripts/build-web.sh",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@keymanapp/kmc": "^18.0.255"
+  }
+}

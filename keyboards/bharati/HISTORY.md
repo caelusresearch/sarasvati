@@ -1,6 +1,6 @@
 Bharati Change History
 ====================
 
-1.0 (2026-12-09)
+1.0 (2026-12-10)
 ----------------
-* Created by bharati
+* First release. See CHANGELOG.md at the top of the repository.

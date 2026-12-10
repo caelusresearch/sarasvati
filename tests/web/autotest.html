@@ -27,7 +27,7 @@ function press(el, [keyCode, code, shift, caps, ralt]) {
 }
 window.runTests = async function (kid, lang) {
   await keyman.setActiveKeyboard(kid, lang);
-  const tests = (await (await fetch('build/tests.json?v=' + Date.now())).json())[kid];
+  const tests = (await (await fetch('/build/web/tests.json?v=' + Date.now())).json())[kid];
   const el = document.getElementById('t');
   el.focus();
   const fails = [];
@@ -46,8 +46,8 @@ window.runTests = async function (kid, lang) {
 (async () => {
   await keyman.init({ attachType: 'auto' });
   await keyman.addKeyboards(
-    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: './build/bharati.js?v=' + Date.now() },
-    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: './build/sharada.js?v=' + Date.now() });
+    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: '/build/web/bharati.js?v=' + Date.now() },
+    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: '/build/web/sharada.js?v=' + Date.now() });
   window.ready = true;
   document.getElementById('log').textContent = 'ready';
 })();

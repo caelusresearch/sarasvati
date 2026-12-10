@@ -1,6 +1,6 @@
 Sharada Change History
 ====================
 
-1.0 (2026-12-09)
+1.0 (2026-12-10)
 ----------------
-* Created by sharada
+* First release. See CHANGELOG.md at the top of the repository.

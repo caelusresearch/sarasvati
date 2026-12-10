@@ -1,13 +1,9 @@
 Bharati keyboard
-==============
+================
 
 Description
 -----------
-Bharati Devanagari layout, ported from the macOS keylayout.
-
-Links
------
-Keyboard Homepage: https://keyman.com/keyboards/bharati
+Bharati Devanagari layout (formerly Chintamani), ported from the macOS keyboard layout. Consonant keys followed by a vowel key give consonant + vowel sign.
 
 Copyright
 ---------

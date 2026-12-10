@@ -1,48 +1,65 @@
-# Bharati and Sharada keyboards for Mac and Windows
+# Bharati and Sharada
 
-**Bharati** (Devanagari; formerly Chintamani) and **Sharada** (Kannada), both by the same
-author. Sharada is Bharati's key arrangement with Kannada letters, generated from
-`bharati.keylayout`, so one set of typing habits serves both scripts. Both are native macOS
-keyboard layouts, ported to [Keyman](https://keyman.com) for Windows 11.
+Keyboard layouts for **Devanagari** (Bharati) and **Kannada** (Sharada), for macOS and Windows.
 
-## Install on macOS
+Sharada is generated from Bharati: every key types the Kannada partner of what it types in
+Bharati. One set of typing habits serves both scripts.
+
+| | Bharati | Sharada |
+| --- | --- | --- |
+| Script | Devanagari (Sanskrit, Hindi, Marathi, …) | Kannada |
+| macOS | native keyboard layout | native keyboard layout |
+| Windows | [Keyman](https://keyman.com) keyboard | [Keyman](https://keyman.com) keyboard |
+
+## Features
+
+- **Consonant + vowel typing.** Type a consonant, then a vowel key, and the vowel attaches as
+  a sign: क then आ gives का; ಕ then ಆ gives ಕಾ.
+- **Sanskrit-ready.** Avagraha (ऽ, ಽ) on Shift+`` ` ``; danda and double danda (। ॥);
+  vocalic ऋ and ॠ; क्ष on a single key (Shift+X).
+- **Kannada short and long vowels.** E and O type the short ಎ/ೆ and ಒ/ೊ; Shift+E and Shift+O
+  type the long ಏ/ೇ and ಓ/ೋ. Shift+L types ಳ.
+- **Native digits.** The number row types Devanagari or Kannada digits; with Option (AltGr
+  on Windows) it types ASCII digits.
+- **The same behaviour on Mac and Windows**, checked by automated tests (see
+  [How it works](docs/how-it-works.md)).
+
+## Installing
+
+Built packages are in `dist/` after running the build (see [Building](#building)).
+
+### macOS
 
 1. Copy `dist/mac/Bharati.bundle` and `dist/mac/Sharada.bundle` into
-   `~/Library/Keyboard Layouts/` (in Finder: Go ▸ Go to Folder…).
+   `~/Library/Keyboard Layouts/` (in Finder: **Go ▸ Go to Folder…**).
 2. Log out and back in.
-3. Open **System Settings ▸ Keyboard ▸ Text Input ▸ Edit… ▸ +**. Bharati is listed
-   under Sanskrit and Sharada under Kannada. Add them.
+3. Open **System Settings ▸ Keyboard ▸ Text Input ▸ Edit… ▸ +**. Bharati is listed under
+   Sanskrit and Sharada under Kannada.
 
-
-## Install on Windows 11
+### Windows 10 and 11
 
 1. Install **Keyman for Windows** (free) from <https://keyman.com/windows/>.
-2. Copy `dist/bharati.kmp` and `dist/sharada.kmp` to the laptop.
-3. Double-click each `.kmp` and choose **Install**. Keyman adds the matching
-   Windows language (Sanskrit/Hindi/Marathi for Bharati, Kannada for Sharada).
-4. Switch keyboards with **Win + Space**, or from the Keyman icon in the system tray.
+2. Double-click `dist/bharati.kmp` and `dist/sharada.kmp`, and choose **Install**.
+3. Switch keyboards with **Win + Space**, or from the Keyman icon in the system tray.
+   The tray menu also has an on-screen keyboard.
 
-The Keyman tray menu has an **On-Screen Keyboard** that shows the base and Shift layers.
+To update, install the new `.kmp`. If Keyman doesn't offer to replace the old version,
+uninstall it first in **Keyman Configuration**.
 
-## How it behaves compared with the Mac
+### Differences on Windows
 
-* **Same keys, same results.** Every key, Shift, Caps Lock and Option layer is
-  carried over, including the consonant + vowel-key → consonant + matra sequences
-  and the avagraha (ऽ, Shift + `).
-* **Option becomes AltGr** (the right Alt key). In Sharada, AltGr types English
-  letters, as Option does on the Mac. In Bharati, AltGr types nothing, as on the Mac.
-* **You see the consonant immediately.** The Mac holds स back until the next key;
-  Keyman shows स straight away and turns it into सा when you press the vowel key.
-* **Backspace** deletes one character, not a whole cluster: backspacing क्ष leaves क्.
-* Ctrl and Win shortcuts are not touched.
-* Bharati with Shift and Caps Lock both on: the Mac layout defines nothing
-  there, so Windows types plain English letters.
+- **Option on the Mac is AltGr (right Alt) on Windows.** In both layouts it types the ASCII
+  digits 0–9 on the number row.
+- **You see the consonant immediately.** The Mac holds back the consonant until the next key;
+  Keyman shows it at once and turns it into consonant + vowel sign when you press the vowel.
+- **Backspace** deletes one character, not a whole cluster: backspacing क्ष leaves क्.
+- With **Shift and Caps Lock** both on, the Mac types nothing; Windows types English letters.
 
 ## Sharada compared with Bharati
 
-Sharada types the Kannada partner of whatever Bharati types on the same key (ಕ for क, ಾ for
-ा, Kannada digits for Devanagari digits, ಽ for ऽ). । and ॥ are the same in both, as
-Kannada uses the Devanagari danda signs. Kannada-only differences:
+Sharada types the Kannada partner of each Devanagari character (ಕ for क, ಾ for ा, Kannada
+digits for Devanagari digits, ಽ for ऽ). । and ॥ are the same in both, because Kannada uses the
+Devanagari danda signs. The differences:
 
 | Key | Bharati | Sharada |
 | --- | --- | --- |
@@ -52,47 +69,48 @@ Kannada uses the Devanagari danda signs. Kannada-only differences:
 | Shift + O | ओ / ो | ಓ / ೋ (long o) |
 | Shift + L | ळ | ಳ |
 
-`sharada.keylayout` is generated by `converter/bharati_to_sharada.py` on every build; change
-Bharati (or that script) rather than editing it.
+## Building
 
-## Rebuilding
-
-The `.kmn` sources are generated; edit the `.keylayout` files (for example in
-Ukelele) and rebuild rather than editing the generated files.
+Requirements: macOS with the Xcode command-line tools (`swiftc`, `iconutil`), Python 3, and
+Node.js. The fonts used for the icons (Tiro Devanagari Sanskrit, Noto Sans Kannada) must be
+installed.
 
 ```bash
-cd tools && npm install && cd ..
-./build.sh
+npm install        # installs the Keyman compiler (kmc) locally
+npm run build      # or ./build.sh: builds everything into dist/
+npm test           # checks that the Windows keyboards behave like the Mac layouts
 ```
 
-`build.sh` regenerates `keyboards/*/source/*.kmn` and `*.kvks` from the
-keylayouts, compiles them with the Keyman compiler (`kmc`), and copies the
-packages to `dist/`.
+The build never sends data to keyman.com (`kmc --no-error-reporting`).
 
-To check that the Keyman rules match the Mac layouts:
+To change a layout, edit `layouts/bharati.keylayout` (for example in
+[Ukelele](https://software.sil.org/ukelele/)) and rebuild. Sharada and the Keyman sources are
+regenerated from it; don't edit the generated files. Kannada-only differences live in
+`scripts/bharati_to_sharada.py`.
 
-```bash
-cd converter && python3 verify.py ../bharati.keylayout ../sharada.keylayout
-```
+## Project structure
 
-It types 20,000 random key sequences per layout through a simulation of the
-macOS layout and a simulation of the generated Keyman rules, and compares the text.
-
-## Layout
-
-| Path | What it is |
+| Path | Contents |
 | --- | --- |
-| `converter/keylayout.py` | Parses `.keylayout` files and simulates macOS dead-key behaviour |
-| `converter/to_keyman.py` | Generates the Keyman `.kmn` rules and the on-screen keyboard (`.kvks`) |
-| `converter/verify.py` | Compares macOS and Keyman behaviour on random key sequences |
-| `keyboards/<id>/` | Keyman projects (package metadata, icon, generated sources) |
-| `dist/` | Built Keyman `.kmp` packages (Windows) |
-| `dist/mac/` | Built macOS keyboard-layout bundles |
-| `converter/mac_bundle.sh` | Packages a `.keylayout` and icon as a macOS bundle |
-| `tools/` | Local install of the Keyman compiler |
-| `webtest/` | Browser test pages running the keyboards in KeymanWeb (`build-web.sh`, then serve the folder) |
+| `layouts/bharati.keylayout` | The Bharati layout: the single source for both keyboards |
+| `scripts/bharati_to_sharada.py` | Generates the Sharada layout from Bharati |
+| `scripts/keylayout.py` | Reads `.keylayout` files and simulates macOS typing |
+| `scripts/to_keyman.py` | Converts a layout into Keyman source (`.kmn`) and on-screen keyboard (`.kvks`) |
+| `scripts/icon.swift` | Draws the icons for macOS (`.icns`) and Windows (`.ico`) |
+| `scripts/mac_bundle.sh` | Packages a layout as a macOS keyboard-layout bundle |
+| `scripts/build-web.sh` | Builds the keyboards for KeymanWeb, for browser testing |
+| `keyboards/` | Keyman projects: package metadata, readme and welcome pages |
+| `tests/verify.py` | Compares Mac and Keyman behaviour on random key sequences |
+| `tests/web/` | Browser tests running the keyboards in the real KeymanWeb engine |
+| `docs/` | [How it works](docs/how-it-works.md) and [macOS notes](docs/macos-notes.md) |
+| `archive/chintamani/` | Bharati's predecessor, Chintamani, kept for history |
+| `build/`, `dist/` | Build output (not in version control) |
 
-## Notes
+## History
 
-* `keyboards/bharati/LICENSE.md` and both packages' author and copyright
-  fields are placeholders. Fill them in with your own details.
+Bharati began as **Chintamani**, a Devanagari layout for macOS made in Ukelele. See the
+[changelog](CHANGELOG.md).
+
+## Licence
+
+To be decided by the author.

@@ -17,7 +17,7 @@ rm -rf "$bundle"
 mkdir -p "$bundle/Contents/Resources/en.lproj"
 cp "$layout" "$bundle/Contents/Resources/$name.keylayout"
 here=$(cd "$(dirname "$0")" && pwd)
-iconbin="$here/../tools/build/icon"
+iconbin="$here/../build/icon"
 if [[ ! -x "$iconbin" || "$here/icon.swift" -nt "$iconbin" ]]; then
   mkdir -p "$(dirname "$iconbin")"
   swiftc -O -o "$iconbin" "$here/icon.swift"
@@ -37,9 +37,9 @@ cat > "$bundle/Contents/Info.plist" <<EOF
 	<key>CFBundleName</key>
 	<string>$name</string>
 	<key>CFBundleVersion</key>
-	<string>2.0</string>
+	<string>2.3</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.0</string>
+	<string>2.3</string>
 	<key>KLInfo_$name</key>
 	<dict>
 		<key>TICapsLockLanguageSwitchCapable</key>

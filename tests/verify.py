@@ -7,8 +7,11 @@ over the rules the converter generates. Then it compares the visible text.
 
 from __future__ import annotations
 
+import os
 import random
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
 import keylayout as KL
 import to_keyman as TK

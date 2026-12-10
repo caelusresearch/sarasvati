@@ -49,8 +49,8 @@ function clearBox() { const t = document.getElementById('t'); t.value = ''; keym
 (async () => {
   await keyman.init({ attachType: 'auto', ui: { name: 'none' } });
   await keyman.addKeyboards(
-    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: './build/bharati.js?v=' + Date.now() },
-    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: './build/sharada.js?v=' + Date.now() });
+    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: '/build/web/bharati.js?v=' + Date.now() },
+    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: '/build/web/sharada.js?v=' + Date.now() });
   await pick('bharati', 'sa');
 })();
 </script></body></html>

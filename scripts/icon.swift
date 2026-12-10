@@ -16,14 +16,14 @@ import CoreText
 
 struct Style {
     // The user's chosen style (measured from their old Chintamani icon): a full,
-    // sharp-cornered black square; the label's ink at most 68% of the height and 84% of the
+    // sharp-cornered black square; the label's ink at most 58% of the height and 72% of the
     // width, centred. (Apple's wide "A" box isn't available to third-party layouts.)
     static let canvas: CGFloat = 16
     static let rectWidth: CGFloat = 16
     static let rectHeight: CGFloat = 16
     static let radius: CGFloat = 0
-    static let maxLabelHeight: CGFloat = 0.68   // of the square
-    static let maxLabelWidth: CGFloat = 0.84
+    static let maxLabelHeight: CGFloat = 0.58   // of the square
+    static let maxLabelWidth: CGFloat = 0.72
 }
 
 func render(label: String, fontName: String, pixels: Int, blank: Bool = false) -> NSBitmapImageRep {
@@ -47,25 +47,88 @@ func render(label: String, fontName: String, pixels: Int, blank: Bool = false) -
     cg.setFillColor(NSColor.black.cgColor)
     cg.fillPath()
 
-    // Label: fit its ink bounds into the padded rectangle, drawn in white.
+    // Label: treated as one graphic. Its exact outline (all glyphs together) is scaled to fit the
+    // padded box and centred on the square; then, at this pixel size, the drawn white ink is
+    // measured and nudged until its top/bottom and left/right margins are equal.
     let font: CTFont = fontName == "system"
         ? NSFont.systemFont(ofSize: 100, weight: .semibold) as CTFont
         : CTFontCreateWithName(fontName as CFString, 100, nil)
-    let attr = NSAttributedString(string: label, attributes: [.font: font, .foregroundColor: NSColor.white.cgColor])
-    let line = CTLineCreateWithAttributedString(attr)
-    let ink = CTLineGetImageBounds(line, nil)
+    let outline = labelPath(label, font)
+    let ink = outline.boundingBoxOfPath
     let box = CGRect(x: rect.midX - rect.width * Style.maxLabelWidth / 2,
                      y: rect.midY - rect.height * Style.maxLabelHeight / 2,
                      width: rect.width * Style.maxLabelWidth, height: rect.height * Style.maxLabelHeight)
     let k = min(box.width / ink.width, box.height / ink.height)
-    cg.saveGState()
-    cg.translateBy(x: box.midX - (ink.midX * k), y: box.midY - (ink.midY * k))
-    cg.scaleBy(x: k, y: k)
-    cg.textPosition = .zero
-    CTLineDraw(line, cg)
-    cg.restoreGState()
+    func drawLabel(nudge: CGPoint) {
+        cg.saveGState()
+        cg.translateBy(x: rect.midX - ink.midX * k + nudge.x / s, y: rect.midY - ink.midY * k + nudge.y / s)
+        cg.scaleBy(x: k, y: k)
+        cg.addPath(outline)
+        cg.setFillColor(NSColor.white.cgColor)
+        cg.fillPath()
+        cg.restoreGState()
+    }
+    func clearAndFill() {
+        cg.saveGState(); cg.setBlendMode(.copy)
+        cg.setFillColor(NSColor.clear.cgColor); cg.fill(CGRect(x: 0, y: 0, width: Style.canvas, height: Style.canvas))
+        cg.restoreGState()
+        cg.addPath(Style.radius > 0
+            ? CGPath(roundedRect: rect, cornerWidth: Style.radius, cornerHeight: Style.radius, transform: nil)
+            : CGPath(rect: rect, transform: nil))
+        cg.setFillColor(NSColor.black.cgColor)
+        cg.fillPath()
+    }
+    var nudge = CGPoint.zero
+    var best = (err: CGFloat.infinity, nudge: CGPoint.zero)
+    for _ in 0..<6 {
+        clearAndFill(); drawLabel(nudge: nudge); ctx.flushGraphics()
+        let m = inkMargins(rep)                 // fractional pixel margins of the white ink
+        let dx = (m.right - m.left) / 2, dy = (m.top - m.bottom) / 2   // CG y points up
+        let err = abs(dx) + abs(dy)
+        if err < best.err { best = (err, nudge) }
+        if err < 0.05 { break }
+        nudge = CGPoint(x: nudge.x + dx, y: nudge.y + dy)
+    }
+    clearAndFill(); drawLabel(nudge: best.nudge)
     ctx.flushGraphics()
     return rep
+}
+
+
+/// The outline of a label's glyphs, in font units at the given font's size, baseline at 0.
+func labelPath(_ label: String, _ font: CTFont) -> CGPath {
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: label, attributes: [.font: font]))
+    let path = CGMutablePath()
+    for run in CTLineGetGlyphRuns(line) as! [CTRun] {
+        let runFont = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName] as! CTFont
+        let n = CTRunGetGlyphCount(run)
+        var glyphs = [CGGlyph](repeating: 0, count: n), pos = [CGPoint](repeating: .zero, count: n)
+        CTRunGetGlyphs(run, CFRange(location: 0, length: n), &glyphs)
+        CTRunGetPositions(run, CFRange(location: 0, length: n), &pos)
+        for i in 0..<n {
+            if let g = CTFontCreatePathForGlyph(runFont, glyphs[i], nil) {
+                path.addPath(g, transform: CGAffineTransform(translationX: pos[i].x, y: pos[i].y))
+            }
+        }
+    }
+    return path
+}
+
+/// Margins (in pixels, fractional from anti-aliasing) between the white ink and the image edges.
+func inkMargins(_ rep: NSBitmapImageRep) -> (top: CGFloat, bottom: CGFloat, left: CGFloat, right: CGFloat) {
+    let w = rep.pixelsWide, h = rep.pixelsHigh
+    var rows = [CGFloat](repeating: 0, count: h), cols = [CGFloat](repeating: 0, count: w)
+    for y in 0..<h { for x in 0..<w {
+        let c = rep.colorAt(x: x, y: y)!.usingColorSpace(.deviceRGB)!
+        let v = (c.redComponent + c.greenComponent + c.blueComponent) / 3 * c.alphaComponent
+        rows[y] = max(rows[y], v); cols[x] = max(cols[x], v)
+    } }
+    // Each edge: the empty rows/columns before the ink, plus the uncovered part of the first one.
+    func margin(_ a: [CGFloat]) -> CGFloat {
+        guard let i = a.firstIndex(where: { $0 > 0.02 }) else { return CGFloat(a.count) / 2 }
+        return CGFloat(i) + (1 - a[i])
+    }
+    return (margin(rows), margin(Array(rows.reversed())), margin(cols), margin(Array(cols.reversed())))
 }
 
 func writeGlyphPDF(label: String, fontName: String, height: CGFloat, path: String) {
