@@ -26,3 +26,7 @@ __pycache__/
 
 # Private notes for Claude Code (personal; never commit)
 CLAUDE.local.md
+
+# Python environment for the font build (pip install -r font/requirements.txt)
+/.venv
+/.venv.nosync/

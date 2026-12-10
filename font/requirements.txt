@@ -1,0 +1,6 @@
+fontmake>=3.12
+fonttools[woff]>=4.69
+gftools>=0.9
+ttfautohint-py>=0.5
+uharfbuzz>=0.40
+fontbakery[googlefonts]>=1.0

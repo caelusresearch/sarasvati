@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<title>Sarasvati Kannada: test page</title>
+<style>
+  :root { --w: 400; --size: 64px; }
+  body { margin: 0; font: 15px/1.4 -apple-system, system-ui, sans-serif; color: #222; background: #fafafa; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; padding: 12px 24px;
+           display: flex; gap: 28px; align-items: center; flex-wrap: wrap; z-index: 1; }
+  header h1 { font-size: 16px; margin: 0; }
+  label { display: flex; gap: 8px; align-items: center; }
+  output { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+  main { padding: 16px 24px 48px; }
+  .kn { font-family: "Sarasvati Kannada Test"; font-weight: var(--w); }
+  #edit { font-size: var(--size); line-height: 1.6; background: #fff; border: 1px solid #ccc; border-radius: 6px;
+          padding: 12px 18px; min-height: 1.6em; outline: none; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #777; margin: 28px 0 8px; }
+  .row { font-size: var(--size); line-height: 1.6; background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 6px 18px; }
+  .weights div { display: flex; align-items: baseline; gap: 18px; font-size: calc(var(--size) * .6); line-height: 1.5; }
+  .weights span.tag { font: 12px -apple-system, system-ui, sans-serif; color: #888; width: 7em; flex: none; }
+  .para { font-size: calc(var(--size) * .35); line-height: 1.7; max-width: 46em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sarasvati Kannada <small style="font-weight:normal;color:#888">v0.001, local build</small></h1>
+  <label>Weight <input id="w" type="range" min="100" max="900" value="400" step="1"><output id="wo">400</output></label>
+  <label>Size <input id="s" type="range" min="16" max="200" value="64"><output id="so">64px</output></label>
+</header>
+<main>
+  <h2>Type here (click the box)</h2>
+  <div id="edit" class="kn" contenteditable="true" spellcheck="false">ಇ ಈ ಞ ಸ ಸೆ ಸ್ ಕೆ ಕೇ ಕೊ ಕೋ ಜಾ ಘೌ</div>
+
+  <h2>Changed letters</h2>
+  <div class="row kn">ಇ ಞ ಈ ಸ ಸೆ ಸ್ ಸೇ ಸೊ ಸೋ</div>
+  <div class="row kn">ಕೆ ಖೆ ಗೆ ಘೆ ಙೆ ಚೆ ಛೆ ಜೆ ಝೆ ಞೆ ಟೆ ಠೆ ಡೆ ಢೆ ಣೆ ತೆ ಥೆ ದೆ ಧೆ ನೆ ಪೆ ಫೆ ಬೆ ಭೆ ಮೆ ಯೆ ರೆ ಱೆ ಲೆ ಳೆ ವೆ ಶೆ ಷೆ ಸೆ ಹೆ ೞೆ</div>
+  <div class="row kn">ಕೇ ಕೈ ಕೊ ಕೋ ಘೊ ಙೊ ಜೊ ಝೊ ಞೊ ಪೊ ಫೊ ಮೊ ಯೊ ಱೊ ಳೊ ವೊ ೞೊ</div>
+  <div class="row kn">ಕಾ ಘಾ ಙಾ ಚಾ ಜಾ ಞಾ ಟಾ ಣಾ ಫಾ ಱಾ ೞಾ</div>
+  <div class="row kn">ಕೌ ಘೌ ಙೌ ಚೌ ಜೌ ಞೌ ಟೌ ಣೌ ಫೌ ಱೌ ೞೌ</div>
+
+  <h2>Latin (from Noto Serif) next to Kannada</h2>
+  <div class="row kn">Hamburgefonstiv ಕನ್ನಡ Sarasvati ಸರಸ್ವತಿ</div>
+  <div class="row kn">ÅÉÎõü ŁŒß “quotes” — 0123456789 ₹ ಕೆ ಕೊ ಜಾ</div>
+
+  <h2>All weights</h2>
+  <div class="weights kn" id="weights"></div>
+
+  <h2>Running text</h2>
+  <p class="para kn">ಕನ್ನಡ ಭಾಷೆಯು ದ್ರಾವಿಡ ಭಾಷಾ ಕುಟುಂಬಕ್ಕೆ ಸೇರಿದ ಪ್ರಮುಖ ಭಾಷೆ. ಪೂರ್ಣೇಂದು ಸೂರ್ಯೋದಯದ ಹೊತ್ತಿಗೆ ಸರಸ್ವತಿಯ ಸ್ತೋತ್ರವನ್ನು ಹಾಡಿದರು.
+  ಸೇವೆ, ಸೊಸೆ, ಸೋಮವಾರ, ಸೌಂದರ್ಯ, ಕೆರೆ, ಕೇರಿ, ಕೊಳ, ಕೋಟೆ, ಜಾಣ, ಘೋಷಣೆ, ಜ್ಞಾನ, ಈಶ್ವರ, ಇಂದು, ಞ.</p>
+</main>
+<script>
+  // Load the font with a fresh URL every time, so a rebuilt font is never hidden by the cache.
+  const face = new FontFace("Sarasvati Kannada Test",
+    `url("../build/font/SarasvatiKannada[wght].ttf?t=${Date.now()}")`, { weight: "100 900" });
+  document.fonts.add(face);
+  face.load();
+  const root = document.documentElement;
+  const w = document.getElementById('w'), wo = document.getElementById('wo');
+  const s = document.getElementById('s'), so = document.getElementById('so');
+  w.oninput = () => { root.style.setProperty('--w', w.value); wo.textContent = w.value; };
+  s.oninput = () => { root.style.setProperty('--size', s.value + 'px'); so.textContent = s.value + 'px'; };
+  const names = [[100,'Thin'],[200,'ExtraLight'],[300,'Light'],[400,'Regular'],[500,'Medium'],[600,'SemiBold'],[700,'Bold'],[800,'ExtraBold'],[900,'Black']];
+  const box = document.getElementById('weights');
+  for (const [v, n] of names) {
+    const d = document.createElement('div');
+    d.innerHTML = `<span class="tag">${n} ${v}</span><span style="font-weight:${v}">Sarasvati ಸರಸ್ವತಿ ಇ ಈ ಸೆ ಕೆ ಕೊ ಜಾ ಘೌ</span>`;
+    box.appendChild(d);
+  }
+</script>
+</body>
+</html>

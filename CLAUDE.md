@@ -7,9 +7,10 @@ layout bundles) and Windows (Keyman packages). See README.md for users and docs/
   truth**. Has avagraha ऽ on Shift+`.
 - **Sharada**: **generated from Bharati** by `scripts/bharati_to_sharada.py`. Every Devanagari
   character becomes its Kannada partner (+0x380; । ॥ kept), E/O give short ಎ/ೆ ಒ/ೊ, Shift+E/O
-  long ಏ/ೇ ಓ/ೋ, Shift+L ಳ. Sharada-only extras on Shift+Option (`add_extra_keys` in that
-  script): R ಱ, L ೞ (cloned from the ರ and ಳ states, so vowel signs attach), . nukta (every
-  single-consonant state gets a "C ಼" clone), N ZWNJ, J ZWJ. ₹ is on Shift+Option+4 in Bharati,
+  long ಏ/ೇ ಓ/ೋ, Shift+L ಳ, . full stop, \ ।, Shift+\ ॥ (Bharati: . ।).
+  Sharada-only extras on Shift+Option (`add_extra_keys` in that script): R ಱ, L ೞ (cloned
+  from the ರ and ಳ states, so vowel signs attach), . nukta (every single-consonant state gets
+  a "C ಼" clone), N ZWNJ, J ZWJ. ₹ is on Shift+Option+4 in Bharati,
   so both layouts have it.
 
 Don't add third-party layout files, icons or other copied material to the project.
@@ -28,6 +29,15 @@ Key placement is decided by the maintainer: propose options with their trade-off
 - `archive/chintamani/`: Bharati's predecessor, for reference only. Don't install it.
 - `docs/how-it-works.md` (conversion and tests), `docs/macos-notes.md` (bundles, caching,
   icon limits). Keep them current when behaviour changes.
+
+## Font (font/)
+
+Sarasvati Kannada, a modified version of Noto Serif Kannada (SIL OFL), is the one deliberate
+exception to "no third-party material"; its Latin is merged at build time from Noto Serif
+(pinned tag in `scripts/build_font.py`). Keep Noto's copyright lines and the OFL, credit
+Noto, and never use "Noto" in the font's name. Edit only `font/sources/SarasvatiKannada.glyphs`;
+every master must stay point-compatible so the variable font interpolates. `npm run
+build:font` builds into `build/font/`; `tests/font.html` shows the build. See font/README.md.
 
 ## Commands
 
