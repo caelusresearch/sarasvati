@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Try Bharati and Sharada</title>
+<script src="https://s.keyman.com/kmw/engine/18.0.255/keymanweb.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 900px; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 4px 0 12px; color: #555; font-size: 14px; }
+  .bar { display: flex; gap: 8px; margin: 12px 0; }
+  button { font: inherit; padding: 6px 14px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.on { background: #222; color: #fff; border-color: #222; }
+  textarea { width: 100%; height: 180px; font-size: 28px; line-height: 1.5; padding: 10px; box-sizing: border-box;
+             font-family: "Kohinoor Devanagari", "Noto Sans Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", sans-serif; }
+  #status { font-size: 13px; color: #555; }
+</style>
+</head><body>
+<h1>Try the Windows keyboards</h1>
+<p>Runs the same Keyman rules as the Windows packages, in Keyman's web engine. Pick a keyboard, then <b>click inside the box</b> and type.
+Option works as AltGr here.</p>
+<div class="bar">
+  <button id="b-bharati" onclick="pick('bharati','sa')">Bharati (Devanagari)</button>
+  <button id="b-sharada" onclick="pick('sharada','kn')">Sharada (Kannada)</button>
+  <button onclick="clearBox()">Clear</button>
+</div>
+<textarea id="t" placeholder="Pick a keyboard, then type here"></textarea>
+<div id="status">Loading…</div>
+<pre id="diag" style="font-size:12px;color:#666;white-space:pre-wrap"></pre>
+<script>
+window.keyLog = [];
+document.addEventListener('keydown', e => {
+  const rec = { key: e.key, code: e.code, keyCode: e.keyCode, trusted: e.isTrusted, composing: e.isComposing,
+                mods: [e.shiftKey && 'shift', e.altKey && 'alt', e.ctrlKey && 'ctrl', e.metaKey && 'meta'].filter(Boolean).join('+'),
+                target: e.target.id || e.target.tagName,
+                kmwTarget: String(keyman.contextManager.activeTarget && keyman.contextManager.activeTarget.constructor.name) };
+  setTimeout(() => {
+    rec.handledByKeyman = e.defaultPrevented;
+    rec.text = document.getElementById('t').value;
+    keyLog.push(rec); if (keyLog.length > 30) keyLog.shift();
+    document.getElementById('diag').textContent = 'Last key: ' + JSON.stringify(rec);
+  }, 0);
+}, true);
+
+async function pick(id, lang) {
+  await keyman.setActiveKeyboard(id, lang);
+  document.querySelectorAll('.bar button').forEach(b => b.classList.toggle('on', b.id === 'b-' + id));
+  const t = document.getElementById('t'); t.focus();
+  document.getElementById('status').textContent = 'Active: ' + id;
+}
+function clearBox() { const t = document.getElementById('t'); t.value = ''; keyman.resetContext(); t.focus(); }
+(async () => {
+  await keyman.init({ attachType: 'auto', ui: { name: 'none' } });
+  await keyman.addKeyboards(
+    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: './build/bharati.js?v=' + Date.now() },
+    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: './build/sharada.js?v=' + Date.now() });
+  await pick('bharati', 'sa');
+})();
+</script></body></html>

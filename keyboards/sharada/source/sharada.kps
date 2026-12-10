@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+    <WelcomeFile>welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+  </Options>
+  <Info>
+    <Name URL="">Sharada</Name>
+    <Copyright URL="">Derived from the Bharati layout by the same author.</Copyright>
+    <Author URL="">Author of Bharati</Author>
+    <Description URL="">Sharada Kannada layout: Bharati's key arrangement with Kannada letters, generated from bharati.keylayout.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\sharada.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\sharada.kvk</Name>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+    </File>
+    <File>
+      <Name>..\LICENSE.md</Name>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <ID>sharada</ID>
+      <Languages>
+        <Language ID="kn">Kannada</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+</Package>

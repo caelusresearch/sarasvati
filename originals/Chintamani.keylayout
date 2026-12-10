@@ -1,0 +1,2050 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
+<!--Created by Ukelele version 377 on 2024-01-21 at 09:03 (IST)-->
+<!--Last edited by Ukelele version 396 on 2024-10-26 at 14:47 (IST)-->
+<keyboard group="126" id="-10484" name="Chintamani" maxout="4">
+    <layouts>
+        <layout first="0" last="17" mapSet="ANSI" modifiers="Modifiers"/>
+        <layout first="18" last="18" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="21" last="23" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="30" last="30" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="33" last="33" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="36" last="36" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="194" last="194" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="197" last="197" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="200" last="201" mapSet="JIS" modifiers="Modifiers"/>
+        <layout first="206" last="207" mapSet="JIS" modifiers="Modifiers"/>
+    </layouts>
+    <modifierMap id="Modifiers" defaultIndex="6">
+        <keyMapSelect mapIndex="0">
+            <modifier keys=""/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="1">
+            <modifier keys="anyShift"/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="2">
+            <modifier keys="anyOption"/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="3">
+            <modifier keys="anyShift caps? anyOption"/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="4">
+            <modifier keys="command"/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="5">
+            <modifier keys="caps"/>
+        </keyMapSelect>
+        <keyMapSelect mapIndex="6">
+            <modifier keys="anyControl"/>
+        </keyMapSelect>
+    </modifierMap>
+    <keyMapSet id="ANSI">
+        <keyMap index="0">
+            <key code="0" action="अ"/>
+            <key code="1" action="स"/>
+            <key code="2" action="द"/>
+            <key code="3" output="्"/>
+            <key code="4" action="ह"/>
+            <key code="5" action="ग"/>
+            <key code="6" action="ञ"/>
+            <key code="7" action="ष"/>
+            <key code="8" action="च"/>
+            <key code="9" action="व"/>
+            <key code="10" output=""/>
+            <key code="11" action="ब"/>
+            <key code="12" action="ट"/>
+            <key code="13" action="ड"/>
+            <key code="14" action="े"/>
+            <key code="15" action="र 1"/>
+            <key code="16" action="य"/>
+            <key code="17" action="त"/>
+            <key code="18" output="१"/>
+            <key code="19" output="२"/>
+            <key code="20" output="३"/>
+            <key code="21" output="४"/>
+            <key code="22" output="६"/>
+            <key code="23" output="५"/>
+            <key code="24" output="="/>
+            <key code="25" output="९"/>
+            <key code="26" output="७"/>
+            <key code="27" output="-"/>
+            <key code="28" output="८"/>
+            <key code="29" output="०"/>
+            <key code="30" output="]"/>
+            <key code="31" action="ो"/>
+            <key code="32" action="ु"/>
+            <key code="33" output="["/>
+            <key code="34" action="ि"/>
+            <key code="35" action="प 1"/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" action="ल"/>
+            <key code="38" action="ज"/>
+            <key code="39" output="&#x0027;"/>
+            <key code="40" action="क"/>
+            <key code="41" output=";"/>
+            <key code="42" output="\"/>
+            <key code="43" output=","/>
+            <key code="44" output="/"/>
+            <key code="45" action="न"/>
+            <key code="46" action="म"/>
+            <key code="47" output="।"/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=" "/>
+            <key code="50" output="ँ"/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output="*"/>
+            <key code="69" output="+"/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output="/"/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output="-"/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output="="/>
+            <key code="82" output="0"/>
+            <key code="83" output="1"/>
+            <key code="84" output="2"/>
+            <key code="85" output="3"/>
+            <key code="86" output="4"/>
+            <key code="87" output="5"/>
+            <key code="88" output="6"/>
+            <key code="89" output="7"/>
+            <key code="91" output="8"/>
+            <key code="92" output="9"/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="1">
+            <key code="0" action="ा"/>
+            <key code="1" action="श"/>
+            <key code="2" action="ध"/>
+            <key code="3" output="्"/>
+            <key code="4" output="ः"/>
+            <key code="5" action="घ"/>
+            <key code="6" action="ङ"/>
+            <key code="7" action="क्ष"/>
+            <key code="8" action="छ"/>
+            <key code="9" action="ौ"/>
+            <key code="10" output=""/>
+            <key code="11" action="भ"/>
+            <key code="12" action="ठ"/>
+            <key code="13" action="ढ"/>
+            <key code="14" action="े 1"/>
+            <key code="15" action="ृ"/>
+            <key code="16" action="ै"/>
+            <key code="17" action="थ"/>
+            <key code="18" output="!"/>
+            <key code="19" output="@"/>
+            <key code="20" output="#"/>
+            <key code="21" output="$"/>
+            <key code="22" output="^"/>
+            <key code="23" output="%"/>
+            <key code="24" output="+"/>
+            <key code="25" output="("/>
+            <key code="26" output="&#x0026;"/>
+            <key code="27" output="_"/>
+            <key code="28" output="*"/>
+            <key code="29" output=")"/>
+            <key code="30" output="}"/>
+            <key code="31" action="ो 1"/>
+            <key code="32" action="ू"/>
+            <key code="33" output="{"/>
+            <key code="34" action="ी"/>
+            <key code="35" action="फ"/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" action="ळ"/>
+            <key code="38" action="झ"/>
+            <key code="39" output="&#x0022;"/>
+            <key code="40" action="ख"/>
+            <key code="41" output=":"/>
+            <key code="42" output="॥"/>
+            <key code="43" output="&#x003C;"/>
+            <key code="44" output="?"/>
+            <key code="45" action="ण"/>
+            <key code="46" output="ं"/>
+            <key code="47" output="&#x003E;"/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=" "/>
+            <key code="50" output="ऽ"/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output="*"/>
+            <key code="69" output="+"/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output="/"/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output="-"/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output="="/>
+            <key code="82" output="0"/>
+            <key code="83" output="1"/>
+            <key code="84" output="2"/>
+            <key code="85" output="3"/>
+            <key code="86" output="4"/>
+            <key code="87" output="5"/>
+            <key code="88" output="6"/>
+            <key code="89" output="7"/>
+            <key code="91" output="8"/>
+            <key code="92" output="9"/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="2">
+            <key code="0" output=""/>
+            <key code="1" output=""/>
+            <key code="2" output=""/>
+            <key code="3" output=""/>
+            <key code="4" output=""/>
+            <key code="5" output=""/>
+            <key code="6" output=""/>
+            <key code="7" output=""/>
+            <key code="8" output=""/>
+            <key code="9" output=""/>
+            <key code="10" output=""/>
+            <key code="11" output=""/>
+            <key code="12" output=""/>
+            <key code="13" output=""/>
+            <key code="14" output=""/>
+            <key code="15" output=""/>
+            <key code="16" output=""/>
+            <key code="17" output=""/>
+            <key code="18" output="1"/>
+            <key code="19" output="2"/>
+            <key code="20" output="3"/>
+            <key code="21" output="4"/>
+            <key code="22" output="6"/>
+            <key code="23" output="5"/>
+            <key code="24" output=""/>
+            <key code="25" output="9"/>
+            <key code="26" output="7"/>
+            <key code="27" output=""/>
+            <key code="28" output="8"/>
+            <key code="29" output="0"/>
+            <key code="30" output=""/>
+            <key code="31" output=""/>
+            <key code="32" output=""/>
+            <key code="33" output=""/>
+            <key code="34" output=""/>
+            <key code="35" output=""/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" output=""/>
+            <key code="38" output=""/>
+            <key code="39" output=""/>
+            <key code="40" output=""/>
+            <key code="41" output=""/>
+            <key code="42" output=""/>
+            <key code="43" output=""/>
+            <key code="44" output=""/>
+            <key code="45" output=""/>
+            <key code="46" output=""/>
+            <key code="47" output=""/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=""/>
+            <key code="50" output=""/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output=""/>
+            <key code="69" output=""/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output=""/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output=""/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output=""/>
+            <key code="82" output=""/>
+            <key code="83" output=""/>
+            <key code="84" output=""/>
+            <key code="85" output=""/>
+            <key code="86" output=""/>
+            <key code="87" output=""/>
+            <key code="88" output=""/>
+            <key code="89" output=""/>
+            <key code="91" output=""/>
+            <key code="92" output=""/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="3">
+            <key code="0" output=""/>
+            <key code="1" output=""/>
+            <key code="2" output=""/>
+            <key code="3" output=""/>
+            <key code="4" output=""/>
+            <key code="5" output=""/>
+            <key code="6" output=""/>
+            <key code="7" output=""/>
+            <key code="8" output=""/>
+            <key code="9" output=""/>
+            <key code="10" output=""/>
+            <key code="11" output=""/>
+            <key code="12" output=""/>
+            <key code="13" output=""/>
+            <key code="14" output=""/>
+            <key code="15" output=""/>
+            <key code="16" output=""/>
+            <key code="17" output=""/>
+            <key code="18" output=""/>
+            <key code="19" output=""/>
+            <key code="20" output=""/>
+            <key code="21" output=""/>
+            <key code="22" output=""/>
+            <key code="23" output=""/>
+            <key code="24" output=""/>
+            <key code="25" output=""/>
+            <key code="26" output=""/>
+            <key code="27" output=""/>
+            <key code="28" output=""/>
+            <key code="29" output=""/>
+            <key code="30" output=""/>
+            <key code="31" output=""/>
+            <key code="32" output=""/>
+            <key code="33" output=""/>
+            <key code="34" output=""/>
+            <key code="35" output=""/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" output=""/>
+            <key code="38" output=""/>
+            <key code="39" output=""/>
+            <key code="40" output=""/>
+            <key code="41" output=""/>
+            <key code="42" output=""/>
+            <key code="43" output=""/>
+            <key code="44" output=""/>
+            <key code="45" output=""/>
+            <key code="46" output=""/>
+            <key code="47" output=""/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=""/>
+            <key code="50" output=""/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output=""/>
+            <key code="69" output=""/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output=""/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output=""/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output=""/>
+            <key code="82" output=""/>
+            <key code="83" output=""/>
+            <key code="84" output=""/>
+            <key code="85" output=""/>
+            <key code="86" output=""/>
+            <key code="87" output=""/>
+            <key code="88" output=""/>
+            <key code="89" output=""/>
+            <key code="91" output=""/>
+            <key code="92" output=""/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="4">
+            <key code="0" output="a"/>
+            <key code="1" output="s"/>
+            <key code="2" output="d"/>
+            <key code="3" output="f"/>
+            <key code="4" output="h"/>
+            <key code="5" output="g"/>
+            <key code="6" output="z"/>
+            <key code="7" output="x"/>
+            <key code="8" output="c"/>
+            <key code="9" output="v"/>
+            <key code="10" output=""/>
+            <key code="11" output="b"/>
+            <key code="12" output="q"/>
+            <key code="13" output="w"/>
+            <key code="14" output="e"/>
+            <key code="15" output="r"/>
+            <key code="16" output="y"/>
+            <key code="17" output="t"/>
+            <key code="18" output="1"/>
+            <key code="19" output="2"/>
+            <key code="20" output="3"/>
+            <key code="21" output="4"/>
+            <key code="22" output="6"/>
+            <key code="23" output="5"/>
+            <key code="24" output="="/>
+            <key code="25" output="9"/>
+            <key code="26" output="7"/>
+            <key code="27" output="-"/>
+            <key code="28" output="8"/>
+            <key code="29" output="0"/>
+            <key code="30" output="]"/>
+            <key code="31" output="o"/>
+            <key code="32" output="u"/>
+            <key code="33" output="["/>
+            <key code="34" output="i"/>
+            <key code="35" output="p"/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" output="l"/>
+            <key code="38" output="j"/>
+            <key code="39" output="&#x0027;"/>
+            <key code="40" output="k"/>
+            <key code="41" output=";"/>
+            <key code="42" output="\"/>
+            <key code="43" output=","/>
+            <key code="44" output="/"/>
+            <key code="45" output="n"/>
+            <key code="46" output="m"/>
+            <key code="47" output="."/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=" "/>
+            <key code="50" output="`"/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output="*"/>
+            <key code="69" output="+"/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output="/"/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output="-"/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output="="/>
+            <key code="82" output="0"/>
+            <key code="83" output="1"/>
+            <key code="84" output="2"/>
+            <key code="85" output="3"/>
+            <key code="86" output="4"/>
+            <key code="87" output="5"/>
+            <key code="88" output="6"/>
+            <key code="89" output="7"/>
+            <key code="91" output="8"/>
+            <key code="92" output="9"/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="5">
+            <key code="0" action="A"/>
+            <key code="1" output="S"/>
+            <key code="2" output="D"/>
+            <key code="3" output="F"/>
+            <key code="4" output="H"/>
+            <key code="5" output="G"/>
+            <key code="6" output="Z"/>
+            <key code="7" output="X"/>
+            <key code="8" output="C"/>
+            <key code="9" output="V"/>
+            <key code="10" output=""/>
+            <key code="11" output="B"/>
+            <key code="12" output="ठ"/>
+            <key code="13" output="ढ"/>
+            <key code="14" output="E"/>
+            <key code="15" output="R"/>
+            <key code="16" output="Y"/>
+            <key code="17" output="T"/>
+            <key code="18" output="1"/>
+            <key code="19" output="2"/>
+            <key code="20" output="3"/>
+            <key code="21" output="4"/>
+            <key code="22" output="6"/>
+            <key code="23" output="5"/>
+            <key code="24" output="="/>
+            <key code="25" output="9"/>
+            <key code="26" output="7"/>
+            <key code="27" output="-"/>
+            <key code="28" output="8"/>
+            <key code="29" output="0"/>
+            <key code="30" output="]"/>
+            <key code="31" output="O"/>
+            <key code="32" output="U"/>
+            <key code="33" output="["/>
+            <key code="34" output="I"/>
+            <key code="35" output="P"/>
+            <key code="36" output="&#x000D;"/>
+            <key code="37" output="L"/>
+            <key code="38" output="J"/>
+            <key code="39" output="&#x0027;"/>
+            <key code="40" output="K"/>
+            <key code="41" output=";"/>
+            <key code="42" output="\"/>
+            <key code="43" output=","/>
+            <key code="44" output="/"/>
+            <key code="45" output="N"/>
+            <key code="46" output="M"/>
+            <key code="47" output="."/>
+            <key code="48" output="&#x0009;"/>
+            <key code="49" output=" "/>
+            <key code="50" output="`"/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="65" output=""/>
+            <key code="66" output="&#x001D;"/>
+            <key code="67" output="*"/>
+            <key code="69" output="+"/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="75" output="/"/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="78" output="-"/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="81" output="="/>
+            <key code="82" output="0"/>
+            <key code="83" output="1"/>
+            <key code="84" output="2"/>
+            <key code="85" output="3"/>
+            <key code="86" output="4"/>
+            <key code="87" output="5"/>
+            <key code="88" output="6"/>
+            <key code="89" output="7"/>
+            <key code="91" output="8"/>
+            <key code="92" output="9"/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+        <keyMap index="6">
+            <key code="0" output=""/>
+            <key code="36" output="&#x000D;"/>
+            <key code="48" output="&#x0009;"/>
+            <key code="51" output="&#x0008;"/>
+            <key code="53" output="&#x001B;"/>
+            <key code="64" output="&#x0010;"/>
+            <key code="66" output="&#x001D;"/>
+            <key code="70" output="&#x001C;"/>
+            <key code="71" output="&#x001B;"/>
+            <key code="72" output="&#x001F;"/>
+            <key code="76" output="&#x0003;"/>
+            <key code="77" output="&#x001E;"/>
+            <key code="79" output="&#x0010;"/>
+            <key code="80" output="&#x0010;"/>
+            <key code="96" output="&#x0010;"/>
+            <key code="97" output="&#x0010;"/>
+            <key code="98" output="&#x0010;"/>
+            <key code="99" output="&#x0010;"/>
+            <key code="100" output="&#x0010;"/>
+            <key code="101" output="&#x0010;"/>
+            <key code="103" output="&#x0010;"/>
+            <key code="105" output="&#x0010;"/>
+            <key code="106" output="&#x0010;"/>
+            <key code="107" output="&#x0010;"/>
+            <key code="109" output="&#x0010;"/>
+            <key code="111" output="&#x0010;"/>
+            <key code="113" output="&#x0010;"/>
+            <key code="114" output="&#x0005;"/>
+            <key code="115" output="&#x0001;"/>
+            <key code="116" output="&#x000B;"/>
+            <key code="117" output="&#x007F;"/>
+            <key code="118" output="&#x0010;"/>
+            <key code="119" output="&#x0004;"/>
+            <key code="120" output="&#x0010;"/>
+            <key code="121" output="&#x000C;"/>
+            <key code="122" output="&#x0010;"/>
+            <key code="123" output="&#x001C;"/>
+            <key code="124" output="&#x001D;"/>
+            <key code="125" output="&#x001F;"/>
+            <key code="126" output="&#x001E;"/>
+        </keyMap>
+    </keyMapSet>
+    <keyMapSet id="JIS">
+        <keyMap index="0" baseMapSet="ANSI" baseIndex="0">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="1" baseMapSet="ANSI" baseIndex="1">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="2" baseMapSet="ANSI" baseIndex="2">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="3" baseMapSet="ANSI" baseIndex="3">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="4" baseMapSet="ANSI" baseIndex="4">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="5" baseMapSet="ANSI" baseIndex="5">
+            <key code="512" output=""/>
+        </keyMap>
+        <keyMap index="6" baseMapSet="ANSI" baseIndex="6">
+            <key code="512" output=""/>
+        </keyMap>
+    </keyMapSet>
+    <actions>
+        <action id="A">
+            <when state="none" output="A"/>
+            <when state="Dead Key State 20" output="ठा"/>
+        </action>
+        <action id="अ">
+            <when state="none" output="अ"/>
+            <when state="Dead Key State 0" output="सा"/>
+            <when state="Dead Key State 1" output="दा"/>
+            <when state="Dead Key State 10" output="ता"/>
+            <when state="Dead Key State 11" output="या"/>
+            <when state="Dead Key State 12" output="पा"/>
+            <when state="Dead Key State 13" output="ञा"/>
+            <when state="Dead Key State 14" output="षा"/>
+            <when state="Dead Key State 15" output="चा"/>
+            <when state="Dead Key State 16" output="वा"/>
+            <when state="Dead Key State 17" output="बा"/>
+            <when state="Dead Key State 18" output="ना"/>
+            <when state="Dead Key State 19" output="मा"/>
+            <when state="Dead Key State 2" output="गा"/>
+            <when state="Dead Key State 20" output="ठा"/>
+            <when state="Dead Key State 21" output="ढा"/>
+            <when state="Dead Key State 22" output="था"/>
+            <when state="Dead Key State 23" output="फा"/>
+            <when state="Dead Key State 24" output="शा"/>
+            <when state="Dead Key State 25" output="धा"/>
+            <when state="Dead Key State 26" output="घा"/>
+            <when state="Dead Key State 27" output="झा"/>
+            <when state="Dead Key State 28" output="खा"/>
+            <when state="Dead Key State 29" output="ळा"/>
+            <when state="Dead Key State 3" output="हा"/>
+            <when state="Dead Key State 30" output="ङा"/>
+            <when state="Dead Key State 31" output="क्षा"/>
+            <when state="Dead Key State 32" output="छा"/>
+            <when state="Dead Key State 33" output="भा"/>
+            <when state="Dead Key State 34" output="णा"/>
+            <when state="Dead Key State 4" output="जा"/>
+            <when state="Dead Key State 5" output="का"/>
+            <when state="Dead Key State 6" output="ला"/>
+            <when state="Dead Key State 7" output="टा"/>
+            <when state="Dead Key State 8" output="डा"/>
+            <when state="Dead Key State 9" output="रा"/>
+            <when state="क" output="का"/>
+            <when state="क्ष" output="क्षा"/>
+            <when state="ख" output="खा"/>
+            <when state="ग" output="गा"/>
+            <when state="घ" output="घा"/>
+            <when state="ङ" output="ङा"/>
+            <when state="च" output="चा"/>
+            <when state="छ" output="छा"/>
+            <when state="ज" output="जा"/>
+            <when state="झ" output="झा"/>
+            <when state="ञ" output="ञा"/>
+            <when state="ट" output="टा"/>
+            <when state="ठ" output="ठा"/>
+            <when state="ड" output="डा"/>
+            <when state="ढ" output="ढा"/>
+            <when state="ण" output="णा"/>
+            <when state="त" output="ता"/>
+            <when state="थ" output="था"/>
+            <when state="द" output="दा"/>
+            <when state="ध" output="धा"/>
+            <when state="न" output="ना"/>
+            <when state="प" output="पा"/>
+            <when state="फ" output="फा"/>
+            <when state="ब" output="बा"/>
+            <when state="भ" output="भा"/>
+            <when state="म" output="मा"/>
+            <when state="य" output="या"/>
+            <when state="र" output="रा"/>
+            <when state="ल" output="ला"/>
+            <when state="ळ" output="ळा"/>
+            <when state="व" output="वा"/>
+            <when state="श" output="शा"/>
+            <when state="ष" output="षा"/>
+            <when state="स" output="सा"/>
+            <when state="ह" output="हा"/>
+        </action>
+        <action id="क">
+            <when state="none" next="क"/>
+            <when state="Dead Key State 5" output="क"/>
+        </action>
+        <action id="क्ष">
+            <when state="none" next="क्ष"/>
+            <when state="Dead Key State 0" output="ऽ"/>
+            <when state="Dead Key State 100" output="नॄ"/>
+            <when state="Dead Key State 101" output="णॄ"/>
+            <when state="Dead Key State 102" output="मॄ"/>
+            <when state="Dead Key State 103" output="ॠ"/>
+            <when state="Dead Key State 35" output="सॄ"/>
+            <when state="Dead Key State 36" output="दॄ"/>
+            <when state="Dead Key State 37" output="गॄ"/>
+            <when state="Dead Key State 38" output="हॄ"/>
+            <when state="Dead Key State 39" output="जॄ"/>
+            <when state="Dead Key State 40" output="कॄ"/>
+            <when state="Dead Key State 41" output="लॄ"/>
+            <when state="Dead Key State 42" output="टॄ"/>
+            <when state="Dead Key State 43" output="डॄ"/>
+            <when state="Dead Key State 44" output="तॄ"/>
+            <when state="Dead Key State 45" output="यॄ"/>
+            <when state="Dead Key State 46" output="पॄ"/>
+            <when state="Dead Key State 47" output="ठॄ"/>
+            <when state="Dead Key State 48" output="ढॄ"/>
+            <when state="Dead Key State 49" output="थॄ"/>
+            <when state="Dead Key State 50" output="फॄ"/>
+            <when state="Dead Key State 51" output="शॄ"/>
+            <when state="Dead Key State 52" output="धॄ"/>
+            <when state="Dead Key State 53" output="घॄ"/>
+            <when state="Dead Key State 54" output="झॄ"/>
+            <when state="Dead Key State 55" output="खॄ"/>
+            <when state="Dead Key State 56" output="ळॄ"/>
+            <when state="Dead Key State 57" output="ङॄ"/>
+            <when state="Dead Key State 58" output="क्षॄ"/>
+            <when state="Dead Key State 59" output="छॄ"/>
+            <when state="Dead Key State 60" output="भॄ"/>
+            <when state="Dead Key State 61" output="णॄ"/>
+            <when state="Dead Key State 62" output="णॄ"/>
+            <when state="Dead Key State 63" output="षॄ"/>
+            <when state="Dead Key State 64" output="चॄ"/>
+            <when state="Dead Key State 65" output="वॄ"/>
+            <when state="Dead Key State 66" output="बॄ"/>
+            <when state="Dead Key State 67" output="नॄ"/>
+            <when state="Dead Key State 68" output="मॄ"/>
+            <when state="Dead Key State 69" output="टॄ"/>
+            <when state="Dead Key State 70" output="ठॄ"/>
+            <when state="Dead Key State 71" output="डॄ"/>
+            <when state="Dead Key State 72" output="ढॄ"/>
+            <when state="Dead Key State 73" output="तॄ"/>
+            <when state="Dead Key State 74" output="थॄ"/>
+            <when state="Dead Key State 75" output="यॄ"/>
+            <when state="Dead Key State 76" output="पॄ"/>
+            <when state="Dead Key State 77" output="फॄ"/>
+            <when state="Dead Key State 78" output="सॄ"/>
+            <when state="Dead Key State 79" output="शॄ"/>
+            <when state="Dead Key State 80" output="दॄ"/>
+            <when state="Dead Key State 81" output="धॄ"/>
+            <when state="Dead Key State 82" output="गॄ"/>
+            <when state="Dead Key State 83" output="घॄ"/>
+            <when state="Dead Key State 84" output="हॄ"/>
+            <when state="Dead Key State 85" output="जॄ"/>
+            <when state="Dead Key State 86" output="झॄ"/>
+            <when state="Dead Key State 87" output="कॄ"/>
+            <when state="Dead Key State 88" output="खॄ"/>
+            <when state="Dead Key State 89" output="लॄ"/>
+            <when state="Dead Key State 90" output="ळॄ"/>
+            <when state="Dead Key State 91" output="ञॄ"/>
+            <when state="Dead Key State 92" output="ङॄ"/>
+            <when state="Dead Key State 93" output="षॄ"/>
+            <when state="Dead Key State 94" output="क्षॄ"/>
+            <when state="Dead Key State 95" output="चॄ"/>
+            <when state="Dead Key State 96" output="छॄ"/>
+            <when state="Dead Key State 97" output="वॄ"/>
+            <when state="Dead Key State 98" output="बॄ"/>
+            <when state="Dead Key State 99" output="भॄ"/>
+        </action>
+        <action id="ख">
+            <when state="none" next="ख"/>
+        </action>
+        <action id="ग">
+            <when state="none" next="ग"/>
+            <when state="Dead Key State 2" output="ग"/>
+        </action>
+        <action id="घ">
+            <when state="none" next="घ"/>
+        </action>
+        <action id="ङ">
+            <when state="none" next="ङ"/>
+        </action>
+        <action id="च">
+            <when state="none" next="च"/>
+            <when state="Dead Key State 15" output="च"/>
+        </action>
+        <action id="छ">
+            <when state="none" next="छ"/>
+        </action>
+        <action id="ज">
+            <when state="none" next="ज"/>
+            <when state="Dead Key State 4" output="ज"/>
+        </action>
+        <action id="झ">
+            <when state="none" next="झ"/>
+        </action>
+        <action id="ञ">
+            <when state="none" next="ञ"/>
+            <when state="Dead Key State 13" output="ञ"/>
+        </action>
+        <action id="ट">
+            <when state="none" next="ट"/>
+            <when state="Dead Key State 20" output="ठ"/>
+            <when state="Dead Key State 7" output="ट"/>
+        </action>
+        <action id="ठ">
+            <when state="none" next="ठ"/>
+            <when state="Dead Key State 20" output="ठ"/>
+        </action>
+        <action id="ड">
+            <when state="none" next="ड"/>
+            <when state="Dead Key State 8" output="ड"/>
+        </action>
+        <action id="ढ">
+            <when state="none" next="ढ"/>
+        </action>
+        <action id="ण">
+            <when state="none" next="ण"/>
+        </action>
+        <action id="त">
+            <when state="none" next="त"/>
+            <when state="Dead Key State 10" output="त"/>
+        </action>
+        <action id="थ">
+            <when state="none" next="थ"/>
+        </action>
+        <action id="द">
+            <when state="none" next="द"/>
+            <when state="Dead Key State 1" output="द"/>
+        </action>
+        <action id="ध">
+            <when state="none" next="ध"/>
+            <when state="Dead Key State 25" output="ध"/>
+        </action>
+        <action id="न">
+            <when state="none" next="न"/>
+            <when state="Dead Key State 18" output="न"/>
+        </action>
+        <action id="प">
+            <when state="none" next="प"/>
+            <when state="Dead Key State 12" output="प"/>
+        </action>
+        <action id="प 1">
+            <when state="none" next="प"/>
+            <when state="Dead Key State 12" output="प"/>
+        </action>
+        <action id="फ">
+            <when state="none" next="फ"/>
+        </action>
+        <action id="ब">
+            <when state="none" next="ब"/>
+            <when state="Dead Key State 17" output="ब"/>
+        </action>
+        <action id="भ">
+            <when state="none" next="भ"/>
+        </action>
+        <action id="म">
+            <when state="none" next="म"/>
+            <when state="Dead Key State 19" output="म"/>
+        </action>
+        <action id="य">
+            <when state="none" next="य"/>
+            <when state="Dead Key State 11" output="य"/>
+        </action>
+        <action id="र">
+            <when state="none" next="र"/>
+            <when state="Dead Key State 9" output="र"/>
+            <when state="ध" output="र"/>
+            <when state="र" output="र"/>
+        </action>
+        <action id="र 1">
+            <when state="none" next="र"/>
+            <when state="Dead Key State 9" output="र"/>
+            <when state="र" output="र"/>
+        </action>
+        <action id="ल">
+            <when state="none" next="ल"/>
+            <when state="Dead Key State 6" output="ल"/>
+        </action>
+        <action id="ळ">
+            <when state="none" next="ळ"/>
+        </action>
+        <action id="व">
+            <when state="none" next="व"/>
+            <when state="Dead Key State 16" output="व"/>
+        </action>
+        <action id="श">
+            <when state="none" next="श"/>
+        </action>
+        <action id="ष">
+            <when state="none" next="ष"/>
+            <when state="Dead Key State 14" output="ष"/>
+            <when state="Dead Key State 35" output="ष"/>
+            <when state="Dead Key State 36" output="ष"/>
+            <when state="Dead Key State 37" output="ष"/>
+        </action>
+        <action id="स">
+            <when state="none" next="स"/>
+        </action>
+        <action id="ह">
+            <when state="none" next="ह"/>
+            <when state="Dead Key State 3" output="ह"/>
+        </action>
+        <action id="ा">
+            <when state="none" output="आ"/>
+            <when state="Dead Key State 0" output="सा"/>
+            <when state="Dead Key State 1" output="दा"/>
+            <when state="Dead Key State 10" output="ता"/>
+            <when state="Dead Key State 11" output="या"/>
+            <when state="Dead Key State 12" output="पा"/>
+            <when state="Dead Key State 13" output="ञा"/>
+            <when state="Dead Key State 14" output="षा"/>
+            <when state="Dead Key State 15" output="चा"/>
+            <when state="Dead Key State 16" output="वा"/>
+            <when state="Dead Key State 17" output="बा"/>
+            <when state="Dead Key State 18" output="ना"/>
+            <when state="Dead Key State 19" output="मा"/>
+            <when state="Dead Key State 2" output="गा"/>
+            <when state="Dead Key State 20" output="ठा"/>
+            <when state="Dead Key State 21" output="ढा"/>
+            <when state="Dead Key State 22" output="था"/>
+            <when state="Dead Key State 23" output="फा"/>
+            <when state="Dead Key State 24" output="शा"/>
+            <when state="Dead Key State 25" output="धा"/>
+            <when state="Dead Key State 26" output="घा"/>
+            <when state="Dead Key State 27" output="झा"/>
+            <when state="Dead Key State 28" output="खा"/>
+            <when state="Dead Key State 29" output="ळा"/>
+            <when state="Dead Key State 3" output="हा"/>
+            <when state="Dead Key State 30" output="ङा"/>
+            <when state="Dead Key State 31" output="क्षा"/>
+            <when state="Dead Key State 32" output="छा"/>
+            <when state="Dead Key State 33" output="भा"/>
+            <when state="Dead Key State 34" output="णा"/>
+            <when state="Dead Key State 4" output="जा"/>
+            <when state="Dead Key State 5" output="का"/>
+            <when state="Dead Key State 6" output="ला"/>
+            <when state="Dead Key State 7" output="टा"/>
+            <when state="Dead Key State 8" output="डा"/>
+            <when state="Dead Key State 9" output="रा"/>
+            <when state="क" output="का"/>
+            <when state="क्ष" output="क्षा"/>
+            <when state="ख" output="खा"/>
+            <when state="ग" output="गा"/>
+            <when state="घ" output="घा"/>
+            <when state="ङ" output="ङा"/>
+            <when state="च" output="चा"/>
+            <when state="छ" output="छा"/>
+            <when state="ज" output="जा"/>
+            <when state="झ" output="झा"/>
+            <when state="ञ" output="ञा"/>
+            <when state="ट" output="टा"/>
+            <when state="ठ" output="ठा"/>
+            <when state="ड" output="डा"/>
+            <when state="ढ" output="ढा"/>
+            <when state="ण" output="णा"/>
+            <when state="त" output="ता"/>
+            <when state="थ" output="था"/>
+            <when state="द" output="दा"/>
+            <when state="ध" output="धा"/>
+            <when state="न" output="ना"/>
+            <when state="प" output="पा"/>
+            <when state="फ" output="फा"/>
+            <when state="ब" output="बा"/>
+            <when state="भ" output="भा"/>
+            <when state="म" output="मा"/>
+            <when state="य" output="या"/>
+            <when state="र" output="रा"/>
+            <when state="ल" output="ला"/>
+            <when state="ळ" output="ळा"/>
+            <when state="व" output="वा"/>
+            <when state="श" output="शा"/>
+            <when state="ष" output="षा"/>
+            <when state="स" output="सा"/>
+            <when state="ह" output="हा"/>
+        </action>
+        <action id="ि">
+            <when state="none" output="इ"/>
+            <when state="Dead Key State 0" output="सि"/>
+            <when state="Dead Key State 1" output="दि"/>
+            <when state="Dead Key State 10" output="ति"/>
+            <when state="Dead Key State 11" output="यि"/>
+            <when state="Dead Key State 12" output="पि"/>
+            <when state="Dead Key State 13" output="ञु"/>
+            <when state="Dead Key State 14" output="षि"/>
+            <when state="Dead Key State 15" output="चि"/>
+            <when state="Dead Key State 16" output="वि"/>
+            <when state="Dead Key State 17" output="बि"/>
+            <when state="Dead Key State 18" output="नि"/>
+            <when state="Dead Key State 19" output="मि"/>
+            <when state="Dead Key State 2" output="गि"/>
+            <when state="Dead Key State 20" output="ठि"/>
+            <when state="Dead Key State 21" output="ढि"/>
+            <when state="Dead Key State 22" output="थि"/>
+            <when state="Dead Key State 23" output="फि"/>
+            <when state="Dead Key State 24" output="शि"/>
+            <when state="Dead Key State 25" output="धि"/>
+            <when state="Dead Key State 26" output="घि"/>
+            <when state="Dead Key State 27" output="झि"/>
+            <when state="Dead Key State 28" output="खि"/>
+            <when state="Dead Key State 29" output="ळि"/>
+            <when state="Dead Key State 3" output="हि"/>
+            <when state="Dead Key State 30" output="ङि"/>
+            <when state="Dead Key State 31" output="क्षि"/>
+            <when state="Dead Key State 32" output="छि"/>
+            <when state="Dead Key State 33" output="भि"/>
+            <when state="Dead Key State 34" output="णि"/>
+            <when state="Dead Key State 4" output="जि"/>
+            <when state="Dead Key State 5" output="कि"/>
+            <when state="Dead Key State 6" output="लि"/>
+            <when state="Dead Key State 7" output="टि"/>
+            <when state="Dead Key State 8" output="डि"/>
+            <when state="Dead Key State 9" output="रि"/>
+            <when state="क" output="कि"/>
+            <when state="क्ष" output="क्षि"/>
+            <when state="ख" output="खि"/>
+            <when state="ग" output="गि"/>
+            <when state="घ" output="घि"/>
+            <when state="ङ" output="ङि"/>
+            <when state="च" output="चि"/>
+            <when state="छ" output="छि"/>
+            <when state="ज" output="जि"/>
+            <when state="झ" output="झि"/>
+            <when state="ञ" output="ञि"/>
+            <when state="ट" output="टि"/>
+            <when state="ठ" output="ठि"/>
+            <when state="ड" output="डि"/>
+            <when state="ढ" output="ढि"/>
+            <when state="ण" output="णि"/>
+            <when state="त" output="ति"/>
+            <when state="थ" output="थि"/>
+            <when state="द" output="दि"/>
+            <when state="ध" output="धि"/>
+            <when state="न" output="नि"/>
+            <when state="प" output="पि"/>
+            <when state="फ" output="पि"/>
+            <when state="ब" output="बि"/>
+            <when state="भ" output="भि"/>
+            <when state="म" output="मि"/>
+            <when state="य" output="यि"/>
+            <when state="र" output="रि"/>
+            <when state="ल" output="लि"/>
+            <when state="ळ" output="ळि"/>
+            <when state="व" output="वि"/>
+            <when state="श" output="शि"/>
+            <when state="ष" output="षि"/>
+            <when state="स" output="सि"/>
+            <when state="ह" output="हि"/>
+        </action>
+        <action id="ी">
+            <when state="none" output="ई"/>
+            <when state="Dead Key State 0" output="सी"/>
+            <when state="Dead Key State 1" output="दी"/>
+            <when state="Dead Key State 10" output="ती"/>
+            <when state="Dead Key State 11" output="यी"/>
+            <when state="Dead Key State 12" output="पी"/>
+            <when state="Dead Key State 13" output="ञी"/>
+            <when state="Dead Key State 14" output="षी"/>
+            <when state="Dead Key State 15" output="ची"/>
+            <when state="Dead Key State 16" output="वी"/>
+            <when state="Dead Key State 17" output="बी"/>
+            <when state="Dead Key State 18" output="नी"/>
+            <when state="Dead Key State 19" output="मी"/>
+            <when state="Dead Key State 2" output="गी"/>
+            <when state="Dead Key State 20" output="ठी"/>
+            <when state="Dead Key State 21" output="ढी"/>
+            <when state="Dead Key State 22" output="थी"/>
+            <when state="Dead Key State 23" output="फी"/>
+            <when state="Dead Key State 24" output="शी"/>
+            <when state="Dead Key State 25" output="धी"/>
+            <when state="Dead Key State 26" output="घी"/>
+            <when state="Dead Key State 27" output="झी"/>
+            <when state="Dead Key State 28" output="खी"/>
+            <when state="Dead Key State 29" output="ळी"/>
+            <when state="Dead Key State 3" output="ही"/>
+            <when state="Dead Key State 30" output="ङी"/>
+            <when state="Dead Key State 31" output="क्षी"/>
+            <when state="Dead Key State 32" output="छी"/>
+            <when state="Dead Key State 33" output="भी"/>
+            <when state="Dead Key State 34" output="णी"/>
+            <when state="Dead Key State 4" output="जी"/>
+            <when state="Dead Key State 5" output="की"/>
+            <when state="Dead Key State 6" output="ली"/>
+            <when state="Dead Key State 7" output="टी"/>
+            <when state="Dead Key State 8" output="डी"/>
+            <when state="Dead Key State 9" output="री"/>
+            <when state="क" output="की"/>
+            <when state="क्ष" output="क्षी"/>
+            <when state="ख" output="खी"/>
+            <when state="ग" output="गी"/>
+            <when state="घ" output="घी"/>
+            <when state="ङ" output="ङी"/>
+            <when state="च" output="ची"/>
+            <when state="छ" output="छी"/>
+            <when state="ज" output="जी"/>
+            <when state="झ" output="झी"/>
+            <when state="ञ" output="ञी"/>
+            <when state="ट" output="टी"/>
+            <when state="ठ" output="ठी"/>
+            <when state="ड" output="डी"/>
+            <when state="ढ" output="ढी"/>
+            <when state="ण" output="णी"/>
+            <when state="त" output="ती"/>
+            <when state="थ" output="थी"/>
+            <when state="द" output="दी"/>
+            <when state="ध" output="धी"/>
+            <when state="न" output="नी"/>
+            <when state="प" output="पी"/>
+            <when state="फ" output="फी"/>
+            <when state="ब" output="बी"/>
+            <when state="भ" output="भी"/>
+            <when state="म" output="मी"/>
+            <when state="य" output="यी"/>
+            <when state="र" output="री"/>
+            <when state="ल" output="ली"/>
+            <when state="ळ" output="ळी"/>
+            <when state="व" output="वी"/>
+            <when state="श" output="शी"/>
+            <when state="ष" output="षी"/>
+            <when state="स" output="सी"/>
+            <when state="ह" output="ही"/>
+        </action>
+        <action id="ु">
+            <when state="none" output="उ"/>
+            <when state="Dead Key State 0" output="सु"/>
+            <when state="Dead Key State 1" output="दु"/>
+            <when state="Dead Key State 10" output="तु"/>
+            <when state="Dead Key State 11" output="यु"/>
+            <when state="Dead Key State 12" output="पु"/>
+            <when state="Dead Key State 13" output="ञु"/>
+            <when state="Dead Key State 14" output="षु"/>
+            <when state="Dead Key State 15" output="चु"/>
+            <when state="Dead Key State 16" output="वु"/>
+            <when state="Dead Key State 17" output="बु"/>
+            <when state="Dead Key State 18" output="नु"/>
+            <when state="Dead Key State 19" output="मु"/>
+            <when state="Dead Key State 2" output="गु"/>
+            <when state="Dead Key State 20" output="ठु"/>
+            <when state="Dead Key State 21" output="ढु"/>
+            <when state="Dead Key State 22" output="थु"/>
+            <when state="Dead Key State 23" output="फु"/>
+            <when state="Dead Key State 24" output="शु"/>
+            <when state="Dead Key State 25" output="धु"/>
+            <when state="Dead Key State 26" output="घु"/>
+            <when state="Dead Key State 27" output="झु"/>
+            <when state="Dead Key State 28" output="खु"/>
+            <when state="Dead Key State 29" output="ळु"/>
+            <when state="Dead Key State 3" output="हु"/>
+            <when state="Dead Key State 30" output="ङु"/>
+            <when state="Dead Key State 31" output="क्षु"/>
+            <when state="Dead Key State 32" output="छु"/>
+            <when state="Dead Key State 33" output="भु"/>
+            <when state="Dead Key State 34" output="णु"/>
+            <when state="Dead Key State 4" output="जु"/>
+            <when state="Dead Key State 5" output="कु"/>
+            <when state="Dead Key State 6" output="लु"/>
+            <when state="Dead Key State 7" output="टु"/>
+            <when state="Dead Key State 8" output="डु"/>
+            <when state="Dead Key State 9" output="रु"/>
+            <when state="क" output="कु"/>
+            <when state="क्ष" output="क्षु"/>
+            <when state="ख" output="खु"/>
+            <when state="ग" output="गु"/>
+            <when state="घ" output="घु"/>
+            <when state="ङ" output="ङु"/>
+            <when state="च" output="चु"/>
+            <when state="छ" output="छु"/>
+            <when state="ज" output="जु"/>
+            <when state="झ" output="झु"/>
+            <when state="ञ" output="ञु"/>
+            <when state="ट" output="टु"/>
+            <when state="ठ" output="ठु"/>
+            <when state="ड" output="डु"/>
+            <when state="ढ" output="ढु"/>
+            <when state="ण" output="णु"/>
+            <when state="त" output="तु"/>
+            <when state="थ" output="थु"/>
+            <when state="द" output="दु"/>
+            <when state="ध" output="धु"/>
+            <when state="न" output="नु"/>
+            <when state="प" output="पु"/>
+            <when state="फ" output="फु"/>
+            <when state="ब" output="बु"/>
+            <when state="भ" output="भु"/>
+            <when state="म" output="मु"/>
+            <when state="य" output="यु"/>
+            <when state="र" output="रु"/>
+            <when state="ल" output="लु"/>
+            <when state="ळ" output="ळु"/>
+            <when state="व" output="वु"/>
+            <when state="श" output="शु"/>
+            <when state="ष" output="षु"/>
+            <when state="स" output="सु"/>
+            <when state="ह" output="हु"/>
+        </action>
+        <action id="ू">
+            <when state="none" output="ऊ"/>
+            <when state="Dead Key State 0" output="सू"/>
+            <when state="Dead Key State 1" output="दू"/>
+            <when state="Dead Key State 10" output="तू"/>
+            <when state="Dead Key State 11" output="यू"/>
+            <when state="Dead Key State 12" output="पू"/>
+            <when state="Dead Key State 13" output="ञू"/>
+            <when state="Dead Key State 14" output="षू"/>
+            <when state="Dead Key State 15" output="चू"/>
+            <when state="Dead Key State 16" output="वू"/>
+            <when state="Dead Key State 17" output="बू"/>
+            <when state="Dead Key State 18" output="नू"/>
+            <when state="Dead Key State 19" output="मू"/>
+            <when state="Dead Key State 2" output="गू"/>
+            <when state="Dead Key State 20" output="ठू"/>
+            <when state="Dead Key State 21" output="ढू"/>
+            <when state="Dead Key State 22" output="थू"/>
+            <when state="Dead Key State 23" output="फू"/>
+            <when state="Dead Key State 24" output="शू"/>
+            <when state="Dead Key State 25" output="धू"/>
+            <when state="Dead Key State 26" output="घू"/>
+            <when state="Dead Key State 27" output="झू"/>
+            <when state="Dead Key State 28" output="खू"/>
+            <when state="Dead Key State 29" output="ळू"/>
+            <when state="Dead Key State 3" output="हू"/>
+            <when state="Dead Key State 30" output="ङू"/>
+            <when state="Dead Key State 31" output="क्षू"/>
+            <when state="Dead Key State 32" output="छू"/>
+            <when state="Dead Key State 33" output="भू"/>
+            <when state="Dead Key State 34" output="णू"/>
+            <when state="Dead Key State 4" output="जू"/>
+            <when state="Dead Key State 5" output="कू"/>
+            <when state="Dead Key State 6" output="लू"/>
+            <when state="Dead Key State 7" output="टू"/>
+            <when state="Dead Key State 8" output="डू"/>
+            <when state="Dead Key State 9" output="रू"/>
+            <when state="क" output="कू"/>
+            <when state="क्ष" output="क्षू"/>
+            <when state="ख" output="खू"/>
+            <when state="ग" output="गू"/>
+            <when state="घ" output="घू"/>
+            <when state="ङ" output="ङू"/>
+            <when state="च" output="चू"/>
+            <when state="छ" output="छू"/>
+            <when state="ज" output="जू"/>
+            <when state="झ" output="झू"/>
+            <when state="ञ" output="ञू"/>
+            <when state="ट" output="टू"/>
+            <when state="ठ" output="ठू"/>
+            <when state="ड" output="डू"/>
+            <when state="ढ" output="ढू"/>
+            <when state="ण" output="णू"/>
+            <when state="त" output="तू"/>
+            <when state="थ" output="थू"/>
+            <when state="द" output="दू"/>
+            <when state="ध" output="धू"/>
+            <when state="न" output="नू"/>
+            <when state="प" output="पू"/>
+            <when state="फ" output="फू"/>
+            <when state="ब" output="बू"/>
+            <when state="भ" output="भू"/>
+            <when state="म" output="मू"/>
+            <when state="य" output="यू"/>
+            <when state="र" output="रू"/>
+            <when state="ल" output="लू"/>
+            <when state="ळ" output="ळू"/>
+            <when state="व" output="वू"/>
+            <when state="श" output="शू"/>
+            <when state="ष" output="षू"/>
+            <when state="स" output="सू"/>
+            <when state="ह" output="हू"/>
+        </action>
+        <action id="ृ">
+            <when state="none" next="Dead Key State 103"/>
+            <when state="Dead Key State 0" next="Dead Key State 35"/>
+            <when state="Dead Key State 1" next="Dead Key State 36"/>
+            <when state="Dead Key State 10" next="Dead Key State 44"/>
+            <when state="Dead Key State 11" next="Dead Key State 45"/>
+            <when state="Dead Key State 12" next="Dead Key State 46"/>
+            <when state="Dead Key State 13" next="Dead Key State 62"/>
+            <when state="Dead Key State 14" next="Dead Key State 63"/>
+            <when state="Dead Key State 15" next="Dead Key State 64"/>
+            <when state="Dead Key State 16" next="Dead Key State 65"/>
+            <when state="Dead Key State 17" next="Dead Key State 66"/>
+            <when state="Dead Key State 18" next="Dead Key State 67"/>
+            <when state="Dead Key State 19" next="Dead Key State 68"/>
+            <when state="Dead Key State 2" next="Dead Key State 37"/>
+            <when state="Dead Key State 20" next="Dead Key State 47"/>
+            <when state="Dead Key State 21" next="Dead Key State 48"/>
+            <when state="Dead Key State 22" next="Dead Key State 49"/>
+            <when state="Dead Key State 23" next="Dead Key State 50"/>
+            <when state="Dead Key State 24" next="Dead Key State 51"/>
+            <when state="Dead Key State 25" next="Dead Key State 52"/>
+            <when state="Dead Key State 26" next="Dead Key State 53"/>
+            <when state="Dead Key State 27" next="Dead Key State 54"/>
+            <when state="Dead Key State 28" next="Dead Key State 55"/>
+            <when state="Dead Key State 29" next="Dead Key State 56"/>
+            <when state="Dead Key State 3" next="Dead Key State 38"/>
+            <when state="Dead Key State 30" next="Dead Key State 57"/>
+            <when state="Dead Key State 31" next="Dead Key State 58"/>
+            <when state="Dead Key State 32" next="Dead Key State 59"/>
+            <when state="Dead Key State 33" next="Dead Key State 60"/>
+            <when state="Dead Key State 34" next="Dead Key State 61"/>
+            <when state="Dead Key State 4" next="Dead Key State 39"/>
+            <when state="Dead Key State 5" next="Dead Key State 40"/>
+            <when state="Dead Key State 6" next="Dead Key State 41"/>
+            <when state="Dead Key State 7" next="Dead Key State 42"/>
+            <when state="Dead Key State 8" next="Dead Key State 43"/>
+            <when state="Dead Key State 9" output="रृ"/>
+            <when state="क" next="Dead Key State 87"/>
+            <when state="क्ष" next="Dead Key State 94"/>
+            <when state="ख" next="Dead Key State 88"/>
+            <when state="ग" next="Dead Key State 82"/>
+            <when state="घ" next="Dead Key State 83"/>
+            <when state="ङ" next="Dead Key State 92"/>
+            <when state="च" next="Dead Key State 95"/>
+            <when state="छ" next="Dead Key State 96"/>
+            <when state="ज" next="Dead Key State 85"/>
+            <when state="झ" next="Dead Key State 86"/>
+            <when state="ञ" next="Dead Key State 91"/>
+            <when state="ट" next="Dead Key State 69"/>
+            <when state="ठ" next="Dead Key State 70"/>
+            <when state="ड" next="Dead Key State 71"/>
+            <when state="ढ" next="Dead Key State 72"/>
+            <when state="ण" next="Dead Key State 101"/>
+            <when state="त" next="Dead Key State 73"/>
+            <when state="थ" next="Dead Key State 74"/>
+            <when state="द" next="Dead Key State 80"/>
+            <when state="ध" output="धृ"/>
+            <when state="न" next="Dead Key State 100"/>
+            <when state="प" next="Dead Key State 76"/>
+            <when state="फ" next="Dead Key State 77"/>
+            <when state="ब" next="Dead Key State 98"/>
+            <when state="भ" next="Dead Key State 99"/>
+            <when state="म" next="Dead Key State 102"/>
+            <when state="य" next="Dead Key State 75"/>
+            <when state="ल" next="Dead Key State 89"/>
+            <when state="ळ" next="Dead Key State 90"/>
+            <when state="व" next="Dead Key State 97"/>
+            <when state="श" next="Dead Key State 79"/>
+            <when state="ष" next="Dead Key State 93"/>
+            <when state="स" next="Dead Key State 78"/>
+            <when state="ह" next="Dead Key State 84"/>
+        </action>
+        <action id="े">
+            <when state="none" output="ए"/>
+            <when state="Dead Key State 0" output="से"/>
+            <when state="Dead Key State 1" output="दे"/>
+            <when state="Dead Key State 10" output="ते"/>
+            <when state="Dead Key State 11" output="ये"/>
+            <when state="Dead Key State 12" output="पे"/>
+            <when state="Dead Key State 13" output="ञे"/>
+            <when state="Dead Key State 14" output="षे"/>
+            <when state="Dead Key State 15" output="चे"/>
+            <when state="Dead Key State 16" output="वे"/>
+            <when state="Dead Key State 17" output="बे"/>
+            <when state="Dead Key State 18" output="ने"/>
+            <when state="Dead Key State 19" output="मे"/>
+            <when state="Dead Key State 2" output="गे"/>
+            <when state="Dead Key State 20" output="ठे"/>
+            <when state="Dead Key State 21" output="ढे"/>
+            <when state="Dead Key State 22" output="थे"/>
+            <when state="Dead Key State 23" output="फे"/>
+            <when state="Dead Key State 24" output="शे"/>
+            <when state="Dead Key State 25" output="धे"/>
+            <when state="Dead Key State 26" output="घे"/>
+            <when state="Dead Key State 27" output="झे"/>
+            <when state="Dead Key State 28" output="खे"/>
+            <when state="Dead Key State 29" output="ळे"/>
+            <when state="Dead Key State 3" output="हे"/>
+            <when state="Dead Key State 30" output="ङे"/>
+            <when state="Dead Key State 31" output="क्षे"/>
+            <when state="Dead Key State 32" output="छे"/>
+            <when state="Dead Key State 33" output="भे"/>
+            <when state="Dead Key State 34" output="णे"/>
+            <when state="Dead Key State 4" output="जे"/>
+            <when state="Dead Key State 5" output="के"/>
+            <when state="Dead Key State 6" output="ले"/>
+            <when state="Dead Key State 7" output="टे"/>
+            <when state="Dead Key State 8" output="डे"/>
+            <when state="Dead Key State 9" output="रे"/>
+            <when state="क" output="के"/>
+            <when state="क्ष" output="क्षे"/>
+            <when state="ख" output="खे"/>
+            <when state="ग" output="गे"/>
+            <when state="घ" output="घे"/>
+            <when state="ङ" output="ङे"/>
+            <when state="च" output="चे"/>
+            <when state="छ" output="छे"/>
+            <when state="ज" output="जे"/>
+            <when state="झ" output="झे"/>
+            <when state="ञ" output="ञे"/>
+            <when state="ट" output="टे"/>
+            <when state="ठ" output="ठे"/>
+            <when state="ड" output="डे"/>
+            <when state="ढ" output="ढे"/>
+            <when state="ण" output="णे"/>
+            <when state="त" output="ते"/>
+            <when state="थ" output="थे"/>
+            <when state="द" output="दे"/>
+            <when state="ध" output="धे"/>
+            <when state="न" output="ने"/>
+            <when state="प" output="पे"/>
+            <when state="फ" output="फे"/>
+            <when state="ब" output="बे"/>
+            <when state="भ" output="भे"/>
+            <when state="म" output="मे"/>
+            <when state="य" output="ये"/>
+            <when state="र" output="रे"/>
+            <when state="ल" output="ले"/>
+            <when state="ळ" output="ळे"/>
+            <when state="व" output="वे"/>
+            <when state="श" output="शे"/>
+            <when state="ष" output="षे"/>
+            <when state="स" output="से"/>
+            <when state="ह" output="हे"/>
+        </action>
+        <action id="े 1">
+            <when state="none" output="ए"/>
+            <when state="Dead Key State 0" output="से"/>
+            <when state="Dead Key State 1" output="दे"/>
+            <when state="Dead Key State 10" output="ते"/>
+            <when state="Dead Key State 11" output="ये"/>
+            <when state="Dead Key State 12" output="पे"/>
+            <when state="Dead Key State 13" output="ञे"/>
+            <when state="Dead Key State 14" output="षे"/>
+            <when state="Dead Key State 15" output="चे"/>
+            <when state="Dead Key State 16" output="वे"/>
+            <when state="Dead Key State 17" output="बे"/>
+            <when state="Dead Key State 18" output="ने"/>
+            <when state="Dead Key State 19" output="मे"/>
+            <when state="Dead Key State 2" output="गे"/>
+            <when state="Dead Key State 20" output="ठे"/>
+            <when state="Dead Key State 21" output="ढे"/>
+            <when state="Dead Key State 22" output="थे"/>
+            <when state="Dead Key State 23" output="फे"/>
+            <when state="Dead Key State 24" output="शे"/>
+            <when state="Dead Key State 25" output="धे"/>
+            <when state="Dead Key State 26" output="घे"/>
+            <when state="Dead Key State 27" output="झे"/>
+            <when state="Dead Key State 28" output="खे"/>
+            <when state="Dead Key State 29" output="ळे"/>
+            <when state="Dead Key State 3" output="हे"/>
+            <when state="Dead Key State 30" output="ङे"/>
+            <when state="Dead Key State 31" output="क्षे"/>
+            <when state="Dead Key State 32" output="छे"/>
+            <when state="Dead Key State 33" output="भे"/>
+            <when state="Dead Key State 34" output="णे"/>
+            <when state="Dead Key State 4" output="जे"/>
+            <when state="Dead Key State 5" output="के"/>
+            <when state="Dead Key State 6" output="ले"/>
+            <when state="Dead Key State 7" output="टे"/>
+            <when state="Dead Key State 8" output="डे"/>
+            <when state="Dead Key State 9" output="रे"/>
+            <when state="क" output="के"/>
+            <when state="क्ष" output="क्षे"/>
+            <when state="ख" output="खे"/>
+            <when state="ग" output="गे"/>
+            <when state="घ" output="घे"/>
+            <when state="ङ" output="ङे"/>
+            <when state="च" output="चे"/>
+            <when state="छ" output="छे"/>
+            <when state="ज" output="जे"/>
+            <when state="झ" output="झे"/>
+            <when state="ञ" output="ञे"/>
+            <when state="ट" output="टे"/>
+            <when state="ठ" output="ठे"/>
+            <when state="ड" output="डे"/>
+            <when state="ढ" output="ढे"/>
+            <when state="ण" output="णे"/>
+            <when state="त" output="ते"/>
+            <when state="थ" output="थे"/>
+            <when state="द" output="दे"/>
+            <when state="ध" output="धे"/>
+            <when state="न" output="ने"/>
+            <when state="प" output="पे"/>
+            <when state="फ" output="फे"/>
+            <when state="ब" output="बे"/>
+            <when state="भ" output="भे"/>
+            <when state="म" output="मे"/>
+            <when state="य" output="ये"/>
+            <when state="र" output="रे"/>
+            <when state="ल" output="ले"/>
+            <when state="ळ" output="ळे"/>
+            <when state="व" output="वे"/>
+            <when state="श" output="शे"/>
+            <when state="ष" output="षे"/>
+            <when state="स" output="से"/>
+            <when state="ह" output="हे"/>
+        </action>
+        <action id="ै">
+            <when state="none" output="ऐ"/>
+            <when state="Dead Key State 0" output="सै"/>
+            <when state="Dead Key State 1" output="दै"/>
+            <when state="Dead Key State 10" output="तै"/>
+            <when state="Dead Key State 11" output="यै"/>
+            <when state="Dead Key State 12" output="पै"/>
+            <when state="Dead Key State 13" output="ञै"/>
+            <when state="Dead Key State 14" output="षै"/>
+            <when state="Dead Key State 15" output="चै"/>
+            <when state="Dead Key State 16" output="वै"/>
+            <when state="Dead Key State 17" output="बै"/>
+            <when state="Dead Key State 18" output="नै"/>
+            <when state="Dead Key State 19" output="मै"/>
+            <when state="Dead Key State 2" output="गै"/>
+            <when state="Dead Key State 20" output="ठै"/>
+            <when state="Dead Key State 21" output="ढै"/>
+            <when state="Dead Key State 22" output="थै"/>
+            <when state="Dead Key State 23" output="फै"/>
+            <when state="Dead Key State 24" output="शै"/>
+            <when state="Dead Key State 25" output="धै"/>
+            <when state="Dead Key State 26" output="घै"/>
+            <when state="Dead Key State 27" output="झै"/>
+            <when state="Dead Key State 28" output="खै"/>
+            <when state="Dead Key State 29" output="ळै"/>
+            <when state="Dead Key State 3" output="है"/>
+            <when state="Dead Key State 30" output="ङै"/>
+            <when state="Dead Key State 31" output="क्षै"/>
+            <when state="Dead Key State 32" output="छै"/>
+            <when state="Dead Key State 33" output="भै"/>
+            <when state="Dead Key State 34" output="णै"/>
+            <when state="Dead Key State 4" output="जै"/>
+            <when state="Dead Key State 5" output="कै"/>
+            <when state="Dead Key State 6" output="लै"/>
+            <when state="Dead Key State 7" output="टै"/>
+            <when state="Dead Key State 8" output="डै"/>
+            <when state="Dead Key State 9" output="रै"/>
+            <when state="क" output="कै"/>
+            <when state="क्ष" output="क्षै"/>
+            <when state="ख" output="खै"/>
+            <when state="ग" output="गै"/>
+            <when state="घ" output="घै"/>
+            <when state="ङ" output="ङै"/>
+            <when state="च" output="चै"/>
+            <when state="छ" output="छै"/>
+            <when state="ज" output="जै"/>
+            <when state="झ" output="झै"/>
+            <when state="ञ" output="ञै"/>
+            <when state="ट" output="टै"/>
+            <when state="ठ" output="ठै"/>
+            <when state="ड" output="डै"/>
+            <when state="ढ" output="ढै"/>
+            <when state="ण" output="णै"/>
+            <when state="त" output="तै"/>
+            <when state="थ" output="थै"/>
+            <when state="द" output="दै"/>
+            <when state="ध" output="धै"/>
+            <when state="न" output="नै"/>
+            <when state="प" output="पै"/>
+            <when state="फ" output="फै"/>
+            <when state="ब" output="बै"/>
+            <when state="भ" output="भै"/>
+            <when state="म" output="मै"/>
+            <when state="य" output="यै"/>
+            <when state="र" output="रै"/>
+            <when state="ल" output="लै"/>
+            <when state="ळ" output="ळै"/>
+            <when state="व" output="वै"/>
+            <when state="श" output="शै"/>
+            <when state="ष" output="षै"/>
+            <when state="स" output="सै"/>
+            <when state="ह" output="है"/>
+        </action>
+        <action id="ो">
+            <when state="none" output="ओ"/>
+            <when state="Dead Key State 0" output="सो"/>
+            <when state="Dead Key State 1" output="दो"/>
+            <when state="Dead Key State 10" output="तो"/>
+            <when state="Dead Key State 11" output="यो"/>
+            <when state="Dead Key State 12" output="पो"/>
+            <when state="Dead Key State 13" output="ञो"/>
+            <when state="Dead Key State 14" output="षो"/>
+            <when state="Dead Key State 15" output="चो"/>
+            <when state="Dead Key State 16" output="वो"/>
+            <when state="Dead Key State 17" output="बो"/>
+            <when state="Dead Key State 18" output="ने"/>
+            <when state="Dead Key State 19" output="मो"/>
+            <when state="Dead Key State 2" output="गो"/>
+            <when state="Dead Key State 20" output="ठो"/>
+            <when state="Dead Key State 21" output="ढो"/>
+            <when state="Dead Key State 22" output="थो"/>
+            <when state="Dead Key State 23" output="फो"/>
+            <when state="Dead Key State 24" output="शो"/>
+            <when state="Dead Key State 25" output="धो"/>
+            <when state="Dead Key State 26" output="घो"/>
+            <when state="Dead Key State 27" output="झो"/>
+            <when state="Dead Key State 28" output="खो"/>
+            <when state="Dead Key State 29" output="ळो"/>
+            <when state="Dead Key State 3" output="हो"/>
+            <when state="Dead Key State 30" output="ङो"/>
+            <when state="Dead Key State 31" output="क्षो"/>
+            <when state="Dead Key State 32" output="छो"/>
+            <when state="Dead Key State 33" output="भो"/>
+            <when state="Dead Key State 34" output="णो"/>
+            <when state="Dead Key State 4" output="जो"/>
+            <when state="Dead Key State 5" output="को"/>
+            <when state="Dead Key State 6" output="लो"/>
+            <when state="Dead Key State 7" output="टो"/>
+            <when state="Dead Key State 8" output="डो"/>
+            <when state="Dead Key State 9" output="रो"/>
+            <when state="क" output="को"/>
+            <when state="क्ष" output="क्षो"/>
+            <when state="ख" output="खो"/>
+            <when state="ग" output="गो"/>
+            <when state="घ" output="घो"/>
+            <when state="ङ" output="ङो"/>
+            <when state="च" output="चो"/>
+            <when state="छ" output="छो"/>
+            <when state="ज" output="जो"/>
+            <when state="झ" output="झो"/>
+            <when state="ञ" output="ञो"/>
+            <when state="ट" output="टो"/>
+            <when state="ठ" output="ठो"/>
+            <when state="ड" output="डो"/>
+            <when state="ढ" output="ढो"/>
+            <when state="ण" output="णो"/>
+            <when state="त" output="तो"/>
+            <when state="थ" output="थो"/>
+            <when state="द" output="दो"/>
+            <when state="ध" output="धो"/>
+            <when state="न" output="नो"/>
+            <when state="प" output="पो"/>
+            <when state="फ" output="फो"/>
+            <when state="ब" output="बो"/>
+            <when state="भ" output="भो"/>
+            <when state="म" output="मो"/>
+            <when state="य" output="यो"/>
+            <when state="र" output="रो"/>
+            <when state="ल" output="लो"/>
+            <when state="ळ" output="ळो"/>
+            <when state="व" output="वो"/>
+            <when state="श" output="शो"/>
+            <when state="ष" output="षो"/>
+            <when state="स" output="सो"/>
+            <when state="ह" output="हो"/>
+        </action>
+        <action id="ो 1">
+            <when state="none" output="ओ"/>
+            <when state="Dead Key State 0" output="सो"/>
+            <when state="Dead Key State 1" output="दो"/>
+            <when state="Dead Key State 10" output="तो"/>
+            <when state="Dead Key State 11" output="यो"/>
+            <when state="Dead Key State 12" output="पो"/>
+            <when state="Dead Key State 13" output="ञो"/>
+            <when state="Dead Key State 14" output="षो"/>
+            <when state="Dead Key State 15" output="चो"/>
+            <when state="Dead Key State 16" output="वो"/>
+            <when state="Dead Key State 17" output="बो"/>
+            <when state="Dead Key State 18" output="नो"/>
+            <when state="Dead Key State 19" output="मो"/>
+            <when state="Dead Key State 2" output="गो"/>
+            <when state="Dead Key State 20" output="ठो"/>
+            <when state="Dead Key State 21" output="ढो"/>
+            <when state="Dead Key State 22" output="थो"/>
+            <when state="Dead Key State 23" output="फो"/>
+            <when state="Dead Key State 24" output="शो"/>
+            <when state="Dead Key State 25" output="धो"/>
+            <when state="Dead Key State 26" output="घो"/>
+            <when state="Dead Key State 27" output="झो"/>
+            <when state="Dead Key State 28" output="खो"/>
+            <when state="Dead Key State 29" output="ळो"/>
+            <when state="Dead Key State 3" output="हो"/>
+            <when state="Dead Key State 30" output="ङो"/>
+            <when state="Dead Key State 31" output="क्षो"/>
+            <when state="Dead Key State 32" output="छो"/>
+            <when state="Dead Key State 33" output="भो"/>
+            <when state="Dead Key State 34" output="णो"/>
+            <when state="Dead Key State 4" output="जो"/>
+            <when state="Dead Key State 5" output="को"/>
+            <when state="Dead Key State 6" output="लो"/>
+            <when state="Dead Key State 7" output="टो"/>
+            <when state="Dead Key State 8" output="डो"/>
+            <when state="Dead Key State 9" output="रो"/>
+            <when state="क" output="को"/>
+            <when state="क्ष" output="क्षो"/>
+            <when state="ख" output="खो"/>
+            <when state="ग" output="गो"/>
+            <when state="घ" output="घो"/>
+            <when state="ङ" output="ङो"/>
+            <when state="च" output="चो"/>
+            <when state="छ" output="छो"/>
+            <when state="ज" output="जो"/>
+            <when state="झ" output="झो"/>
+            <when state="ञ" output="ञो"/>
+            <when state="ट" output="टो"/>
+            <when state="ठ" output="ठो"/>
+            <when state="ड" output="डो"/>
+            <when state="ढ" output="ढो"/>
+            <when state="ण" output="णो"/>
+            <when state="त" output="तो"/>
+            <when state="थ" output="थो"/>
+            <when state="द" output="दो"/>
+            <when state="ध" output="धो"/>
+            <when state="न" output="नो"/>
+            <when state="प" output="पो"/>
+            <when state="फ" output="फो"/>
+            <when state="ब" output="बो"/>
+            <when state="भ" output="भो"/>
+            <when state="म" output="मो"/>
+            <when state="य" output="यो"/>
+            <when state="र" output="रो"/>
+            <when state="ल" output="लो"/>
+            <when state="ळ" output="ळो"/>
+            <when state="व" output="वो"/>
+            <when state="श" output="शो"/>
+            <when state="ष" output="षो"/>
+            <when state="स" output="सो"/>
+            <when state="ह" output="हो"/>
+        </action>
+        <action id="ौ">
+            <when state="none" output="औ"/>
+            <when state="Dead Key State 0" output="सौ"/>
+            <when state="Dead Key State 1" output="दौ"/>
+            <when state="Dead Key State 10" output="तौ"/>
+            <when state="Dead Key State 11" output="यौ"/>
+            <when state="Dead Key State 12" output="पौ"/>
+            <when state="Dead Key State 13" output="ञौ"/>
+            <when state="Dead Key State 14" output="षौ"/>
+            <when state="Dead Key State 15" output="चौ"/>
+            <when state="Dead Key State 16" output="वौ"/>
+            <when state="Dead Key State 17" output="बौ"/>
+            <when state="Dead Key State 18" output="नौ"/>
+            <when state="Dead Key State 19" output="मौ"/>
+            <when state="Dead Key State 2" output="गौ"/>
+            <when state="Dead Key State 20" output="ठौ"/>
+            <when state="Dead Key State 21" output="ढौ"/>
+            <when state="Dead Key State 22" output="थौ"/>
+            <when state="Dead Key State 23" output="फौ"/>
+            <when state="Dead Key State 24" output="शौ"/>
+            <when state="Dead Key State 25" output="धौ"/>
+            <when state="Dead Key State 26" output="घौ"/>
+            <when state="Dead Key State 27" output="झौ"/>
+            <when state="Dead Key State 28" output="खौ"/>
+            <when state="Dead Key State 29" output="ळौ"/>
+            <when state="Dead Key State 3" output="हौ"/>
+            <when state="Dead Key State 30" output="ङौ"/>
+            <when state="Dead Key State 31" output="क्षौ"/>
+            <when state="Dead Key State 32" output="छौ"/>
+            <when state="Dead Key State 33" output="भौ"/>
+            <when state="Dead Key State 34" output="णौ"/>
+            <when state="Dead Key State 4" output="जौ"/>
+            <when state="Dead Key State 5" output="कौ"/>
+            <when state="Dead Key State 6" output="लौ"/>
+            <when state="Dead Key State 7" output="टौ"/>
+            <when state="Dead Key State 8" output="डौ"/>
+            <when state="Dead Key State 9" output="रौ"/>
+            <when state="क" output="कौ"/>
+            <when state="क्ष" output="क्षौ"/>
+            <when state="ख" output="खौ"/>
+            <when state="ग" output="गौ"/>
+            <when state="घ" output="घौ"/>
+            <when state="ङ" output="ङौ"/>
+            <when state="च" output="चौ"/>
+            <when state="छ" output="छौ"/>
+            <when state="ज" output="जौ"/>
+            <when state="झ" output="झौ"/>
+            <when state="ञ" output="ञौ"/>
+            <when state="ट" output="टौ"/>
+            <when state="ठ" output="ठौ"/>
+            <when state="ड" output="डौ"/>
+            <when state="ढ" output="ढौ"/>
+            <when state="ण" output="णौ"/>
+            <when state="त" output="तौ"/>
+            <when state="थ" output="थौ"/>
+            <when state="द" output="दौ"/>
+            <when state="ध" output="धौ"/>
+            <when state="न" output="नौ"/>
+            <when state="प" output="पौ"/>
+            <when state="फ" output="फौ"/>
+            <when state="ब" output="बौ"/>
+            <when state="भ" output="भौ"/>
+            <when state="म" output="मौ"/>
+            <when state="य" output="यौ"/>
+            <when state="र" output="रौ"/>
+            <when state="ल" output="लौ"/>
+            <when state="ळ" output="ळौ"/>
+            <when state="व" output="वौ"/>
+            <when state="श" output="शौ"/>
+            <when state="ष" output="षौ"/>
+            <when state="स" output="सौ"/>
+            <when state="ह" output="हौ"/>
+        </action>
+    </actions>
+    <terminators>
+        <when state="Dead Key State 0" output="स"/>
+        <when state="Dead Key State 1" output="द"/>
+        <when state="Dead Key State 10" output="त"/>
+        <when state="Dead Key State 100" output="नृ"/>
+        <when state="Dead Key State 101" output="णृ"/>
+        <when state="Dead Key State 102" output="मृ"/>
+        <when state="Dead Key State 103" output="ऋ"/>
+        <when state="Dead Key State 11" output="य"/>
+        <when state="Dead Key State 12" output="प"/>
+        <when state="Dead Key State 13" output="ञ"/>
+        <when state="Dead Key State 14" output="ष"/>
+        <when state="Dead Key State 15" output="च"/>
+        <when state="Dead Key State 16" output="व"/>
+        <when state="Dead Key State 17" output="ब"/>
+        <when state="Dead Key State 18" output="न"/>
+        <when state="Dead Key State 19" output="म"/>
+        <when state="Dead Key State 2" output="ग"/>
+        <when state="Dead Key State 20" output="ठ"/>
+        <when state="Dead Key State 21" output="ढ"/>
+        <when state="Dead Key State 22" output="थ"/>
+        <when state="Dead Key State 23" output="फ"/>
+        <when state="Dead Key State 24" output="श"/>
+        <when state="Dead Key State 25" output="ध"/>
+        <when state="Dead Key State 26" output="घ"/>
+        <when state="Dead Key State 27" output="झ"/>
+        <when state="Dead Key State 28" output="ख"/>
+        <when state="Dead Key State 29" output="ळ"/>
+        <when state="Dead Key State 3" output="ह"/>
+        <when state="Dead Key State 30" output="ङ"/>
+        <when state="Dead Key State 31" output="क्ष"/>
+        <when state="Dead Key State 32" output="छ"/>
+        <when state="Dead Key State 33" output="भ"/>
+        <when state="Dead Key State 34" output="ण"/>
+        <when state="Dead Key State 35" output="सृ"/>
+        <when state="Dead Key State 36" output="दृ"/>
+        <when state="Dead Key State 37" output="गृ"/>
+        <when state="Dead Key State 38" output="हृ"/>
+        <when state="Dead Key State 39" output="जृ"/>
+        <when state="Dead Key State 4" output="ज"/>
+        <when state="Dead Key State 40" output="कृ"/>
+        <when state="Dead Key State 41" output="लृ"/>
+        <when state="Dead Key State 42" output="टृ"/>
+        <when state="Dead Key State 43" output="डृ"/>
+        <when state="Dead Key State 44" output="तृ"/>
+        <when state="Dead Key State 45" output="यृ"/>
+        <when state="Dead Key State 46" output="पृ"/>
+        <when state="Dead Key State 47" output="ठृ"/>
+        <when state="Dead Key State 48" output="ढृ"/>
+        <when state="Dead Key State 49" output="थृ"/>
+        <when state="Dead Key State 5" output="क"/>
+        <when state="Dead Key State 50" output="फृ"/>
+        <when state="Dead Key State 51" output="शृ"/>
+        <when state="Dead Key State 52" output="धृ"/>
+        <when state="Dead Key State 53" output="घृ"/>
+        <when state="Dead Key State 54" output="झृ"/>
+        <when state="Dead Key State 55" output="खृ"/>
+        <when state="Dead Key State 56" output="ळृ"/>
+        <when state="Dead Key State 57" output="ङृ"/>
+        <when state="Dead Key State 58" output="क्षृ"/>
+        <when state="Dead Key State 59" output="छृ"/>
+        <when state="Dead Key State 6" output="ल"/>
+        <when state="Dead Key State 60" output="भृ"/>
+        <when state="Dead Key State 61" output="णृ"/>
+        <when state="Dead Key State 62" output="णृ"/>
+        <when state="Dead Key State 63" output="षृ"/>
+        <when state="Dead Key State 64" output="चृ"/>
+        <when state="Dead Key State 65" output="वृ"/>
+        <when state="Dead Key State 66" output="बृ"/>
+        <when state="Dead Key State 67" output="नृ"/>
+        <when state="Dead Key State 68" output="मृ"/>
+        <when state="Dead Key State 69" output="टृ"/>
+        <when state="Dead Key State 7" output="ट"/>
+        <when state="Dead Key State 70" output="ठृ"/>
+        <when state="Dead Key State 71" output="डृ"/>
+        <when state="Dead Key State 72" output="ढृ"/>
+        <when state="Dead Key State 73" output="तृ"/>
+        <when state="Dead Key State 74" output="थृ"/>
+        <when state="Dead Key State 75" output="यृ"/>
+        <when state="Dead Key State 76" output="पृ"/>
+        <when state="Dead Key State 77" output="फृ"/>
+        <when state="Dead Key State 78" output="सृ"/>
+        <when state="Dead Key State 79" output="शृ"/>
+        <when state="Dead Key State 8" output="ड"/>
+        <when state="Dead Key State 80" output="दृ"/>
+        <when state="Dead Key State 81" output=""/>
+        <when state="Dead Key State 82" output="गृ"/>
+        <when state="Dead Key State 83" output="घृ"/>
+        <when state="Dead Key State 84" output="हृ"/>
+        <when state="Dead Key State 85" output="जृ"/>
+        <when state="Dead Key State 86" output="झृ"/>
+        <when state="Dead Key State 87" output="कृ"/>
+        <when state="Dead Key State 88" output="खृ"/>
+        <when state="Dead Key State 89" output="लृ"/>
+        <when state="Dead Key State 9" output="र"/>
+        <when state="Dead Key State 90" output="ळृ"/>
+        <when state="Dead Key State 91" output="ञृ"/>
+        <when state="Dead Key State 92" output="ङृ"/>
+        <when state="Dead Key State 93" output="षृ"/>
+        <when state="Dead Key State 94" output="क्षृ"/>
+        <when state="Dead Key State 95" output="चृ"/>
+        <when state="Dead Key State 96" output="छृ"/>
+        <when state="Dead Key State 97" output="वृ"/>
+        <when state="Dead Key State 98" output="बृ"/>
+        <when state="Dead Key State 99" output="भृ"/>
+        <when state="क" output="क"/>
+        <when state="क्ष" output="क्ष"/>
+        <when state="ख" output="ख"/>
+        <when state="ग" output="ग"/>
+        <when state="घ" output="घ"/>
+        <when state="ङ" output="ङ"/>
+        <when state="च" output="च"/>
+        <when state="छ" output="छ"/>
+        <when state="ज" output="ज"/>
+        <when state="झ" output="झ"/>
+        <when state="ञ" output="ञ"/>
+        <when state="ट" output="ट"/>
+        <when state="ठ" output="ठ"/>
+        <when state="ड" output="ड"/>
+        <when state="ढ" output="ढ"/>
+        <when state="ण" output="ण"/>
+        <when state="त" output="त"/>
+        <when state="थ" output="थ"/>
+        <when state="द" output="द"/>
+        <when state="ध" output="ध"/>
+        <when state="न" output="न"/>
+        <when state="प" output="प"/>
+        <when state="फ" output="फ"/>
+        <when state="ब" output="ब"/>
+        <when state="भ" output="भ"/>
+        <when state="म" output="म"/>
+        <when state="य" output="य"/>
+        <when state="र" output="र"/>
+        <when state="ल" output="ल"/>
+        <when state="ळ" output="ळ"/>
+        <when state="व" output="व"/>
+        <when state="श" output="श"/>
+        <when state="ष" output="ष"/>
+        <when state="स" output="स"/>
+        <when state="ह" output="ह"/>
+    </terminators>
+</keyboard>

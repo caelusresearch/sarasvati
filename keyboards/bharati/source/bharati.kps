@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+    <WelcomeFile>welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+  </Options>
+  <Info>
+    <Name URL="">Bharati</Name>
+    <Copyright URL="">© bharati</Copyright>
+    <Author URL="">bharati</Author>
+    <Description URL="">Bharati Devanagari layout, ported from the macOS keylayout.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\bharati.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\bharati.kvk</Name>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+    </File>
+    <File>
+      <Name>..\LICENSE.md</Name>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <ID>bharati</ID>
+      <Languages>
+        <Language ID="sa">Sanskrit</Language>
+        <Language ID="hi">Hindi</Language>
+        <Language ID="mr">Marathi</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+</Package>

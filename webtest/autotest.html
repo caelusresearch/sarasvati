@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Keyman test</title>
+<script src="https://s.keyman.com/kmw/engine/18.0.255/keymanweb.js"></script>
+</head><body>
+<textarea id="t" rows="4" cols="60"></textarea>
+<pre id="log"></pre>
+<script>
+function fire(el, type, keyCode, code, shift, caps, ralt, extra = {}) {
+  const ev = new KeyboardEvent(type, Object.assign({
+    bubbles: true, cancelable: true, code, key: extra.key || code,
+    shiftKey: shift, altKey: ralt, ctrlKey: ralt && extra.ctrlWithAlt,
+  }, extra));
+  Object.defineProperty(ev, 'keyCode', { get: () => keyCode });
+  Object.defineProperty(ev, 'which', { get: () => keyCode });
+  ev.getModifierState = (m) => (m === 'CapsLock' ? caps : m === 'Shift' ? shift : m === 'Alt' || m === 'AltGraph' ? ralt : false);
+  el.dispatchEvent(ev);
+  return ev;
+}
+function press(el, [keyCode, code, shift, caps, ralt]) {
+  if (ralt) fire(el, 'keydown', 18, 'AltRight', false, caps, true, { key: 'Alt', location: 2 });
+  if (shift) fire(el, 'keydown', 16, 'ShiftLeft', true, caps, ralt, { key: 'Shift', location: 1 });
+  const d = fire(el, 'keydown', keyCode, code, shift, caps, ralt);
+  if (!d.defaultPrevented) fire(el, 'keypress', keyCode, code, shift, caps, ralt);
+  fire(el, 'keyup', keyCode, code, shift, caps, ralt);
+  if (shift) fire(el, 'keyup', 16, 'ShiftLeft', false, caps, ralt, { key: 'Shift', location: 1 });
+  if (ralt) fire(el, 'keyup', 18, 'AltRight', false, caps, false, { key: 'Alt', location: 2 });
+}
+window.runTests = async function (kid, lang) {
+  await keyman.setActiveKeyboard(kid, lang);
+  const tests = (await (await fetch('build/tests.json?v=' + Date.now())).json())[kid];
+  const el = document.getElementById('t');
+  el.focus();
+  const fails = [];
+  const byCombo = {};
+  for (const t of tests) {
+    el.value = ''; keyman.resetContext();
+    for (const k of t.keys) press(el, k);
+    const combo = t.keys.some(k => k[4]) ? 'altgr' : t.keys.some(k => k[3]) ? 'caps' : 'plain';
+    byCombo[combo] = byCombo[combo] || { n: 0, fail: 0 };
+    byCombo[combo].n++;
+    if (el.value !== t.expect) { byCombo[combo].fail++; if (fails.length < 8) fails.push({ keys: t.keys, expect: t.expect, got: el.value, model: t.model }); }
+    if (el.value !== t.model) { byCombo.modelDiff = (byCombo.modelDiff || 0) + 1; }
+  }
+  return { kid, total: tests.length, byCombo, fails };
+};
+(async () => {
+  await keyman.init({ attachType: 'auto' });
+  await keyman.addKeyboards(
+    { id: 'bharati', name: 'Bharati', languages: { id: 'sa', name: 'Sanskrit' }, filename: './build/bharati.js?v=' + Date.now() },
+    { id: 'sharada', name: 'Sharada', languages: { id: 'kn', name: 'Kannada' }, filename: './build/sharada.js?v=' + Date.now() });
+  window.ready = true;
+  document.getElementById('log').textContent = 'ready';
+})();
+</script></body></html>
