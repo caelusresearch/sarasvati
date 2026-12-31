@@ -68,8 +68,10 @@ from the same rules as the Keyman keyboards, so a layout change reaches the page
 - `page.js` handles the real keyboard (by key position, whatever layout the computer uses), the
   on-screen keyboard and the practice words in `words.js`. Browsers won't start a selection inside
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
-- The page has two modes: Try, with practice words, and Long text, where the box fills the window.
-  Both edit the same text; each keeps its own text size. The typeface is chosen per script.
+- Long text makes the box fill the window. It keeps its own text size, but the text is the same.
+- The practice words are in a welcome window, shown on the first visit and from "Try a word".
+- Each script has a fixed typeface: Tiro Devanagari Sanskrit, Noto Serif Kannada, and Inter for
+  Latin letters, European digits and punctuation.
 - With the on-screen keyboard hidden, holding Ctrl+Option+Shift (Ctrl+Alt+Shift) shows it in a
   popover until a key is released.
 - Option is AltGr or right Alt on Windows and Linux. Unlike the installed keyboards, the

@@ -32,7 +32,6 @@
   let latched = 0;    // Shift and Option tapped on the screen, for one key
   let rightAlt = false;
   let playing = 0;
-  let mode = 'try';
   let peeking = false;   // Ctrl+Option+Shift is held
 
   // ---- typing ----
@@ -196,23 +195,24 @@
     draw();
   });
 
-  // ---- practice words ----
-  function drawWords() {
-    const list = WORDS[current];
-    $('practice').hidden = !list || mode === 'long';
-    $('words').replaceChildren(...(list || []).map((w) => {
+  // ---- practice words, in the welcome window ----
+  for (const [id, list] of Object.entries(WORDS)) {
+    $('words-' + id).append(...list.map((w) => {
       const b = document.createElement('button');
       b.type = 'button';
       const word = document.createElement('strong'), sound = document.createElement('em'), keys = document.createElement('span');
-      word.lang = LANG[current]; word.textContent = w.word;
+      word.lang = LANG[id]; word.textContent = w.word;
       sound.textContent = w.sound;
-      keys.className = 'keys';
       for (const k of w.keys.split(' ')) { const c = document.createElement('kbd'); c.textContent = k.replace('⇧', 'Shift '); keys.append(c); }
       b.append(word, sound, keys);
-      b.addEventListener('click', () => play(w));
+      b.addEventListener('click', () => { $('welcome').close(); useKeyboard(id); play(w); });
       return b;
     }));
   }
+  $('try').addEventListener('click', () => { playing = 0; $('welcome').showModal(); });
+  $('begin').addEventListener('click', () => $('welcome').close());
+  $('welcome').addEventListener('click', (e) => { if (e.target === $('welcome')) $('welcome').close(); });
+  $('welcome').addEventListener('close', () => { store('welcomed', 'yes'); box.focus({ preventScroll: true }); });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   async function play(w) {
     const mine = playing = Date.now() + Math.random();
@@ -255,16 +255,20 @@
     box.lang = LANG[id];
     store('keyboard', id);
     setInputMode(); hint();
-    drawFonts(); drawWords(); draw();
+    draw();
   }
 
-  // Try is the short page with practice words. In Long text the box fills the window.
-  function setMode(id) {
-    mode = id; playing = 0;
-    document.documentElement.classList.toggle('long', id === 'long');
-    store('mode', id);
-    setSize(0); drawWords();
+  // In Long text the box fills the window.
+  function setLong() {
+    document.documentElement.classList.toggle('long', $('long').checked);
+    setSize(0);
   }
+  $('long').addEventListener('change', () => {
+    playing = 0;
+    store('long', $('long').checked ? 'yes' : 'no');
+    setLong();
+    box.focus({ preventScroll: true });
+  });
 
   function showDesk() {
     const shown = $('show').checked;
@@ -278,59 +282,47 @@
     box.focus({ preventScroll: true });
   });
 
-  // ---- font ----
-  const FONTS = {
-    sa: ['Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', 'Noto Sans Devanagari'],
-    kn: ['Noto Serif Kannada', 'Tiro Kannada', 'Noto Sans Kannada'],
-  };
-  const font = {};
-  for (const lang of ['sa', 'kn']) font[lang] = FONTS[lang].includes(stored('font-' + lang)) ? stored('font-' + lang) : FONTS[lang][0];
-  let script = 'sa';   // the script whose font the menu sets; English keeps the last one
-  function drawFonts() {
-    if (current !== 'english') script = LANG[current];
-    $('font').replaceChildren(...FONTS[script].map((f) => new Option(f, f, false, f === font[script])));
-    box.style.fontFamily = `"${font.sa}", "${font.kn}", "Kohinoor Devanagari", "Kannada Sangam MN", "Nirmala UI", serif`;
-  }
-  $('font').addEventListener('change', () => { font[script] = $('font').value; store('font-' + script, font[script]); drawFonts(); });
-
-  // Each mode keeps its own size, in pixels.
+  // The text size in pixels, one for the short page and one for Long text.
   const MIN = 16, MAX = 72;
-  const size = { try: 32, long: 24 };
-  for (const m of ['try', 'long']) size[m] = Math.min(MAX, Math.max(MIN, Number(stored('size-' + m)) || size[m]));
+  const size = { short: 32, long: 24 };
+  for (const m of ['short', 'long']) size[m] = Math.min(MAX, Math.max(MIN, Number(stored('size-' + m)) || size[m]));
   function setSize(step) {
-    size[mode] = Math.min(MAX, Math.max(MIN, size[mode] + step));
-    box.style.fontSize = size[mode] + 'px';
-    $('smaller').disabled = size[mode] === MIN; $('larger').disabled = size[mode] === MAX;
-    if (step) { store('size-' + mode, size[mode]); say(`Text size ${size[mode]}.`); }
+    const m = $('long').checked ? 'long' : 'short';
+    size[m] = Math.min(MAX, Math.max(MIN, size[m] + step));
+    box.style.fontSize = size[m] + 'px';
+    $('smaller').disabled = size[m] === MIN; $('larger').disabled = size[m] === MAX;
+    if (step) { store('size-' + m, size[m]); say(`Text size ${size[m]}.`); }
   }
   $('smaller').addEventListener('click', () => setSize(-2));
   $('larger').addEventListener('click', () => setSize(2));
 
-  // A row of buttons of which one is on, moved through with the arrow keys.
-  function radios(name, choose) {
-    const all = [...document.querySelectorAll(`[data-${name}]`)];
-    const pickOne = (b) => {
-      for (const x of all) { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }
-      choose(b.dataset[name]);
-    };
-    for (const b of all) {
-      b.addEventListener('click', () => { pickOne(b); box.focus({ preventScroll: true }); });
-      b.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!step) return;
-        e.preventDefault();
-        const next = all[(all.indexOf(b) + step + all.length) % all.length];
-        pickOne(next); next.focus();
-      });
-    }
-    return (id) => pickOne(all.find((b) => b.dataset[name] === id) || all[0]);
+  // The keyboard buttons: one is on, and the arrow keys move between them.
+  const picks = [...document.querySelectorAll('[data-pick]')];
+  function useKeyboard(id) {
+    const on = picks.find((b) => b.dataset.pick === id) || picks[0];
+    for (const b of picks) { b.setAttribute('aria-checked', b === on); b.tabIndex = b === on ? 0 : -1; }
+    pick(on.dataset.pick);
+  }
+  for (const b of picks) {
+    b.addEventListener('click', () => { useKeyboard(b.dataset.pick); box.focus({ preventScroll: true }); });
+    b.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = picks[(picks.indexOf(b) + step + picks.length) % picks.length];
+      useKeyboard(next.dataset.pick); next.focus();
+    });
   }
   $('copy').addEventListener('click', async () => {
     if (!box.value) { say('There is nothing to copy yet.'); return; }
-    try { await navigator.clipboard.writeText(box.value); say('Copied.'); } catch {
+    let copied = true;
+    try { await navigator.clipboard.writeText(box.value); } catch {
       box.focus(); box.select();
-      say(document.execCommand('copy') ? 'Copied.' : 'The browser blocked copying. The text is selected, so copy it yourself.');
+      copied = document.execCommand('copy');
     }
+    say(copied ? 'Copied.' : 'The browser blocked copying. The text is selected, so copy it yourself.');
+    $('copy').classList.toggle('done', copied);
+    setTimeout(() => $('copy').classList.remove('done'), 1500);
   });
   $('clear').addEventListener('click', () => {
     playing = 0;
@@ -348,13 +340,14 @@
   document.addEventListener('selectionchange', draw);
 
   touch.addEventListener('change', setInputMode);
-  const start = [radios('pick', pick), radios('mode', setMode)];
 
   box.value = stored('text') || '';
   $('show').checked = stored('show') !== 'no';
   showDesk();
-  start[1](stored('mode') || 'try');
-  start[0](stored('keyboard') || 'bharati');
+  $('long').checked = stored('long') === 'yes';
+  setLong();
+  useKeyboard(stored('keyboard'));
   box.setSelectionRange(box.value.length, box.value.length);
   box.focus({ preventScroll: true });
+  if (!stored('welcomed')) $('welcome').showModal();
 }
