@@ -5,8 +5,7 @@ Sharada Change History
 ----------------
 * New characters on Shift+AltGr (Shift+Option on the Mac): ₹ ಱ ೞ nukta ZWNJ ZWJ.
 * . types a full stop, \ the danda and Shift+\ the double danda.
-  See CHANGELOG.md at the top of the repository.
 
 1.0 (2026-12-10)
 ----------------
-* First release. See CHANGELOG.md at the top of the repository.
+* First release.

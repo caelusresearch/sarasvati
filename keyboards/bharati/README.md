@@ -3,7 +3,14 @@ Bharati keyboard
 
 Description
 -----------
-Bharati Devanagari layout (formerly Chintamani), ported from the macOS keyboard layout. Consonant keys followed by a vowel key give consonant + vowel sign.
+Devanagari keyboard for Sanskrit, Hindi and Marathi. Type a consonant and then a vowel key, and the vowel attaches as a sign. Its companion Sharada types Kannada with the same key arrangement.
+
+Languages: Sanskrit, Hindi and Marathi.
+
+Author: Vivekanand Pujar, Caelus Research.
+
+The keyboard source is generated from a macOS layout in the
+[Sarasvati repository](https://github.com/caelusresearch/sarasvati), so please send changes there.
 
 Copyright
 ---------

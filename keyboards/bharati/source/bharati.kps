@@ -15,7 +15,7 @@
     <Copyright URL="">© 2026 Caelus Research</Copyright>
     <Author URL="mailto:opensource@caelusresearch.io">Vivekanand Pujar, Caelus Research</Author>
     <WebSite URL="https://caelusresearch.io/">caelusresearch.io</WebSite>
-    <Description URL="">Bharati Devanagari layout, ported from the macOS keylayout.</Description>
+    <Description URL="">Devanagari keyboard for Sanskrit, Hindi and Marathi. Type a consonant and then a vowel key, and the vowel attaches as a sign. Its companion Sharada types Kannada with the same key arrangement.</Description>
   </Info>
   <Files>
     <File>
