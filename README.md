@@ -36,11 +36,12 @@ Bharati. One set of typing habits serves both scripts.
 
 ## Installing
 
-Built packages are in `dist/` after running the build (see [Building](#building)).
+Download the files from the [latest release](https://github.com/caelusresearch/sarasvati/releases/latest),
+or [build them yourself](#building); the build puts them in `dist/`.
 
 ### macOS
 
-1. Copy `dist/mac/Bharati.bundle` and `dist/mac/Sharada.bundle` into
+1. Unzip the Mac keyboards and copy `Bharati.bundle` and `Sharada.bundle` into
    `~/Library/Keyboard Layouts/` (in Finder: **Go ▸ Go to Folder…**).
 2. Log out and back in.
 3. Open **System Settings ▸ Keyboard ▸ Text Input ▸ Edit… ▸ +**. Bharati is listed under
@@ -49,7 +50,7 @@ Built packages are in `dist/` after running the build (see [Building](#building)
 ### Windows 10 and 11
 
 1. Install **Keyman for Windows** (free) from <https://keyman.com/windows/>.
-2. Double-click `dist/bharati.kmp` and `dist/sharada.kmp`, and choose **Install**.
+2. Double-click each `.kmp` file (one for Bharati, one for Sharada), and choose **Install**.
 3. Switch keyboards with **Win + Space**, or from the Keyman icon in the system tray.
    The tray menu also has an on-screen keyboard.
 
@@ -96,7 +97,7 @@ Sharada also has these on **Shift+Option** (Shift+AltGr on Windows):
 
 Requirements: macOS with the Xcode command-line tools (`swiftc`, `iconutil`), Python 3, and
 Node.js. The fonts used for the icons (Tiro Devanagari Sanskrit, Noto Sans Kannada) must be
-installed.
+installed. `npm test` needs only Python 3 and npm, so it also runs on Windows and Linux.
 
 ```bash
 npm install        # installs the Keyman compiler (kmc) locally
@@ -137,10 +138,16 @@ Bharati began as **Chintamani**, a Devanagari layout for macOS made in Ukelele. 
 ## Suggestions and contributions
 
 Suggestions are very welcome. If something is missing, awkward or wrong, please open an issue.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Please
+report security problems [by email](SECURITY.md).
 
 ## Licence
 
 [MIT](LICENSE) © 2026 Caelus Research. You may use, change and share these keyboards for any
 purpose, including commercial ones, as long as the copyright and licence notice comes with
 them. They are provided as is, without warranty of any kind.
+
+The layouts, scripts and icons are original work. The icons are drawn from letters in two fonts
+under the SIL Open Font License, Tiro Devanagari Sanskrit and Noto Sans Kannada; the fonts
+themselves aren't included. [Keyman](https://keyman.com), which runs the Windows keyboards, is a
+separate project.
