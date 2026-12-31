@@ -72,7 +72,15 @@ def export(kid: str) -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         data = (src / f).read_bytes()
         if not f.endswith(".ico"):
-            data = relist(data.decode("utf-8"), kid, new_id, new_name).encode("utf-8")
+            text = relist(data.decode("utf-8"), kid, new_id, new_name)
+            # Keyman's reviewers want the copyright year in LICENSE.md only, under its full title.
+            if f == "LICENSE.md":
+                text = re.sub(r"\AMIT License\n", "The MIT License (MIT)\n", text)
+            else:
+                text = re.sub(r"© \d{4} ", "© ", text)
+            if f.endswith(".kmn"):
+                text = re.sub(r"[ \t]+c[ \t]*$", "", text, flags=re.M)  # drop empty comments
+            data = text.encode("utf-8")
         out.write_bytes(data)
 
     welcome = (dst / "source/welcome.htm").read_text(encoding="utf-8")
