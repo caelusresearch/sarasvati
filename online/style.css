@@ -1,0 +1,63 @@
+/* Same type and colours as caelusresearch.io. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #17161a); --text: light-dark(#141414, #ddd8cf); --muted: light-dark(#5f5f66, #a39d93);
+  --border: light-dark(#d5d5da, #3d3a44); --accent: light-dark(#2a379e, #a7b6f3); --on-accent: light-dark(#fff, #17161a);
+  --desk: light-dark(#070d59, #0d1033); --key: light-dark(#fff, #262a52); --key-text: light-dark(#070d59, #f1efe9);
+  --key-muted: light-dark(#5b608f, #a5abd8); --key-side: light-dark(#c9cef0, #191c40); --press: #ffc94d;
+}
+:root[data-theme="light"], :root[data-theme="white"] { color-scheme: light }
+:root[data-theme="dark"], :root[data-theme="night"] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: max(16px, 3vw) }
+header { padding-top: clamp(20px, 4vw, 44px) }
+h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.1; font-weight: 600; margin: 0 0 8px; text-wrap: balance }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 0 0 6px }
+header p, #practice > p { margin: 0; color: var(--muted); max-width: 66ch }
+button { font: inherit; color: inherit; background: none; border: 1px solid var(--border); border-radius: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; touch-action: manipulation }
+button:hover { border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+[lang="sa"], [lang="kn"], textarea, .key b, .key i { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Kannada", "Kohinoor Devanagari", "Kannada Sangam MN", "Nirmala UI", serif }
+
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 22px 0 12px }
+.choice, .actions { display: flex; gap: 8px }
+.choice button[aria-checked="true"], .main { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+textarea { display: block; width: 100%; min-height: 168px; padding: 14px 18px; resize: vertical; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.6 }
+textarea::placeholder { color: var(--muted); opacity: 1 }
+.note { margin: 6px 0 14px; min-height: 1.55em; font-size: 14px; color: var(--muted) }
+
+.desk { background: var(--desk); padding-block: clamp(14px, 2.6vw, 30px) }
+.desk .wrap { padding-inline: max(6px, 2vw) }
+#board { display: grid; gap: clamp(4px, .7vw, 8px); user-select: none; -webkit-user-select: none }
+.row { display: flex; gap: clamp(3px, .7vw, 8px) }
+.key { position: relative; flex: 1 1 0; height: clamp(48px, 6.6vw, 66px); min-height: 0; padding: 0; border: 0; border-radius: 7px; background: var(--key); color: var(--key-text); overflow: hidden }
+.key b { position: absolute; inset: 30% 0 0; display: grid; place-items: center; font-weight: 400; font-size: clamp(17px, 2.5vw, 26px); line-height: 1; white-space: nowrap }
+.key small, .key i { position: absolute; top: 5px; font-size: 13px; line-height: 1.25; font-style: normal; color: var(--key-muted) }
+.key small { left: 7px }
+.key i { right: 7px; font-size: 15px }
+.key.joins { background: light-dark(#dfe4ff, #3a4183) }
+.key.side { background: var(--key-side); font-size: 14px }
+.key.w15 { flex-grow: 1.5 } .key.w2 { flex-grow: 2 } .key.w7 { flex-grow: 7 }
+.key.named b { font: 400 13px/1 Inter, system-ui, sans-serif }
+.key.word b { inset: 0; font: 400 13px/1.1 Inter, system-ui, sans-serif }
+.key.down, .key.on { background: var(--press); color: #070d59 }
+.key.down small, .key.down i { color: #070d59 }
+
+#practice { padding-block: clamp(26px, 4vw, 44px) }
+#words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 32px; margin-top: 14px }
+#words button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 14px 2px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; text-align: start }
+#words button:hover { border-color: var(--accent) }
+#words strong { font-weight: 400; font-size: 28px; line-height: 1.5 }
+#words em { color: var(--muted); font-style: normal }
+#words span.keys { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px }
+#words kbd { font: inherit; font-size: 14px; padding: 1px 8px; border: 1px solid var(--border); border-radius: 5px }
+footer { border-top: 1px solid var(--border); padding-block: 18px 32px; font-size: 14px; color: var(--muted) }
+footer p { margin: 0 0 4px }
+footer a { color: var(--accent); display: inline-block; padding-block: 8px; margin-right: 18px }
+
+@media (max-width: 600px) {
+  .bar .choice { width: 100% } .choice button { flex: 1; padding: 0 6px } .actions button { flex: 1 } .actions { width: 100% }
+  .key small { display: none } .key i { right: 3px; top: 3px; font-size: 13px }
+  .key { border-radius: 5px } .key.named b { font-size: 9px }
+}

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a prototype of an online typing page for both keyboards (`online/`).
 - Removed the Sarasvati Kannada font. The project is now only the Bharati and Sharada keyboards.
 - Added a code of conduct, a security policy, issue and pull request templates, and automatic
   tests and builds on GitHub.
