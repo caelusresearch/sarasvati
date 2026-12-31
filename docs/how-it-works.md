@@ -63,6 +63,8 @@ A static page for typing Devanagari and Kannada in a browser, with no installati
 `npm run build:online` writes the finished page to `build/online/`: the files in `online/`, plus
 `layouts.js`, which holds both layouts as tables. `scripts/build_online.py` makes those tables
 from the same rules as the Keyman keyboards, so a layout change reaches the page on the next build.
+It also adds a hash to each link to a script, style or PDF file, so that an update never mixes the
+new page with files the browser kept from the old one.
 
 - `engine.js` looks up one key at a time: the text to type, how much to replace and the next
   state. It is our own code, so the page loads no other scripts and needs no Keyman engine.
