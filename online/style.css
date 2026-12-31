@@ -1,25 +1,72 @@
 /* Same type and colours as caelusresearch.io. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #17161a); --text: light-dark(#141414, #ddd8cf); --muted: light-dark(#5f5f66, #a39d93);
-  --border: light-dark(#d5d5da, #3d3a44); --accent: light-dark(#2a379e, #a7b6f3); --on-accent: light-dark(#fff, #17161a);
+  --bg: light-dark(#fff, #17161a); --text: light-dark(#141414, #ddd8cf); --muted: light-dark(#6b6b70, #9a948a); --faint: light-dark(#a0a0a6, #6c675f);
+  --border: light-dark(#d5d5da, #3d3a44); --line: light-dark(#e6e6e8, #34323a); --hover: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .06)); --brand: light-dark(#070d59, #b4c2f4);
+  --gutter: 24px; --head: 61px; --accent: light-dark(#2a379e, #a7b6f3); --on-accent: light-dark(#fff, #17161a);
   --desk: light-dark(#070d59, #0d1033); --key: light-dark(#fff, #262a52); --key-text: light-dark(#070d59, #f1efe9);
   --key-muted: light-dark(#5b608f, #a5abd8); --key-side: light-dark(#c9cef0, #191c40); --press: #ffc94d;
 }
-:root[data-theme="light"], :root[data-theme="white"] { color-scheme: light }
-:root[data-theme="dark"], :root[data-theme="night"] { color-scheme: dark }
+:root[data-theme="white"] { color-scheme: light }
+:root[data-theme="night"] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip }
-.wrap { max-width: 1040px; margin: 0 auto; padding-inline: max(16px, 3vw) }
-header { padding-top: clamp(18px, 2.4vw, 28px) }
-h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.1; font-weight: 600; margin: 0 0 8px; text-wrap: balance }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.55 Inter, system-ui, sans-serif; letter-spacing: .04em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip }
+.wrap { max-width: calc(1040px + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter) }
+
+/* The header and footer of caelusresearch.io (assets/css/main.css there) */
+.skip { position: absolute; left: -9999px } .skip:focus { left: 12px; top: 12px; z-index: 30; background: var(--bg); padding: 6px 10px }
+.site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); transition: transform .25s ease }
+.site-header.is-hidden { transform: translateY(-100%) }
+.site-header a, .site-footer a, .label a { color: inherit; text-decoration: none }
+.site-header .site-title:hover, .site-footer a:hover, .label a:hover { color: var(--accent) }
+.header-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 12px; min-height: 60px }
+.site-title { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; line-height: 1.25 }
+.site-mark { width: 34px; height: 34px; flex: none; color: var(--brand) }
+.site-words { display: flex; flex-direction: column; gap: 2px }
+.site-name { font-size: 16px; letter-spacing: .06em }
+.site-line { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto }
+.site-header .site-nav a { white-space: nowrap; position: relative; padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 14px }
+.site-header .site-nav a:hover { color: var(--text); background: var(--hover) }
+.site-header .site-nav a.is-current { color: var(--text) }
+.site-nav a.is-current::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -13px; height: 2px; border-radius: 2px; background: var(--accent) }
+.nav-short { display: none }
+.header-actions { display: flex; align-items: center; margin-right: -8px; padding-left: 10px; border-left: 1px solid var(--line) }
+.icon-btn { flex: none; width: 34px; height: 34px; min-height: 0; border: 0; color: var(--muted); display: grid; place-items: center; padding: 0 }
+.icon-btn:hover { color: var(--text); background: var(--hover) }
+.icon-btn svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+[data-pref="white"] .i-white, [data-pref="night"] .i-night, [data-pref="auto"] .i-auto { display: block }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px }
+.footer-inner { max-width: calc(1040px + 2 * var(--gutter)); margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px var(--gutter) 28px }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 6px 18px }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px }
+.sep { margin: 0 .5em; color: var(--faint) }
+@media (max-width: 1199px) {
+  :root { --head: 85px }
+  .header-inner { flex-wrap: wrap; padding-top: 8px; padding-bottom: 6px; row-gap: 2px; column-gap: 6px }
+  .site-title { order: 1; flex: 1 } .header-actions { order: 2; border-left: 0; padding-left: 0 }
+  .site-nav { order: 3; width: 100%; margin-left: -10px; gap: 0; overflow-x: auto; scrollbar-width: none } .site-nav::-webkit-scrollbar { display: none }
+  .site-nav a { flex: none } .site-nav a.is-current::after { bottom: 0 }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 18px; --head: 84px }
+  .site-line, .nav-long { display: none } .nav-short { display: inline }
+  .site-mark { width: 30px; height: 30px } .site-title { gap: 10px }
+  .site-nav { width: calc(100% + 6px + var(--gutter)); margin-left: -6px; margin-right: calc(-1 * var(--gutter)) }
+  .site-header .site-nav a { padding: 6px 5px; font-size: 13.5px; letter-spacing: .01em }
+  .site-nav a.is-current::after { left: 5px; right: 5px }
+}
+
+/* The page */
+.page-head { padding-top: clamp(20px, 2.6vw, 32px) }
+h1 { font-size: clamp(28px, 3.4vw, 34px); line-height: 1.2; font-weight: 400; letter-spacing: .06em; margin: 0 0 8px; text-wrap: balance }
 h2 { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 0 0 6px }
-header p { margin: 0; color: var(--muted); max-width: 66ch }
-button { font: inherit; color: inherit; background: none; border: 1px solid var(--border); border-radius: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; touch-action: manipulation }
+.page-desc { margin: 0; color: var(--muted); font-size: 16px }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 1px solid var(--border); border-radius: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; touch-action: manipulation }
 button:hover { border-color: var(--accent) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 /* Each script always has its own typeface: Inter has no Devanagari or Kannada, so those fall through. */
-[lang="sa"], [lang="kn"], textarea, .key b, .key i { font-family: Inter, "Tiro Devanagari Sanskrit", "Noto Serif Kannada", "Kohinoor Devanagari", "Kannada Sangam MN", "Nirmala UI", sans-serif }
+[lang="sa"], [lang="kn"], textarea, .key b, .key i { font-family: Inter, "Tiro Devanagari Sanskrit", "Noto Serif Kannada", "Kohinoor Devanagari", "Kannada Sangam MN", "Nirmala UI", sans-serif; letter-spacing: 0 }
 
 [hidden] { display: none !important }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 16px 0 10px }
@@ -35,7 +82,7 @@ button:hover { border-color: var(--accent) }
 .switch input:checked::after { left: 21px }
 .choice, .actions { display: flex; gap: 8px }
 .choice button[aria-checked="true"], .main { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
-textarea { display: block; width: 100%; min-height: 128px; padding: 10px 18px; resize: vertical; font-size: 32px; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; line-height: 1.6 }
+textarea { display: block; scroll-margin-top: 100px; width: 100%; min-height: 128px; padding: 10px 18px; resize: vertical; font-size: 32px; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; line-height: 1.6 }
 textarea::placeholder { color: var(--muted); opacity: 1 }
 .note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin: 2px 0 8px; font-size: 14px; color: var(--muted) }
 
@@ -46,7 +93,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 .desk .wrap { padding-inline: max(6px, 2vw) }
 #board { display: grid; gap: clamp(4px, .7vw, 8px); user-select: none; -webkit-user-select: none }
 .row { display: flex; gap: clamp(3px, .7vw, 8px) }
-.key { position: relative; flex: 1 1 0; height: clamp(48px, 5.6vw, 58px); min-height: 0; padding: 0; border: 0; border-radius: 7px; background: var(--key); color: var(--key-text); overflow: hidden }
+.key { letter-spacing: 0; position: relative; flex: 1 1 0; height: clamp(48px, 5.6vw, 58px); min-height: 0; padding: 0; border: 0; border-radius: 7px; background: var(--key); color: var(--key-text); overflow: hidden }
 .key b { position: absolute; inset: 30% 0 0; display: grid; place-items: center; font-weight: 400; font-size: clamp(17px, 2.5vw, 26px); line-height: 1; white-space: nowrap }
 .key small, .key i { position: absolute; top: 5px; font-size: 13px; line-height: 1.25; font-style: normal; color: var(--key-muted) }
 .key small { left: 7px }
@@ -68,9 +115,9 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 .desk.peek .key small { font-size: 11px; top: 3px; left: 4px } .desk.peek .key i { font-size: 12px; top: 3px; right: 4px }
 
 /* Long text: the box fills the window */
-.long header { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
-.long main { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh }
-.long main > .wrap:first-child { flex: 1; display: flex; flex-direction: column; width: 100% }
+.long .page-head { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
+.long main { display: flex; flex-direction: column; min-height: calc(100vh - var(--head)); min-height: calc(100dvh - var(--head)) }
+.long main > .editor { flex: 1; display: flex; flex-direction: column; width: 100% }
 .long .bar:first-child { margin-top: 14px }
 .long textarea { flex: 1; min-height: 220px; resize: none }
 .long .desk:not(.peek) { padding-block: 12px }
@@ -90,11 +137,12 @@ dialog .actions { justify-content: flex-end }
 .words em { color: var(--muted); font-style: normal }
 .words span { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px }
 .words kbd { font: inherit; font-size: 14px; padding: 0 7px; border: 1px solid var(--border); border-radius: 5px }
-footer { border-top: 1px solid var(--border); padding-block: 18px 32px; font-size: 14px; color: var(--muted) }
-footer p { margin: 0 0 4px }
-footer a { color: var(--accent); display: inline-block; padding-block: 8px; margin-right: 18px }
+.page-foot { padding-block: 18px 24px; font-size: 14px; color: var(--muted) }
+.page-foot p { margin: 0 0 4px }
+.page-foot a { color: var(--accent); display: inline-block; padding-block: 8px; margin-right: 18px; text-underline-offset: 3px }
 
 @media (max-width: 600px) {
+  .long textarea { min-height: 180px }
   .bar { gap: 6px 14px; margin-top: 14px } .bar .choice { width: 100% } .choice button { flex: 1; padding: 0 6px } .bar .switch { order: 1 } .words h3 { margin-top: 8px } dialog { padding: 18px } #welcome { padding-bottom: 0 }
   .key small { display: none } .key i { right: 3px; top: 3px; font-size: 13px }
   .key { border-radius: 5px } .key.named b { font-size: 9px }
