@@ -22,6 +22,7 @@ Key placement is decided by the maintainer: propose options with their trade-off
   differences), then run `./build.sh`.
 - `online/`: the online typing page, https://sarasvati.caelusresearch.io (Cloudflare Pages);
   `scripts/build_online.py` adds the layouts and writes `build/online/`.
+  Its PDFs are tracked: rerun `scripts/build_pdfs.js` after changing a layout or a sample word.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
 - `keyboards/<id>/`: Keyman projects. Only the metadata (`.kpj`, `.kps`, readme/welcome pages,
   README, HISTORY, LICENSE) is tracked.

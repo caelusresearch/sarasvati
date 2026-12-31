@@ -56,6 +56,34 @@
     box.setSelectionRange(start, end);
     const done = text ? document.execCommand('insertText', false, text) : document.execCommand('delete');
     if (!done) { box.setRangeText(text, start, end, 'end'); save(); }
+    reveal();
+  }
+
+  // Browsers don't scroll the box to text typed by a script, so find the cursor's line in a copy
+  // of the text and scroll to it.
+  const mirror = document.createElement('div');
+  mirror.className = 'mirror';
+  mirror.setAttribute('aria-hidden', 'true');
+  function reveal() {
+    if (box.scrollHeight <= box.clientHeight) return;
+    const at = box.selectionEnd, text = box.value + '\u200b';
+    // After a line break the cursor is on the line of the next character.
+    const from = at && text[at - 1] !== '\n' ? at - 1 : at;
+    mirror.textContent = text;
+    mirror.lang = box.lang;
+    mirror.style.fontSize = box.style.fontSize;
+    mirror.style.width = box.clientWidth + 'px';
+    box.after(mirror);
+    const range = document.createRange();
+    range.setStart(mirror.firstChild, from);
+    range.setEnd(mirror.firstChild, from + 1);
+    const rect = [...range.getClientRects()].at(-1) || range.getBoundingClientRect();
+    const line = parseFloat(getComputedStyle(mirror).lineHeight), edge = 10;
+    const middle = (rect.top + rect.bottom) / 2 - mirror.getBoundingClientRect().top;
+    mirror.remove();
+    const top = middle - line / 2 - edge, bottom = middle + line / 2 + edge;
+    if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+    else if (top < box.scrollTop) box.scrollTop = top;
   }
 
   function strike(code, layer) {
@@ -291,6 +319,7 @@
     size[m] = Math.min(MAX, Math.max(MIN, size[m] + step));
     box.style.fontSize = size[m] + 'px';
     $('smaller').disabled = size[m] === MIN; $('larger').disabled = size[m] === MAX;
+    reveal();
     if (step) { store('size-' + m, size[m]); say(`Text size ${size[m]}.`); }
   }
   $('smaller').addEventListener('click', () => setSize(-2));
@@ -349,5 +378,7 @@
   useKeyboard(stored('keyboard'));
   box.setSelectionRange(box.value.length, box.value.length);
   box.focus({ preventScroll: true });
+  reveal();
+  document.fonts?.ready.then(reveal);
   if (!stored('welcomed')) $('welcome').showModal();
 }
