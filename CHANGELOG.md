@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed the Sarasvati Kannada font. The project is now only the Bharati and Sharada keyboards.
+
 ## 1.1 (2026-12-10)
 
 ### Keyboards
@@ -14,7 +18,7 @@
 ### Font
 
 - First preview of **Sarasvati Kannada** (version 0.001): a Kannada typeface based on Noto
-  Serif Kannada, with Latin from Noto Serif, in nine weights. See font/README.md.
+  Serif Kannada, with Latin from Noto Serif, in nine weights.
 
 ## 1.0 (2026-12-10)
 

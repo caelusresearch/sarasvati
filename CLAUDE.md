@@ -30,15 +30,6 @@ Key placement is decided by the maintainer: propose options with their trade-off
 - `docs/how-it-works.md` (conversion and tests), `docs/macos-notes.md` (bundles, caching,
   icon limits). Keep them current when behaviour changes.
 
-## Font (font/)
-
-Sarasvati Kannada, a modified version of Noto Serif Kannada (SIL OFL), is the one deliberate
-exception to "no third-party material"; its Latin is merged at build time from Noto Serif
-(pinned tag in `scripts/build_font.py`). Keep Noto's copyright lines and the OFL, credit
-Noto, and never use "Noto" in the font's name. Edit only `font/sources/SarasvatiKannada.glyphs`;
-every master must stay point-compatible so the variable font interpolates. `npm run
-build:font` builds into `build/font/`; `tests/font.html` shows the build. See font/README.md.
-
 ## Commands
 
 ```bash
