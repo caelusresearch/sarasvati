@@ -74,6 +74,8 @@ new page with files the browser kept from the old one.
 - The header, menu, theme button and footer copy caelusresearch.io, so the page reads as part of that
   site. The menu links are written out in `index.html`: when the menu there changes, change it here
   too. `theme.js` sets White, Night or Auto before the page paints.
+- Browsers don't scroll a text box to text that a script types, so `reveal` finds the cursor's line in
+  an unseen copy of the text and scrolls to it.
 - Long text makes the box fill the window below the header. It keeps its own text size, but the text is the same.
 - The practice words are in a welcome window, shown on the first visit and from "Try a word".
 - Cloudflare Pages (project `sarasvati`) builds and publishes the page with `npm run build:online`
