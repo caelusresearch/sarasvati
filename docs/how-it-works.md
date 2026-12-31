@@ -69,7 +69,10 @@ from the same rules as the Keyman keyboards, so a layout change reaches the page
 - `page.js` handles the real keyboard (by key position, whatever layout the computer uses), the
   on-screen keyboard and the practice words in `words.js`. Browsers won't start a selection inside
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
-- Long text makes the box fill the window. It keeps its own text size, but the text is the same.
+- The header, menu, theme button and footer copy caelusresearch.io, so the page reads as part of that
+  site. The menu links are written out in `index.html`: when the menu there changes, change it here
+  too. `theme.js` sets White, Night or Auto before the page paints.
+- Long text makes the box fill the window below the header. It keeps its own text size, but the text is the same.
 - The practice words are in a welcome window, shown on the first visit and from "Try a word".
 - Cloudflare Pages (project `sarasvati`) builds and publishes the page with `npm run build:online`
   when the production branch changes. `_headers` sets its security headers: a new outside script,
