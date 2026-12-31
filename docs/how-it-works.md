@@ -56,6 +56,14 @@ chain. [Keyman](https://keyman.com) can, with context rules.
 The same script writes the on-screen keyboard (`.kvks`). The Keyman compiler (`kmc`) then
 builds the `.kmp` packages, which include the icons drawn by `scripts/icon.swift`.
 
+## Submitting to the Keyman repository (`scripts/keyman_submission.py`)
+
+After a build, this lays both keyboards out as
+[keymanapp/keyboards](https://github.com/keymanapp/keyboards) expects them, in
+`dist/keyman-submission/release/`. Copy `release/` over a fork of that repository and open the
+pull request from there. The help page for help.keyman.com is made from `welcome.htm`, so edit
+only `welcome.htm`.
+
 ## Testing
 
 ### `npm test` (`tests/verify.py`)
