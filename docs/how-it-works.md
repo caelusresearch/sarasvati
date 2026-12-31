@@ -62,7 +62,8 @@ After a build, this lays both keyboards out as
 [keymanapp/keyboards](https://github.com/keymanapp/keyboards) expects them, in
 `dist/keyman-submission/release/`. Copy `release/` over a fork of that repository and open the
 pull request from there. The help page for help.keyman.com is made from `welcome.htm`, so edit
-only `welcome.htm`.
+only `welcome.htm`. There Sharada is listed as Sharada Kannada (`sharada_kannada`), because
+Sharada is also the name of a script; `LISTING` in the script sets this.
 
 ## Testing
 
