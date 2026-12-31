@@ -125,7 +125,7 @@ regenerated from it; don't edit the generated files. Kannada-only differences li
 | `scripts/mac_bundle.sh` | Packages a layout as a macOS keyboard-layout bundle |
 | `scripts/build_online.py` | Builds the online typing page into `build/online/` |
 | `scripts/build-web.sh` | Builds the keyboards for KeymanWeb, for browser testing |
-| `online/` | The online typing page (prototype) and its typing engine |
+| `online/` | The [online typing page](https://sarasvati.caelusresearch.io) and its typing engine |
 | `keyboards/` | Keyman projects: package metadata, readme and welcome pages |
 | `tests/verify.py` | Compares Mac and Keyman behaviour on random key sequences |
 | `tests/online.js` | Compares the online page's typing engine with the Mac layouts |

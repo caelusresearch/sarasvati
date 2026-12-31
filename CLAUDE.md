@@ -20,8 +20,8 @@ Key placement is decided by the maintainer: propose options with their trade-off
 
 - `layouts/bharati.keylayout`: change it (or `scripts/bharati_to_sharada.py` for Kannada-only
   differences), then run `./build.sh`.
-- `online/`: the online typing page (prototype); `scripts/build_online.py` adds the layouts and writes
-  `build/online/`.
+- `online/`: the online typing page, https://sarasvati.caelusresearch.io (Cloudflare Pages);
+  `scripts/build_online.py` adds the layouts and writes `build/online/`.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
 - `keyboards/<id>/`: Keyman projects. Only the metadata (`.kpj`, `.kps`, readme/welcome pages,
   README, HISTORY, LICENSE) is tracked.

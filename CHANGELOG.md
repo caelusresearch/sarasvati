@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Added a prototype of an online typing page for both keyboards (`online/`),
-  with a PDF of 30 sample words and their keys to download.
+- Added an online typing page for both keyboards (`online/`), at
+  <https://sarasvati.caelusresearch.io>, with a PDF of 30 sample words and their keys to download.
 - Removed the Sarasvati Kannada font. The project is now only the Bharati and Sharada keyboards.
 - Added a code of conduct, a security policy, issue and pull request templates, and automatic
   tests and builds on GitHub.

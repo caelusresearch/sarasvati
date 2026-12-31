@@ -56,9 +56,10 @@ chain. [Keyman](https://keyman.com) can, with context rules.
 The same script writes the on-screen keyboard (`.kvks`). The Keyman compiler (`kmc`) then
 builds the `.kmp` packages, which include the icons drawn by `scripts/icon.swift`.
 
-## The online typing page (`online/`, prototype)
+## The online typing page (`online/`)
 
-A static page for typing Devanagari and Kannada in a browser, with no installation.
+A static page for typing Devanagari and Kannada in a browser, with no installation, at
+<https://sarasvati.caelusresearch.io>.
 `npm run build:online` writes the finished page to `build/online/`: the files in `online/`, plus
 `layouts.js`, which holds both layouts as tables. `scripts/build_online.py` makes those tables
 from the same rules as the Keyman keyboards, so a layout change reaches the page on the next build.
@@ -70,6 +71,9 @@ from the same rules as the Keyman keyboards, so a layout change reaches the page
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
 - Long text makes the box fill the window. It keeps its own text size, but the text is the same.
 - The practice words are in a welcome window, shown on the first visit and from "Try a word".
+- Cloudflare Pages (project `sarasvati`) builds and publishes the page with `npm run build:online`
+  when the production branch changes. `_headers` sets its security headers: a new outside script,
+  style or font source must be added there first.
 - `sarasvati-sample-words.pdf` is a sheet of 30 words, each in Kannada and Sanskrit, with the keys
   that type both. It is made separately, so replace it if a key used in it changes.
 - Each script has a fixed typeface: Tiro Devanagari Sanskrit, Noto Serif Kannada, and Inter for
