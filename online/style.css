@@ -39,7 +39,8 @@ textarea { display: block; width: 100%; min-height: 128px; padding: 10px 18px; r
 textarea::placeholder { color: var(--muted); opacity: 1 }
 .note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin: 2px 0 8px; font-size: 14px; color: var(--muted) }
 
-.note button { border: 0; padding: 0; min-height: 40px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.note .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px }
+.note button, .note a { border: 0; padding: 0; min-height: 40px; line-height: 40px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 
 .desk { background: var(--desk); padding-block: clamp(12px, 1.8vw, 20px) }
 .desk .wrap { padding-inline: max(6px, 2vw) }

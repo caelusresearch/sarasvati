@@ -70,6 +70,8 @@ from the same rules as the Keyman keyboards, so a layout change reaches the page
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
 - Long text makes the box fill the window. It keeps its own text size, but the text is the same.
 - The practice words are in a welcome window, shown on the first visit and from "Try a word".
+- `sarasvati-sample-words.pdf` is a sheet of 30 words, each in Kannada and Sanskrit, with the keys
+  that type both. It is made separately, so replace it if a key used in it changes.
 - Each script has a fixed typeface: Tiro Devanagari Sanskrit, Noto Serif Kannada, and Inter for
   Latin letters, European digits and punctuation.
 - With the on-screen keyboard hidden, holding Ctrl+Option+Shift (Ctrl+Alt+Shift) shows it in a
