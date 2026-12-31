@@ -20,6 +20,8 @@ Key placement is decided by the maintainer: propose options with their trade-off
 
 - `layouts/bharati.keylayout`: change it (or `scripts/bharati_to_sharada.py` for Kannada-only
   differences), then run `./build.sh`.
+- `online/`: the online typing page, https://sarasvati.caelusresearch.io (Cloudflare Pages);
+  `scripts/build_online.py` adds the layouts and writes `build/online/`.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
 - `keyboards/<id>/`: Keyman projects. Only the metadata (`.kpj`, `.kps`, readme/welcome pages,
   README, HISTORY, LICENSE) is tracked.
@@ -36,6 +38,8 @@ Key placement is decided by the maintainer: propose options with their trade-off
 npm install          # Keyman compiler (kmc 18), once
 npm run build        # = ./build.sh: everything into build/ and dist/
 npm test             # tests/verify.py: Mac vs Keyman model, 20k sequences per layout
+npm run build:online # online typing page into build/online/
+npm run test:online  # builds it, then its engine vs the Mac model: 800 sequences per layout
 npm run build:web    # KeymanWeb build + 800 test vectors per keyboard into build/web/
 npm run serve        # serves the repository at http://localhost:8765 for the browser tests
 ```

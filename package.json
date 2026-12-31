@@ -15,6 +15,9 @@
     "build": "./build.sh",
     "pretest": "python3 scripts/bharati_to_sharada.py layouts/bharati.keylayout build/sharada.keylayout",
     "test": "python3 tests/verify.py layouts/bharati.keylayout build/sharada.keylayout",
+    "build:online": "npm run --silent pretest && python3 scripts/build_online.py layouts/bharati.keylayout build/sharada.keylayout build/online",
+    "pretest:online": "npm run --silent build:online && python3 tests/web/mkvectors.py build/web",
+    "test:online": "node tests/online.js",
     "build:web": "scripts/build-web.sh",
     "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
   },

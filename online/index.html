@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarasvati online keyboard</title>
+<meta name="description" content="Type Devanagari and Kannada in the browser with the Bharati and Sharada keyboard layouts, then copy the text.">
+<link rel="canonical" href="https://sarasvati.caelusresearch.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+Kannada&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Type in Devanagari and Kannada</h1>
+  <p>Type a consonant and then a vowel, and the vowel joins it.</p>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="bar">
+      <div class="choice" role="radiogroup" aria-label="Keyboard">
+        <button type="button" role="radio" id="pick-bharati" data-pick="bharati">Bharati <span lang="sa">क</span></button>
+        <button type="button" role="radio" id="pick-sharada" data-pick="sharada">Sharada <span lang="kn">ಕ</span></button>
+        <button type="button" role="radio" id="pick-english" data-pick="english">English</button>
+      </div>
+      <div class="font">
+        <button type="button" id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
+        <button type="button" id="larger" aria-label="Larger text" title="Larger text">A+</button>
+      </div>
+      <label class="switch"><input type="checkbox" role="switch" id="long"> Long text</label>
+      <label class="switch"><input type="checkbox" role="switch" id="show"> Show keyboard</label>
+      <div class="actions">
+        <button type="button" class="icon" id="clear" aria-label="Clear" title="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v5.5M14 10.5v5.5"/></svg></button>
+        <button type="button" class="icon" id="copy" aria-label="Copy text" title="Copy text"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sheets" d="M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9"/><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      </div>
+    </div>
+    <textarea id="text" rows="2" aria-label="Your text" placeholder="Start typing" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <p class="note"><span id="status" role="status"></span> <span class="links"><button type="button" id="try">Try a word</button> <a id="sample-words" href="sarasvati-sample-words.pdf" download="Sample Words for Sarasvati.pdf">Download sample words (PDF)</a></span></p>
+  </div>
+
+  <section class="desk" id="desk" aria-label="On-screen keyboard">
+    <div class="wrap"><div id="board"></div></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>What you type stays in this browser. It is kept here for your next visit until you clear it.</p>
+  <p><a href="https://github.com/caelusresearch/sarasvati/releases/latest">Install the keyboards on macOS or Windows</a>
+  <a href="https://github.com/caelusresearch/sarasvati">Source code</a></p>
+</footer>
+
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <h2 id="welcome-title">Try a word</h2>
+  <p>Choose a word to watch it being typed. A vowel joins the consonant before it, and F types the halant, which joins two consonants.</p>
+  <div class="words">
+    <div><h3>Bharati</h3><div id="words-bharati"></div></div>
+    <div><h3>Sharada</h3><div id="words-sharada"></div></div>
+  </div>
+  <div class="actions"><button type="button" class="main" id="begin" autofocus>Start typing</button></div>
+</dialog>
+
+<dialog id="sure" aria-labelledby="sure-title" aria-describedby="sure-text">
+  <h2 id="sure-title">Are you sure?</h2>
+  <p id="sure-text">This clears all the text in the box.</p>
+  <div class="actions">
+    <button type="button" id="sure-no" autofocus>Cancel</button>
+    <button type="button" id="sure-yes" class="main">Clear</button>
+  </div>
+</dialog>
+
+<script src="layouts.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -103,6 +103,7 @@ installed. `npm test` needs only Python 3 and npm, so it also runs on Windows an
 npm install        # installs the Keyman compiler (kmc) locally
 npm run build      # or ./build.sh: builds everything into dist/
 npm test           # checks that the Windows keyboards behave like the Mac layouts
+npm run build:online   # builds the online typing page into build/online/ (needs only Python and npm)
 ```
 
 The build never sends data to keyman.com (`kmc --no-error-reporting`).
@@ -122,9 +123,12 @@ regenerated from it; don't edit the generated files. Kannada-only differences li
 | `scripts/to_keyman.py` | Converts a layout into Keyman source (`.kmn`) and on-screen keyboard (`.kvks`) |
 | `scripts/icon.swift` | Draws the icons for macOS (`.icns`) and Windows (`.ico`) |
 | `scripts/mac_bundle.sh` | Packages a layout as a macOS keyboard-layout bundle |
+| `scripts/build_online.py` | Builds the online typing page into `build/online/` |
 | `scripts/build-web.sh` | Builds the keyboards for KeymanWeb, for browser testing |
+| `online/` | The [online typing page](https://sarasvati.caelusresearch.io) and its typing engine |
 | `keyboards/` | Keyman projects: package metadata, readme and welcome pages |
 | `tests/verify.py` | Compares Mac and Keyman behaviour on random key sequences |
+| `tests/online.js` | Compares the online page's typing engine with the Mac layouts |
 | `tests/web/` | Browser tests running the keyboards in the real KeymanWeb engine |
 | `docs/` | [How it works](docs/how-it-works.md) and [macOS notes](docs/macos-notes.md) |
 | `archive/chintamani/` | Bharati's predecessor, Chintamani, kept for history |
