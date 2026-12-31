@@ -124,6 +124,7 @@ regenerated from it; don't edit the generated files. Kannada-only differences li
 | `scripts/icon.swift` | Draws the icons for macOS (`.icns`) and Windows (`.ico`) |
 | `scripts/mac_bundle.sh` | Packages a layout as a macOS keyboard-layout bundle |
 | `scripts/build_online.py` | Builds the online typing page into `build/online/` |
+| `scripts/build_pdfs.js` | Makes the PDFs offered on the online page: both layouts and the sample words |
 | `scripts/build-web.sh` | Builds the keyboards for KeymanWeb, for browser testing |
 | `online/` | The [online typing page](https://sarasvati.caelusresearch.io) and its typing engine |
 | `keyboards/` | Keyman projects: package metadata, readme and welcome pages |

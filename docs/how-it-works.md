@@ -79,8 +79,10 @@ new page with files the browser kept from the old one.
 - Cloudflare Pages (project `sarasvati`) builds and publishes the page with `npm run build:online`
   when the production branch changes. `_headers` sets its security headers: a new outside script,
   style or font source must be added there first.
-- `sarasvati-sample-words.pdf` is a sheet of 30 words, each in Kannada and Sanskrit, with the keys
-  that type both. It is made separately, so replace it if a key used in it changes.
+- The page offers three PDFs: a sheet for each layout, and 30 sample words with the keys that type
+  them in both scripts. `scripts/build_pdfs.js` makes them, with their title, author, subject and
+  keywords, from the layouts and `scripts/sample-words.json`. They are tracked in `online/`, so run
+  it again (the command is at its top) after changing a layout or a word.
 - Each script has a fixed typeface: Tiro Devanagari Sanskrit, Noto Serif Kannada, and Inter for
   Latin letters, European digits and punctuation.
 - With the on-screen keyboard hidden, holding Ctrl+Option+Shift (Ctrl+Alt+Shift) shows it in a
