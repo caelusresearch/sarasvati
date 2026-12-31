@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarasvati online keyboard</title>
 <meta name="description" content="Type Devanagari and Kannada in the browser with the Bharati and Sharada keyboard layouts, then copy the text.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+Kannada&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Devanagari&family=Noto+Sans+Kannada&family=Noto+Serif+Devanagari&family=Noto+Serif+Kannada&family=Tiro+Devanagari+Sanskrit&family=Tiro+Kannada&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap">
   <h1>Type in Devanagari and Kannada</h1>
-  <p>Use your own keyboard or tap the keys below. Type a consonant and then a vowel, and the vowel joins it.</p>
+  <p>Type a consonant and then a vowel, and the vowel joins it.</p>
 </header>
 
 <main>
@@ -22,16 +22,28 @@
         <button type="button" role="radio" id="pick-sharada" data-pick="sharada">Sharada <span lang="kn">ಕ</span></button>
         <button type="button" role="radio" id="pick-english" data-pick="english">English</button>
       </div>
+      <div class="choice" role="radiogroup" aria-label="Mode">
+        <button type="button" role="radio" id="mode-try" data-mode="try">Try</button>
+        <button type="button" role="radio" id="mode-long" data-mode="long">Long text</button>
+      </div>
+    </div>
+    <div class="bar tools">
+      <div class="font">
+        <select id="font" aria-label="Font"></select>
+        <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+        <button type="button" id="larger" aria-label="Larger text">A+</button>
+      </div>
+      <label class="switch"><input type="checkbox" role="switch" id="show"> Show keyboard</label>
       <div class="actions">
         <button type="button" id="clear">Clear</button>
         <button type="button" id="copy" class="main">Copy text</button>
       </div>
     </div>
-    <textarea id="text" rows="4" aria-label="Your text" placeholder="Start typing" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <textarea id="text" rows="2" aria-label="Your text" placeholder="Start typing" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
     <p class="note"><span id="status" role="status"></span></p>
   </div>
 
-  <section class="desk" aria-label="On-screen keyboard">
+  <section class="desk" id="desk" aria-label="On-screen keyboard">
     <div class="wrap"><div id="board"></div></div>
   </section>
 
@@ -47,6 +59,15 @@
   <p><a href="https://github.com/caelusresearch/sarasvati/releases/latest">Install the keyboards on macOS or Windows</a>
   <a href="https://github.com/caelusresearch/sarasvati">Source code</a></p>
 </footer>
+
+<dialog id="sure" aria-labelledby="sure-title" aria-describedby="sure-text">
+  <h2 id="sure-title">Are you sure?</h2>
+  <p id="sure-text">This clears all the text in the box.</p>
+  <div class="actions">
+    <button type="button" id="sure-no" autofocus>Cancel</button>
+    <button type="button" id="sure-yes" class="main">Clear</button>
+  </div>
+</dialog>
 
 <script src="layouts.js"></script>
 <script src="words.js"></script>

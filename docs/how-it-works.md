@@ -68,9 +68,13 @@ from the same rules as the Keyman keyboards, so a layout change reaches the page
 - `page.js` handles the real keyboard (by key position, whatever layout the computer uses), the
   on-screen keyboard and the practice words in `words.js`. Browsers won't start a selection inside
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
+- The page has two modes: Try, with practice words, and Long text, where the box fills the window.
+  Both edit the same text; each keeps its own text size. The typeface is chosen per script.
+- With the on-screen keyboard hidden, holding Ctrl+Option+Shift (Ctrl+Alt+Shift) shows it in a
+  popover until a key is released.
 - Option is AltGr or right Alt on Windows and Linux. Unlike the installed keyboards, the
   numeric keypad is left to the browser.
-- The page keeps the text in the browser's local storage and sends it nowhere. The fonts come from
+- The page keeps the text and settings in the browser's local storage and sends it nowhere. The fonts come from
   Google Fonts. It uses no inline scripts or styles, so a strict Content-Security-Policy works.
 
 ## Submitting to the Keyman repository (`scripts/keyman_submission.py`)

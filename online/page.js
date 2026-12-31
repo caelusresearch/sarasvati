@@ -32,6 +32,8 @@
   let latched = 0;    // Shift and Option tapped on the screen, for one key
   let rightAlt = false;
   let playing = 0;
+  let mode = 'try';
+  let peeking = false;   // Ctrl+Option+Shift is held
 
   // ---- typing ----
   function state() {
@@ -45,8 +47,10 @@
     if (start === end && !text) return;
     // Browsers won't start a selection inside a cluster such as स्त, so replace the whole word.
     if (start < end) {
-      const wordStart = start - box.value.slice(0, start).match(/\S*$/)[0].length;
-      text = box.value.slice(wordStart, start) + text;
+      const before = box.value.slice(0, start);
+      let wordStart = start;
+      while (wordStart && !/\s/.test(before[wordStart - 1])) wordStart--;
+      text = before.slice(wordStart) + text;
       start = wordStart;
     }
     box.focus({ preventScroll: true });
@@ -78,6 +82,9 @@
   }
   function readModifiers(e) {
     held = (e.shiftKey ? SHIFT : 0) | (optionDown(e) ? OPTION : 0) | (e.getModifierState('CapsLock') ? CAPS : 0);
+    // AltGr can arrive as Ctrl+Alt on Windows, and Shift+AltGr types characters.
+    peeking = e.ctrlKey && e.altKey && e.shiftKey && !e.getModifierState('AltGraph');
+    showDesk();
   }
   addEventListener('keydown', (e) => {
     if (e.code === 'AltRight') rightAlt = true;
@@ -91,7 +98,7 @@
     keyEl(e.code)?.classList.remove('down');
     draw();
   });
-  addEventListener('blur', () => { held = 0; rightAlt = false; for (const k of document.querySelectorAll('.down')) k.classList.remove('down'); draw(); });
+  addEventListener('blur', () => { held = 0; rightAlt = peeking = false; showDesk(); for (const k of document.querySelectorAll('.down')) k.classList.remove('down'); draw(); });
 
   function onKey(e) {
     if (/^(Shift|Alt|Control|Meta|CapsLock)/.test(e.code)) {
@@ -153,7 +160,9 @@
 
   // Each key shows what it would type now, so after a consonant the vowels show joined to it.
   function draw() {
-    const layout = LAYOUTS[current], now = state(), layer = held | latched;
+    const layout = LAYOUTS[current], now = state();
+    // The popover shows the plain keys, not the layer of the keys that hold it open.
+    const layer = $('desk').classList.contains('peek') ? held & CAPS : held | latched;
     for (const [code, plain] of ROWS.flat()) {
       const k = keyEl(code), r = press(layout, now, code, layer);
       const shifted = layer & SHIFT ? null : press(layout, -1, code, layer | SHIFT);
@@ -190,7 +199,7 @@
   // ---- practice words ----
   function drawWords() {
     const list = WORDS[current];
-    $('practice').hidden = !list;
+    $('practice').hidden = !list || mode === 'long';
     $('words').replaceChildren(...(list || []).map((w) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -227,6 +236,9 @@
   }
 
   // ---- everything else ----
+  // On a touch screen the on-screen keys, while shown, replace the phone's own keyboard.
+  const touch = matchMedia('(hover: none) and (pointer: coarse)');
+  function setInputMode() { box.inputMode = touch.matches && $('show').checked && current !== 'english' ? 'none' : 'text'; }
   function store(key, value) { try { localStorage.setItem('sarasvati-' + key, value); } catch { /* storage may be off */ } }
   function stored(key) { try { return localStorage.getItem('sarasvati-' + key); } catch { return null; } }
   function save() { store('text', box.value); }
@@ -234,30 +246,84 @@
 
   function hint() {
     say(current === 'english' ? 'Your own keyboard types as usual.'
-      : `Numbers type ${current === 'bharati' ? 'Devanagari' : 'Kannada'} digits. Use ${OPTION_NAME} for 0 to 9.`);
+      : `Numbers type ${current === 'bharati' ? 'Devanagari' : 'Kannada'} digits. Use ${OPTION_NAME} for 0 to 9.`
+        + ($('show').checked || touch.matches ? '' : ` Hold Ctrl+${MAC ? 'Option' : 'Alt'}+Shift to see the keyboard.`));
   }
 
   function pick(id) {
     current = id; playing = 0; latched = 0; forget();
-    for (const b of document.querySelectorAll('[data-pick]')) {
-      b.setAttribute('aria-checked', b.dataset.pick === id);
-      b.tabIndex = b.dataset.pick === id ? 0 : -1;
-    }
     box.lang = LANG[id];
     store('keyboard', id);
-    hint();
-    drawWords(); draw();
+    setInputMode(); hint();
+    drawFonts(); drawWords(); draw();
   }
-  const picks = [...document.querySelectorAll('[data-pick]')];
-  for (const b of picks) {
-    b.addEventListener('click', () => { pick(b.dataset.pick); box.focus({ preventScroll: true }); });
-    b.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      const next = picks[(picks.indexOf(b) + step + picks.length) % picks.length];
-      pick(next.dataset.pick); next.focus();
-    });
+
+  // Try is the short page with practice words. In Long text the box fills the window.
+  function setMode(id) {
+    mode = id; playing = 0;
+    document.documentElement.classList.toggle('long', id === 'long');
+    store('mode', id);
+    setSize(0); drawWords();
+  }
+
+  function showDesk() {
+    const shown = $('show').checked;
+    $('desk').hidden = !shown && !peeking;
+    $('desk').classList.toggle('peek', !shown && peeking);
+  }
+  $('show').addEventListener('change', () => {
+    store('show', $('show').checked ? 'yes' : 'no');
+    latched = 0;
+    showDesk(); setInputMode(); hint(); draw();
+    box.focus({ preventScroll: true });
+  });
+
+  // ---- font ----
+  const FONTS = {
+    sa: ['Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', 'Noto Sans Devanagari'],
+    kn: ['Noto Serif Kannada', 'Tiro Kannada', 'Noto Sans Kannada'],
+  };
+  const font = {};
+  for (const lang of ['sa', 'kn']) font[lang] = FONTS[lang].includes(stored('font-' + lang)) ? stored('font-' + lang) : FONTS[lang][0];
+  let script = 'sa';   // the script whose font the menu sets; English keeps the last one
+  function drawFonts() {
+    if (current !== 'english') script = LANG[current];
+    $('font').replaceChildren(...FONTS[script].map((f) => new Option(f, f, false, f === font[script])));
+    box.style.fontFamily = `"${font.sa}", "${font.kn}", "Kohinoor Devanagari", "Kannada Sangam MN", "Nirmala UI", serif`;
+  }
+  $('font').addEventListener('change', () => { font[script] = $('font').value; store('font-' + script, font[script]); drawFonts(); });
+
+  // Each mode keeps its own size, in pixels.
+  const MIN = 16, MAX = 72;
+  const size = { try: 32, long: 24 };
+  for (const m of ['try', 'long']) size[m] = Math.min(MAX, Math.max(MIN, Number(stored('size-' + m)) || size[m]));
+  function setSize(step) {
+    size[mode] = Math.min(MAX, Math.max(MIN, size[mode] + step));
+    box.style.fontSize = size[mode] + 'px';
+    $('smaller').disabled = size[mode] === MIN; $('larger').disabled = size[mode] === MAX;
+    if (step) { store('size-' + mode, size[mode]); say(`Text size ${size[mode]}.`); }
+  }
+  $('smaller').addEventListener('click', () => setSize(-2));
+  $('larger').addEventListener('click', () => setSize(2));
+
+  // A row of buttons of which one is on, moved through with the arrow keys.
+  function radios(name, choose) {
+    const all = [...document.querySelectorAll(`[data-${name}]`)];
+    const pickOne = (b) => {
+      for (const x of all) { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }
+      choose(b.dataset[name]);
+    };
+    for (const b of all) {
+      b.addEventListener('click', () => { pickOne(b); box.focus({ preventScroll: true }); });
+      b.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = all[(all.indexOf(b) + step + all.length) % all.length];
+        pickOne(next); next.focus();
+      });
+    }
+    return (id) => pickOne(all.find((b) => b.dataset[name] === id) || all[0]);
   }
   $('copy').addEventListener('click', async () => {
     if (!box.value) { say('There is nothing to copy yet.'); return; }
@@ -268,7 +334,11 @@
   });
   $('clear').addEventListener('click', () => {
     playing = 0;
-    if (!box.value) return;
+    if (box.value) $('sure').showModal(); else say('There is nothing to clear.');
+  });
+  $('sure-no').addEventListener('click', () => $('sure').close());
+  $('sure-yes').addEventListener('click', () => {
+    $('sure').close();
     replace(0, box.value.length, '');
     forget(); draw();
     say(`Cleared. Press ${MAC ? 'Command' : 'Ctrl'}+Z in the box to bring it back.`);
@@ -277,15 +347,14 @@
   box.addEventListener('pointerdown', () => { playing = 0; forget(); });
   document.addEventListener('selectionchange', draw);
 
-  // On a touch screen the keys below replace the phone's own keyboard.
-  const touch = matchMedia('(hover: none) and (pointer: coarse)');
-  const setInputMode = () => { box.inputMode = touch.matches && current !== 'english' ? 'none' : 'text'; };
   touch.addEventListener('change', setInputMode);
-  for (const b of picks) b.addEventListener('click', setInputMode);
+  const start = [radios('pick', pick), radios('mode', setMode)];
 
   box.value = stored('text') || '';
-  pick(LANG[stored('keyboard')] ? stored('keyboard') : 'bharati');
-  setInputMode();
+  $('show').checked = stored('show') !== 'no';
+  showDesk();
+  start[1](stored('mode') || 'try');
+  start[0](stored('keyboard') || 'bharati');
   box.setSelectionRange(box.value.length, box.value.length);
   box.focus({ preventScroll: true });
 }
