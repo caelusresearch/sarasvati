@@ -1,0 +1,30 @@
+name: Suggest a character or key
+description: Something is missing or awkward to type
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: keyboard
+    attributes:
+      label: Keyboard
+      options: [Bharati (Devanagari), Sharada (Kannada), Both]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like to type
+      description: The character or sequence, and what you do today instead.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's needed
+      description: For example, the language or kind of text that uses it.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where you would put it
+      description: The key, and what it would replace. The maintainer decides key placement.

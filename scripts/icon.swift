@@ -15,7 +15,7 @@ import AppKit
 import CoreText
 
 struct Style {
-    // The user's chosen style (measured from their old Chintamani icon): a full,
+    // The maintainer's chosen style (measured from the old Chintamani icon): a full,
     // sharp-cornered black square; the label's ink at most 58% of the height and 72% of the
     // width, centred. (Apple's wide "A" box isn't available to third-party layouts.)
     static let canvas: CGFloat = 16

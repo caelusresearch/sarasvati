@@ -1,0 +1,40 @@
+name: A key types the wrong thing
+description: Something types, looks or installs differently from what you expected
+labels: [bug]
+body:
+  - type: dropdown
+    id: keyboard
+    attributes:
+      label: Keyboard
+      options: [Bharati (Devanagari), Sharada (Kannada), Both]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Your macOS version, or your Windows and Keyman versions, and the keyboard version.
+      placeholder: macOS 15.5, Sharada 1.1
+    validations:
+      required: true
+  - type: textarea
+    id: keys
+    attributes:
+      label: What you typed
+      description: The keys, in order, and the app you typed in. Say if Caps Lock was on.
+      placeholder: K, then Shift+A, in TextEdit
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+      description: Paste the text itself if you can; a screenshot also helps.
+    validations:
+      required: true

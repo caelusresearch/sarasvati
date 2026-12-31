@@ -26,8 +26,13 @@ reasoning behind them are the most helpful.
    npm test
    ```
 
-   `npm test` must report 0 mismatches for both layouts.
-3. Describe the change and how you checked it.
+   `npm test` must report 0 mismatches for both layouts. The full build needs a Mac; the test
+   runs anywhere with Python 3 and npm. Both also run on every pull request.
+3. Open a pull request that describes the change and how you checked it.
+
+Please don't add layouts, icons or code copied from other projects.
+
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 By contributing, you agree that your contribution is released under the project's
 [MIT licence](LICENSE).

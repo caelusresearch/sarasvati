@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Removed the Sarasvati Kannada font. The project is now only the Bharati and Sharada keyboards.
+- Added a code of conduct, a security policy, issue and pull request templates, and automatic
+  tests and builds on GitHub.
+- `npm test` generates the Sharada layout itself, so it no longer needs a build first.
 
 ## 1.1 (2026-12-10)
 

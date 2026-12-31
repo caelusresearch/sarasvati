@@ -69,7 +69,8 @@ Full description in docs/how-it-works.md.
 
 ## Testing
 
-1. `npm test`: both layouts must report 0 mismatches.
+1. `npm test`: both layouts must report 0 mismatches. It generates Sharada first, so it needs no build.
+   `.github/workflows/ci.yml` runs it and a full macOS build on every pull request.
 2. Real engine: `npm run build:web` and `npm run serve`, open `/tests/web/autotest.html`,
    **click the text box**, then run `runTests('bharati','sa')` and `runTests('sharada','kn')`
    in the console: 800/800 each.

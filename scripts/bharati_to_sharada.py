@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Generate the Sharada (Kannada) layout from Bharati (Devanagari).
+r"""Generate the Sharada (Kannada) layout from Bharati (Devanagari).
 
 Sharada is Bharati with every Devanagari character replaced by its Kannada partner, so both
-scripts share one set of key habits. Both layouts are the user's own work (Bharati was made from
+scripts share one set of key habits. Both layouts are the maintainer's own work (Bharati was made from
 scratch, and Sharada is generated from it).
 
-Sharada-specific changes (decided by the user, 2026-12-10):
+Sharada-specific changes (decided by the maintainer, 2026-12-10):
 - E and O give the short vowels ಎ/ೆ and ಒ/ೊ; Shift+E and Shift+O give the long ಏ/ೇ and ಓ/ೋ.
   (In Bharati, E and Shift+E both give ए/े, and O and Shift+O both give ओ/ो.)
 - Shift+L gives ಳ (already ळ in Bharati, so this comes for free).
 - ಸ + Shift+X gives ಸಕ್ಷ, as स + Shift+X gives सक्ष in Bharati. (Bharati's Shift+X action has an
   entry giving ऽ for "Dead Key State 0", but no key leads to that state, so it never fires.)
 - । and ॥ stay as they are: Unicode has no Kannada dandas; Kannada uses U+0964/U+0965.
-- Punctuation (decided by the user, 2026-12-10): . types a full stop (। in Bharati),
+- Punctuation (decided by the maintainer, 2026-12-10): . types a full stop (। in Bharati),
   \ types । (\ in Bharati), and Shift+\ types ॥ as in Bharati.
 - Extra Kannada characters on Shift+Option (Shift+AltGr on Windows), added here because
-  Bharati has no partner for them (decided by the user, 2026-12-10):
+  Bharati has no partner for them (decided by the maintainer, 2026-12-10):
     Shift+Option+R  ಱ  (behaves like ರ: takes vowel signs, ೃ, …)
     Shift+Option+L  ೞ  (behaves like ಳ)
     Shift+Option+.  ಼  nukta (after a consonant, the vowel signs still attach: ಜ಼ಾ)
@@ -26,6 +26,7 @@ Sharada-specific changes (decided by the user, 2026-12-10):
 Usage: bharati_to_sharada.py <bharati.keylayout> <sharada.keylayout>
 """
 import html
+import os
 import re
 import sys
 
@@ -86,6 +87,7 @@ def main(src, dst):
     left = sorted({c for c in text if 0x0900 <= ord(c) <= 0x097F and ord(c) not in KEEP})
     if left:
         sys.exit(f"Devanagari left over: {left}")
+    os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     open(dst, "w", encoding="utf-8").write(text)
 
 
