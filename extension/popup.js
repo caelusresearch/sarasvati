@@ -19,7 +19,7 @@ tellTheme();
       if (close) window.close();
     } else {
       show(null);
-      status.textContent = "Chrome doesn't let extensions type on this page. Try it on an ordinary website.";
+      status.textContent = "Extensions can't type on this page. Try it on an ordinary website.";
     }
   }
   for (const r of radios) {

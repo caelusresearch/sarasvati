@@ -98,7 +98,8 @@ new page with files the browser kept from the old one.
 
 Types into the text boxes of other websites. `npm run build:extension` writes `build/extension/`, to
 load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the files in
-`extension/`, plus `engine.js` and `layouts.js` from the online page.
+`extension/`, plus `engine.js` and `layouts.js` from the online page. Microsoft Edge takes the same
+package, so text that people see shouldn't name Chrome.
 
 - **Access.** The only access to pages is `activeTab`: Chrome grants it for one tab when the person
   clicks the button or presses the shortcut there, and takes it back when the tab goes to another

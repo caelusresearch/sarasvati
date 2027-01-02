@@ -182,7 +182,7 @@ async function type(page, text) { for (const k of keys(text)) await press(page, 
   await popup.goto(`chrome-extension://${id}/popup.html`);
   await popup.click('text=Sharada');
   await popup.waitForSelector('#status:not(:empty)');
-  check('popup explains a page it may not use', (await popup.textContent('#status')).startsWith("Chrome doesn't let"), true);
+  check('popup explains a page it may not use', (await popup.textContent('#status')).startsWith("Extensions can't type"), true);
   check('popup errors', errors.join(), '');
 
   console.log(failed ? `${failed} mismatches` : 'All extension checks passed');
