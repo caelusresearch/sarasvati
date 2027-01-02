@@ -57,6 +57,19 @@ or [build them yourself](#building); the build puts them in `dist/`.
 To update, install the new `.kmp`. If Keyman doesn't offer to replace the old version,
 uninstall it first in **Keyman Configuration**.
 
+### Chrome extension (test version)
+
+It types straight into web pages on any computer, with nothing else to install. It isn't in the
+Chrome Web Store yet, so build it (`npm run build:extension`, which needs only Python and npm) and load it:
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose `build/extension/`.
+3. Click a text box on a website, then the Sarasvati button (it may be under the puzzle piece),
+   and pick Bharati or Sharada. Alt+Shift+K (Option+Shift+K on a Mac) turns it on and off.
+
+It is on only in tabs where you turn it on, until that tab goes to another site, and sends nothing
+anywhere. Password, e-mail and number boxes keep your ordinary keyboard.
+
 ### Differences on Windows
 
 - **Option on the Mac is AltGr (right Alt) on Windows.** In both layouts Option types the

@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - run: npm test
       - run: npm run test:online
+      - run: npm run build:extension
 
   build:
     name: Full build

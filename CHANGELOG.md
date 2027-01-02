@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a Chrome extension (`extension/`), a test version: it types Bharati and Sharada straight
+  into web pages, only in the tabs where it is turned on. It isn't in the Chrome Web Store yet.
 - Added an online typing page for both keyboards (`online/`), at
   <https://sarasvati.caelusresearch.io>, with PDFs to download: the Bharati layout, the
   Sharada layout, and 30 sample words with their keys. It has the header, menu and footer of caelusresearch.io.

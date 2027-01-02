@@ -94,6 +94,28 @@ new page with files the browser kept from the old one.
 - The page keeps the text and settings in the browser's local storage and sends it nowhere. The fonts come from
   Google Fonts. It uses no inline scripts or styles, so a strict Content-Security-Policy works.
 
+## The Chrome extension (`extension/`)
+
+Types into the text boxes of other websites. `npm run build:extension` writes `build/extension/`, to
+load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the files in
+`extension/`, plus `engine.js` and `layouts.js` from the online page.
+
+- **Access.** The only access to pages is `activeTab`: Chrome grants it for one tab when the person
+  clicks the button or presses the shortcut there, and takes it back when the tab goes to another
+  site. So installing shows no warning about reading websites. Don't add host permissions without
+  asking the maintainer. Frames from another site, such as embedded comment boxes, stay out of reach.
+- `background.js` remembers the keyboard of each tab until the browser closes, puts the script into
+  the page again after a move within the same site, and shows क or ಕ on the button.
+- `type.js` runs in the page. A vowel sign is added after its consonant and nothing is deleted, except
+  for the few keys that replace a letter (ऋ to ॠ). Before changing the text it sends the
+  `beforeinput` and `textInput` events of a real key, because editors such as Slate and Draft.js
+  make the change themselves; otherwise `execCommand` makes it, which keeps undo working.
+- Google Docs catches keys in a hidden box. It takes text from `beforeinput`, but deletes only on a
+  Backspace key event, so `type.js` sends one there.
+- Checked by hand on 2027-01-02 with CKEditor 5, CodeMirror 6, Draft.js, Lexical, Monaco, ProseMirror,
+  Quill, React, Slate and TinyMCE. Monaco with `editContext` on (VS Code on the web) gets no text from it.
+- The icons are drawn from `online/favicon.svg` by `scripts/extension_icons.js`, and are tracked.
+
 ## Submitting to the Keyman repository (`scripts/keyman_submission.py`)
 
 After a build, this lays both keyboards out as
@@ -121,6 +143,13 @@ Builds the online page, then checks its typing engine against the macOS simulato
 sequences per layout, and that the keys listed for each practice word type that word. It doesn't
 open a browser: after changing `page.js`, also type conjuncts with vowels (स्ते, ಸ್ಕಾ) by hand.
 `npm run serve` serves the page at <http://localhost:8765/build/online/>.
+
+### `npm run test:extension` (`tests/extension.js`)
+
+Loads the extension into a real Chromium, turns it on with its button, and types about 230 of the same
+sequences per layout into a text area, an input and a rich text box. It also checks passwords, frames,
+undo, moving within and between sites, and a small copy of how Google Docs listens. It needs
+`npm install --no-save playwright` and takes half a minute. Caps Lock and the numeric keypad aren't covered.
 
 ### Browser tests (`tests/web/`)
 

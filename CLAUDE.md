@@ -23,6 +23,8 @@ Key placement is decided by the maintainer: propose options with their trade-off
 - `online/`: the online typing page, https://sarasvati.caelusresearch.io (Cloudflare Pages);
   `scripts/build_online.py` adds the layouts and writes `build/online/`.
   Its PDFs are tracked: rerun `scripts/build_pdfs.js` after changing a layout or a sample word.
+- `extension/`: the Chrome extension (Manifest V3). `npm run build:extension` adds the online page's
+  `engine.js` and `layouts.js`. Keep its permissions to `activeTab`, `scripting` and `storage`.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
 - `keyboards/<id>/`: Keyman projects. Only the metadata (`.kpj`, `.kps`, readme/welcome pages,
   README, HISTORY, LICENSE) is tracked.
@@ -41,6 +43,8 @@ npm run build        # = ./build.sh: everything into build/ and dist/
 npm test             # tests/verify.py: Mac vs Keyman model, 20k sequences per layout
 npm run build:online # online typing page into build/online/
 npm run test:online  # builds it, then its engine vs the Mac model: 800 sequences per layout
+npm run build:extension # Chrome extension into build/extension/ and a .zip for the store
+npm run test:extension  # the same, then types in a real Chromium (needs playwright)
 npm run build:web    # KeymanWeb build + 800 test vectors per keyboard into build/web/
 npm run serve        # serves the repository at http://localhost:8765 for the browser tests
 ```

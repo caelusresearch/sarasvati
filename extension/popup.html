@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sarasvati keyboards</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1 id="title">Keyboard in this tab</h1>
+<div role="radiogroup" aria-labelledby="title">
+  <label><input type="radio" name="keyboard" value="bharati"><span lang="sa">क</span> Bharati <small>Devanagari</small></label>
+  <label><input type="radio" name="keyboard" value="sharada"><span lang="kn">ಕ</span> Sharada <small>Kannada</small></label>
+  <label><input type="radio" name="keyboard" value=""><span>A</span> Off <small>Your own keyboard</small></label>
+</div>
+<p id="status" role="status"></p>
+<p id="shortcut" hidden><kbd></kbd> turns it on and off.</p>
+<p><a href="https://sarasvati.caelusresearch.io/" target="_blank" rel="noopener">See the keys and practise</a></p>
+<p class="quiet">It works only in tabs where you turn it on, and sends nothing anywhere.</p>
+<script src="popup.js"></script>
+</body>
+</html>

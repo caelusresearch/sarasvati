@@ -18,6 +18,9 @@
     "build:online": "npm run --silent pretest && python3 scripts/build_online.py layouts/bharati.keylayout build/sharada.keylayout build/online",
     "pretest:online": "npm run --silent build:online && python3 tests/web/mkvectors.py build/web",
     "test:online": "node tests/online.js",
+    "build:extension": "npm run --silent build:online && python3 scripts/build_extension.py",
+    "pretest:extension": "npm run --silent build:extension && python3 tests/web/mkvectors.py build/web",
+    "test:extension": "node tests/extension.js",
     "build:web": "scripts/build-web.sh",
     "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
   },
