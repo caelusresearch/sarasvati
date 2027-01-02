@@ -7,9 +7,11 @@
 </head>
 <body>
 <h1 id="title">Keyboard in this tab</h1>
+<!-- क in Tiro Devanagari Sanskrit and ಕ in Noto Serif Kannada, as on the online page. They are drawn as
+     shapes, because the popup loads nothing from the internet and most computers lack these fonts. -->
 <div role="radiogroup" aria-labelledby="title">
-  <label><input type="radio" name="keyboard" value="bharati"><span lang="sa">क</span> Bharati <small>Devanagari</small></label>
-  <label><input type="radio" name="keyboard" value="sharada"><span lang="kn">ಕ</span> Sharada <small>Kannada</small></label>
+  <label><input type="radio" name="keyboard" value="bharati"><span><svg viewBox="0 0 819 630" width="19.7" height="15.1" aria-hidden="true"><path d="M673 552H665L596 493Q631 452 656 404Q680 356 680 323Q680 297 666 284Q651 270 632 270Q611 270 584 284Q557 297 530 316Q503 335 481 352L482 630H472L392 576L393 417Q358 443 336 457Q313 471 294 476Q275 482 252 482Q201 482 160 455Q120 428 96 386Q73 345 73 304Q73 261 96 230Q119 199 156 182Q192 165 231 165Q282 165 324 192Q365 218 395 255L397 75H34L0 10V0H785L819 65V75H479L480 251Q513 228 544 212Q576 195 599 195Q617 195 642 206Q666 218 690 241Q713 264 728 298Q744 332 744 377Q744 423 726 464Q707 505 673 552ZM394 316V310Q368 282 332 262Q296 242 257 242Q214 242 180 268Q145 294 145 343Q145 381 165 400Q185 418 212 418Q236 418 266 402Q297 387 330 364Q363 341 394 316Z"/></svg></span> Bharati <small>Devanagari</small></label>
+  <label><input type="radio" name="keyboard" value="sharada"><span><svg viewBox="0 0 464 781" width="11.1" height="18.7" aria-hidden="true"><path d="M229 781Q175 781 134 759Q92 737 69 700Q46 662 46 616Q46 565 70 528Q95 490 134 468V474Q109 476 86 476Q63 477 28 477H1L5 410H197Q210 399 218 386Q225 373 225 354Q225 339 220 326Q216 313 210 305H267Q273 318 276 330Q280 343 280 357Q280 372 276 386Q273 399 268 410H459V477H438Q398 477 374 476Q351 476 326 474L325 468Q366 490 390 528Q414 565 414 616Q414 662 390 700Q367 737 326 759Q284 781 229 781ZM229 691Q272 691 299 677Q326 663 338 640Q351 616 351 588Q351 554 336 529Q321 504 294 490Q266 476 230 476Q191 476 164 490Q137 504 123 530Q109 555 109 588Q109 619 123 642Q137 665 164 678Q190 691 229 691ZM0 311 6 224H277Q327 224 351 218Q375 213 389 201Q412 181 412 143Q412 114 398 84Q384 55 357 27L393 0Q427 36 446 78Q464 120 464 166Q464 193 457 220Q450 246 428 268Q409 287 376 299Q344 311 273 311Z"/></svg></span> Sharada <small>Kannada</small></label>
   <label><input type="radio" name="keyboard" value=""><span>A</span> Off <small>Your own keyboard</small></label>
 </div>
 <p id="status" role="status"></p>

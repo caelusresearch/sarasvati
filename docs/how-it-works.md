@@ -114,6 +114,8 @@ load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the
   Backspace key event, so `type.js` sends one there.
 - Checked by hand on 2027-01-02 with CKEditor 5, CodeMirror 6, Draft.js, Lexical, Monaco, ProseMirror,
   Quill, React, Slate and TinyMCE. Monaco with `editContext` on (VS Code on the web) gets no text from it.
+- The popup's क and ಕ are outlines from Tiro Devanagari Sanskrit and Noto Serif Kannada, so it needs
+  neither font. Chrome draws the letter on the button in the computer's own font.
 - The icons are drawn from `online/favicon.svg` by `scripts/extension_icons.js`, and are tracked.
 
 ## Submitting to the Keyman repository (`scripts/keyman_submission.py`)
