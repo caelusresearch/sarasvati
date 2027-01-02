@@ -49,7 +49,7 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
     // The path is centred on (15, 12) by its drawn shape. These heights are
     // whole pixels at 32 px, the size sharp screens use, with equal space above and below the letter.
     const height = await heightOf(letter);
-    const letterHeight = id === 'bharati' ? 4 : 5;
+    const letterHeight = id === 'bharati' ? 3 : 4;
     for (const [theme, color, back] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
       const inset = theme === 'light' ? 1 : 0;
       const scale = 14 / 104;
