@@ -105,7 +105,8 @@ load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the
   site. So installing shows no warning about reading websites. Don't add host permissions without
   asking the maintainer. Frames from another site, such as embedded comment boxes, stay out of reach.
 - `background.js` remembers the keyboard of each tab until the browser closes, puts the script into
-  the page again after a move within the same site, and shows क or ಕ on the button.
+  the page again after a move within the same site, and shows its letter on the button,
+  drawn as in the popup but smaller, in place of the lotus.
 - `type.js` runs in the page. A vowel sign is added after its consonant and nothing is deleted, except
   for the few keys that replace a letter (ऋ to ॠ). Before changing the text it sends the
   `beforeinput` and `textInput` events of a real key, because editors such as Slate and Draft.js
@@ -115,11 +116,11 @@ load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the
 - Checked by hand on 2027-01-02 with CKEditor 5, CodeMirror 6, Draft.js, Lexical, Monaco, ProseMirror,
   Quill, React, Slate and TinyMCE. Monaco with `editContext` on (VS Code on the web) gets no text from it.
 - The popup's क and ಕ are outlines from Tiro Devanagari Sanskrit and Noto Serif Kannada, so it needs
-  neither font. Chrome draws the letter on the button in the computer's own font.
+  neither font.
 - The icon is the lotus in `icons/`, drawn as PNGs by `scripts/extension_icons.js` and tracked. Chrome
   can't choose an icon by theme (checked in Chromium 159), so the popup and `type.js` tell
-  `background.js` the theme, and it sets the icon: the lotus alone in the dark theme, and on a
-  dark tile otherwise, in the store, and until the first time. After the computer changes
+  `background.js` the theme, and it sets the icon: the lotus alone in the dark theme, and dark
+  blue on a white tile otherwise, in the store, and until the first time. After the computer changes
   theme, the icon follows the next time the popup opens or the keyboard is turned on, or at once
   while a page with the keyboard is open.
 

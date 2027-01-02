@@ -62,9 +62,19 @@ async function type(page, text) { for (const k of keys(text)) await press(page, 
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     return self.use(tab.id, k);
   }, keyboard);
-  const badge = () => worker.evaluate(async () => {
+  // Chrome doesn't tell which icon a tab has, so note what the extension sets.
+  await worker.evaluate(() => {
+    const set = chrome.action.setIcon.bind(chrome.action);
+    self.icons = {};
+    chrome.action.setIcon = (d) => { self.icons[d.tabId ?? 'all'] = d.path[16].match(/icons\/(.*)-16/)[1]; return set(d); };
+  });
+  const icon = () => worker.evaluate(async () => {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    return chrome.action.getBadgeText({ tabId: tab.id });
+    return self.icons[tab.id];
+  });
+  const title = () => worker.evaluate(async () => {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    return chrome.action.getTitle({ tabId: tab.id });
   });
   const value = (page, box) => page.locator(box).evaluate((el) => (el.value ?? el.textContent).replace(/\u00a0/g, ' '));
 
@@ -78,7 +88,7 @@ async function type(page, text) { for (const k of keys(text)) await press(page, 
 
   for (const layout of ['bharati', 'sharada']) {
     check('turns on', await use(layout), true);
-    check('badge', await badge(), layout === 'bharati' ? 'क' : 'ಕ');
+    check('letter on the button', await icon(), layout + '-light');
     // Leave out the numeric keypad, and Caps Lock and the extra key of European keyboards, which
     // an automated browser can't press.
     const tests = vectors[layout].filter((t) => !t.keys.some((k) => k[3] || /^(Numpad|Intl)/.test(k[1]))).slice(0, COUNT);
@@ -135,34 +145,34 @@ async function type(page, text) { for (const k of keys(text)) await press(page, 
   await page.waitForURL(site + 'second');
   await page.waitForTimeout(500);
   await typed('stays on within the site', '#textarea', 'k a', 'का');
-  check('badge within the site', await badge(), 'क');
+  check('letter within the site', await icon(), 'bharati-light');
   await page.goto(other);
   await page.waitForTimeout(500);
   await typed('off on another site', '#textarea', 'k a', 'ka');
-  check('no badge on another site', await badge(), '');
+  check('lotus on another site', [await icon(), await title()].join(), 'tile,Sarasvati keyboards');
   await page.goBack();
   await page.waitForTimeout(500);
   await page.evaluate(() => { document.getElementById('textarea').value = ''; });
-  await typed('Back to the first site agrees with the badge', '#textarea', 'k a', (await badge()) ? 'का' : 'ka');
+  await typed('Back to the first site agrees with the button', '#textarea', 'k a', / is on$/.test(await title()) ? 'का' : 'ka');
   await clickButton(page.url());
   await use('bharati');
   await use(null);
   await page.evaluate(() => { document.getElementById('textarea').value = ''; });
   await typed('turns off', '#textarea', 'k a', 'ka');
 
-  // The toolbar icon and the letter on it follow the theme.
-  const theme = () => worker.evaluate(async () => {
-    const [red] = await chrome.action.getBadgeBackgroundColor({});
-    return [(await chrome.storage.local.get('theme')).theme, red].join();
-  });
+  // The button follows the theme.
   await page.waitForTimeout(500);     // the popup opened above also reports its theme, the real one
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.waitForTimeout(300);
-  check('dark theme', await theme(), 'dark,180');
+  check('dark theme', await icon(), 'dark');
+  await use('sharada');
+  check('letter in the dark theme', await icon(), 'sharada-dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.waitForTimeout(300);
-  check('light theme', await theme(), 'light,7');
-  for (const path of ['dark', 'tile'].flatMap((t) => [16, 32, 48].map((s) => `icons/${t}-${s}.png`))) {
+  check('letter back in the light theme', await icon(), 'sharada-light');
+  await use(null);
+  check('light theme', await icon(), 'tile');
+  for (const path of ['dark', 'tile', 'bharati-light', 'bharati-dark', 'sharada-light', 'sharada-dark'].flatMap((t) => [16, 32, 48].map((s) => `icons/${t}-${s}.png`))) {
     check(path, await worker.evaluate(async (p) => (await fetch(chrome.runtime.getURL(p)).catch(() => ({}))).ok, path), true);
   }
 
