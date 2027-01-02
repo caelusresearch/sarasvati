@@ -106,8 +106,8 @@ load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the
   asking the maintainer. Frames from another site, such as embedded comment boxes, stay out of reach.
 - `background.js` remembers the keyboard of each tab until the browser closes, puts the script into
   the page again after a move within the same site, and shows its letter on the button,
-  drawn as in the popup but smaller, at the lower right of the lotus. It is part of the icon, because
-  Chrome draws its own badges in the computer's font.
+  drawn as in the popup, in place of the lotus. The lotus returns when the keyboard is off. A letter
+  beside the lotus was tried: at 16 px it can't be read.
 - `type.js` runs in the page. A vowel sign is added after its consonant and nothing is deleted, except
   for the few keys that replace a letter (ऋ to ॠ). Before changing the text it sends the
   `beforeinput` and `textInput` events of a real key, because editors such as Slate and Draft.js

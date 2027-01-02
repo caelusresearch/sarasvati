@@ -22,13 +22,6 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
     await page.screenshot({ path: path.join(root, 'extension', 'icons', `${name}-${size}.png`), omitBackground: true });
     await page.close();
   }
-  async function heightOf(d) {
-    const page = await browser.newPage();
-    await page.setContent(`<svg><path d="${d}"/></svg>`);
-    const height = await page.evaluate(() => document.querySelector('path').getBBox().height);
-    await page.close();
-    return height;
-  }
   const tile = (side, padding) => `padding:${side * padding}px;border-radius:${side * 0.22}px;background:#fff`;
   const small = read('sarasvati-icon-small');
   for (const size of [16, 32]) {
@@ -39,29 +32,26 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
   await draw('tile', 48, read('sarasvati-icon'), { scheme: 'light', tile: tile(48, 0.14) });
   // The store asks for a margin of 16 px around the 128 px icon.
   await draw('tile', 128, read('sarasvati-icon'), { scheme: 'light', margin: 16, tile: tile(96, 0.14) });
-  // While a keyboard is on, its letter from the popup sits at the lower right of the lotus, like a
-  // subscript. There is no room for the ripples under the lotus then, nor for dots behind the letter.
+  // The keyboard that is on: its rectangle from the popup in place of the lotus, in the same
+  // proportions. Every size has its own whole pixels for the line and the letter's height, so that
+  // the lines stay sharp and the space above and below the letter is equal. The path in the popup is
+  // centred on (15, 12) by its drawn shape.
   const popup = fs.readFileSync(path.join(root, 'extension', 'popup.html'), 'utf8');
-  const at = (dot, name) => Number(dot.match(new RegExp(` ${name}="([^"]+)"`))[1]);
-  const lotus = small.match(/<circle [^>]*>/g).filter((dot) => at(dot, 'cy') < 76);
+  const sizes = {
+    16: { line: 1, bharati: 5, sharada: 7 }, 32: { line: 2, bharati: 10, sharada: 12 }, 48: { line: 2, bharati: 15, sharada: 19 },
+  };
+  const heights = { bharati: 9.44, sharada: 11.72 };      // of the letters in the popup
   for (const id of ['bharati', 'sharada']) {
     const letter = popup.match(new RegExp(`value="${id}"><svg.*?<path d="([^"]+)"`))[1];
-    // The path is centred on (15, 12) by its drawn shape. These heights are
-    // whole pixels at 32 px, the size sharp screens use, with equal space above and below the letter.
-    const height = await heightOf(letter);
-    const letterHeight = id === 'bharati' ? 3 : 4;
-    for (const [theme, color, back] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
-      const inset = theme === 'light' ? 1 : 0;
-      const scale = 14 / 104;
-      const far = (dot, name) => inset + (at(dot, name) + 2 + at(dot, 'r')) * scale;
-      // Dots that the rectangle would cut are left out whole.
-      const petals = lotus.filter((dot) => far(dot, 'cx') < 5.6 || far(dot, 'cy') < 7.6).join('');
-      const svg = `<svg viewBox="0 0 16 16">
-        <rect width="16" height="16" rx="3.5" fill="${back}"/>
-        <g fill="${color}" transform="translate(${inset} ${inset}) scale(${scale}) translate(2 2)">${petals}</g>
-        <rect x="6.25" y="8.25" width="9.5" height="7.5" rx="2" fill="none" stroke="${color}" stroke-width=".5"/>
-        <path fill="${color}" transform="translate(11 12) scale(${letterHeight / height}) translate(-15 -12)" d="${letter}"/></svg>`;
-      for (const size of [16, 32, 48]) await draw(`${id}-${theme}`, size, svg);
+    for (const [theme, color, fill] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
+      for (const size of [16, 32, 48]) {
+        const { line, [id]: height } = sizes[size];
+        const tall = size * 13 / 16;
+        const top = Math.floor((size - tall) / 2);
+        await draw(`${id}-${theme}`, size, `<svg viewBox="0 0 ${size} ${size}">
+          <rect x="${line / 2}" y="${top + line / 2}" width="${size - line}" height="${tall - line}" rx="${size / 5}" fill="${fill}" stroke="${color}" stroke-width="${line}"/>
+          <path fill="${color}" transform="translate(${size / 2} ${top + tall / 2}) scale(${height / heights[id]}) translate(-15 -12)" d="${letter}"/></svg>`);
+      }
     }
   }
   await browser.close();

@@ -11,7 +11,7 @@ async function keyboardOf(tabId) {
   return (await chrome.storage.session.get(key(tabId)))[key(tabId)] || null;
 }
 
-// The button shows the lotus, with the letter of the keyboard that is on in the tab.
+// The button shows the letter of the keyboard that is on in the tab, otherwise the lotus.
 // Chrome can't pick an icon by theme itself, and this script can't see the theme. The popup and the
 // typing script can, and tell it here. The lotus on its tile, the manifest's icon, suits any toolbar.
 async function icon(id) {
