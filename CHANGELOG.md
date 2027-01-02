@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Added a Chrome extension (`extension/`), a test version: it types Bharati and Sharada straight
-  into web pages, only in the tabs where it is turned on. It isn't in the Chrome Web Store yet.
+- Added a browser extension (`extension/`): it types Bharati and Sharada straight into web pages, only
+  in the tabs where it is turned on. It is in the [Chrome Web Store](https://chromewebstore.google.com/detail/sarasvati-devanagari-and/dcfpebebcglcpebpdhgomhclipojajmg)
+  since 2 January 2027.
   The same package works in Microsoft Edge, so its messages don't name a browser. Firefox has a
   package of its own, built from the same files.
   Its privacy policy is at <https://sarasvati.caelusresearch.io/extension-privacy>.

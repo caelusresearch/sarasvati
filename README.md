@@ -8,7 +8,7 @@
 >
 > — Taittirīya Saṃhitā 1.1.5
 
-Keyboard layouts for **Devanagari** (Bharati) and **Kannada** (Sharada), for macOS and Windows.
+Keyboard layouts for **Devanagari** (Bharati) and **Kannada** (Sharada), for macOS, Windows and Chrome.
 Made by Vivekanand Pujar and published by [Caelus Research](https://caelusresearch.io/).
 
 Sharada is generated from Bharati: every key types the Kannada partner of what it types in
@@ -19,6 +19,7 @@ Bharati. One set of typing habits serves both scripts.
 | Script | Devanagari (Sanskrit, Hindi, Marathi, …) | Kannada |
 | macOS | native keyboard layout | native keyboard layout |
 | Windows | [Keyman](https://keyman.com) keyboard | [Keyman](https://keyman.com) keyboard |
+| Chrome | [extension](https://chromewebstore.google.com/detail/sarasvati-devanagari-and/dcfpebebcglcpebpdhgomhclipojajmg) | the same extension |
 
 ## Features
 
@@ -57,12 +58,12 @@ or [build them yourself](#building); the build puts them in `dist/`.
 To update, install the new `.kmp`. If Keyman doesn't offer to replace the old version,
 uninstall it first in **Keyman Configuration**.
 
-### Browser extension (test version)
+### Browser extension
 
-It types straight into web pages on any computer, with nothing else to install. It isn't in the
-browsers' stores yet, so build it (`npm run build:extension`, which needs only Python and npm) and load it:
+It types straight into web pages on any computer, with nothing else to install.
 
-1. Load it:
+1. Add it to Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/sarasvati-devanagari-and/dcfpebebcglcpebpdhgomhclipojajmg). Or build it yourself
+   (`npm run build:extension`, which needs only Python and npm) and load it:
    - In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and
      choose `build/extension/`.
    - In Firefox (140 or later), open `about:debugging#/runtime/this-firefox`, click **Load Temporary
