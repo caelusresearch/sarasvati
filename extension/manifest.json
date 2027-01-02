@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sarasvati: Devanagari and Kannada keyboards",
   "short_name": "Sarasvati",
-  "version": "0.1.10",
+  "version": "1.0.0",
   "description": "Type Devanagari (Bharati) and Kannada (Sharada) straight into web pages. It runs only in tabs where you turn it on.",
   "homepage_url": "https://caelusresearch.io/research/open-source/sarasvati/",
   "minimum_chrome_version": "123",

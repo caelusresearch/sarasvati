@@ -72,8 +72,8 @@ new page with files the browser kept from the old one.
   on-screen keyboard and the practice words in `words.js`. Browsers won't start a selection inside
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
 - The header, menu, theme button and footer copy caelusresearch.io, so the page reads as part of that
-  site. The menu links are written out in `index.html`: when the menu there changes, change it here
-  too. `theme.js` sets White, Night or Auto before the page paints.
+  site. The menu links are written out in `index.html` and `extension-privacy.html`: when the menu there
+  changes, change it in both. `theme.js` sets White, Night or Auto before the page paints.
 - Browsers don't scroll a text box to text that a script types, so `reveal` finds the cursor's line in
   an unseen copy of the text and scrolls to it.
 - Long text makes the box fill the window below the header. It keeps its own text size, but the text is the same.
@@ -116,6 +116,9 @@ load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the
   Backspace key event, so `type.js` sends one there.
 - Checked by hand on 2027-01-02 with CKEditor 5, CodeMirror 6, Draft.js, Lexical, Monaco, ProseMirror,
   Quill, React, Slate and TinyMCE. Monaco with `editContext` on (VS Code on the web) gets no text from it.
+- `online/extension-privacy.html` is the privacy policy that the store asks for, at
+  <https://sarasvati.caelusresearch.io/extension-privacy>. Change it, and its date, before publishing
+  a version that reads, keeps or sends anything else.
 - The popup's क and ಕ are outlines from Tiro Devanagari Sanskrit and Noto Serif Kannada, so it needs
   neither font.
 - The icon is the lotus in `icons/`, drawn as PNGs by `scripts/extension_icons.js` and tracked. Chrome
