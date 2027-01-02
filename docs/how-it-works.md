@@ -94,12 +94,24 @@ new page with files the browser kept from the old one.
 - The page keeps the text and settings in the browser's local storage and sends it nowhere. The fonts come from
   Google Fonts. It uses no inline scripts or styles, so a strict Content-Security-Policy works.
 
-## The Chrome extension (`extension/`)
+## The browser extension (`extension/`)
 
 Types into the text boxes of other websites. `npm run build:extension` writes `build/extension/`, to
 load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the files in
 `extension/`, plus `engine.js` and `layouts.js` from the online page. Microsoft Edge takes the same
 package, so text that people see shouldn't name Chrome.
+
+Firefox gets `build/extension-firefox/` and `build/sarasvati-extension-firefox.zip`. The files are the
+same, but `scripts/build_extension.py` changes the manifest: Firefox runs `background.js` as a script
+instead of a service worker, and wants an add-on ID, which must never change once published, and a
+statement that no data is collected. Three things differ there:
+
+- `activeTab` covers one page, not the site. After a link or a reload the keyboard is off and the
+  lotus is back, until the person turns it on again. Keeping it on would need host permissions.
+- Firefox sends `beforeinput` and `textInput` itself when an extension calls `execCommand`, so
+  `type.js` doesn't send them there; editors would otherwise hear each change twice.
+- There is no `editContext`, so Google Docs' hidden box is known by its frame's class. This is tested
+  only with a small copy of it, not in Google Docs itself.
 
 - **Access.** The only access to pages is `activeTab`: Chrome grants it for one tab when the person
   clicks the button or presses the shortcut there, and takes it back when the tab goes to another
@@ -163,6 +175,11 @@ Loads the extension into a real Chromium, turns it on with its button, and types
 sequences per layout into a text area, an input and a rich text box. It also checks passwords, frames,
 undo, moving within and between sites, and a small copy of how Google Docs listens. It needs
 `npm install --no-save playwright` and takes half a minute. Caps Lock and the numeric keypad aren't covered.
+
+### `npm run test:extension:firefox` (`tests/extension-firefox.js`)
+
+The same in a real Firefox, turned on with its toolbar button. It needs only Firefox and
+[geckodriver](https://github.com/mozilla/geckodriver), and runs on every pull request.
 
 ### Browser tests (`tests/web/`)
 

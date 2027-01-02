@@ -21,6 +21,8 @@
     "build:extension": "npm run --silent build:online && python3 scripts/build_extension.py",
     "pretest:extension": "npm run --silent build:extension && python3 tests/web/mkvectors.py build/web",
     "test:extension": "node tests/extension.js",
+    "pretest:extension:firefox": "npm run --silent pretest:extension",
+    "test:extension:firefox": "node tests/extension-firefox.js",
     "build:web": "scripts/build-web.sh",
     "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
   },

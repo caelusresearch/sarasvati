@@ -6,6 +6,7 @@ if (!globalThis.SARASVATI_TYPING) {
   const { SHIFT, OPTION, CAPS, press } = globalThis.SarasvatiEngine;
   const LAYOUTS = globalThis.SARASVATI_LAYOUTS;
   const MAC = /Mac/.test(navigator.platform);
+  const FIREFOX = chrome.runtime.getURL('').startsWith('moz-');
 
   let layout = null;      // null when the keyboard is off
   let pending = null;     // { target, state, text }: what the last key left waiting for a vowel
@@ -47,20 +48,25 @@ if (!globalThis.SARASVATI_TYPING) {
     return hidden || text.endsWith(layout.terminators[pending.state]) ? pending.state : -1;
   }
 
+  // Google Docs' hidden box, in browsers without EditContext.
+  const googleDocs = (el) => !!el.ownerDocument.defaultView?.frameElement?.classList.contains('docs-texteventtarget-iframe');
+
   // Makes one change the way the browser does for a real key. Editors such as Slate and Draft.js
   // make the change themselves when they hear of it, and cancel the event. execCommand does the
-  // rest and keeps undo working, but doesn't send these two events.
+  // rest and keeps undo working. In Firefox it also sends these two events when an extension calls
+  // it; in Chrome it doesn't.
   function edit(el, inputType, data) {
     typing = true;
     try {
       const init = { inputType, data, bubbles: true, cancelable: true, composed: true };
-      if (!el.dispatchEvent(new InputEvent('beforeinput', init))) return;
+      if (!FIREFOX && !el.dispatchEvent(new InputEvent('beforeinput', init))) return;
       if (data === null) {
         // Google Docs deletes only when it hears the Backspace key.
-        if (el.editContext) el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', code: 'Backspace', keyCode: 8, bubbles: true, cancelable: true, composed: true }));
+        if (el.editContext || googleDocs(el)) el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', code: 'Backspace', keyCode: 8, bubbles: true, cancelable: true, composed: true }));
         else document.execCommand('delete');
         return;
       }
+      if (FIREFOX) { document.execCommand('insertText', false, data); return; }
       const event = document.createEvent('TextEvent');
       event.initTextEvent('textInput', true, true, window, data);
       if (el.dispatchEvent(event)) document.execCommand('insertText', false, data);
