@@ -126,6 +126,14 @@ if (!globalThis.SARASVATI_TYPING) {
     if (e.persisted && chrome.runtime?.id) chrome.runtime.sendMessage({ ask: 'keyboard' }).then(use, () => {});
   });
 
+  // Tell background.js which icon suits the browser's theme.
+  if (window === top) {
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const tell = () => { if (chrome.runtime?.id) chrome.runtime.sendMessage({ ask: 'theme', theme: dark.matches ? 'dark' : 'light' }).catch(() => {}); };
+    dark.addEventListener('change', tell);
+    tell();
+  }
+
   // Called again when the page gains a frame, so a key waiting for its vowel must survive that.
   const use = (id) => {
     const next = LAYOUTS[id] || null;

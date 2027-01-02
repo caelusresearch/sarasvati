@@ -150,6 +150,22 @@ async function type(page, text) { for (const k of keys(text)) await press(page, 
   await page.evaluate(() => { document.getElementById('textarea').value = ''; });
   await typed('turns off', '#textarea', 'k a', 'ka');
 
+  // The toolbar icon and the letter on it follow the theme.
+  const theme = () => worker.evaluate(async () => {
+    const [red] = await chrome.action.getBadgeBackgroundColor({});
+    return [(await chrome.storage.local.get('theme')).theme, red].join();
+  });
+  await page.waitForTimeout(500);     // the popup opened above also reports its theme, the real one
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForTimeout(300);
+  check('dark theme', await theme(), 'dark,180');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForTimeout(300);
+  check('light theme', await theme(), 'light,7');
+  for (const path of ['dark', 'tile'].flatMap((t) => [16, 32, 48].map((s) => `icons/${t}-${s}.png`))) {
+    check(path, await worker.evaluate(async (p) => (await fetch(chrome.runtime.getURL(p)).catch(() => ({}))).ok, path), true);
+  }
+
   const popup = await context.newPage();
   const errors = [];
   popup.on('pageerror', (e) => errors.push(e.message));

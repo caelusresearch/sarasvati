@@ -1,5 +1,10 @@
 // The window under the toolbar button: pick the keyboard for the current tab.
 'use strict';
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const tellTheme = () => chrome.runtime.sendMessage({ ask: 'theme', theme: dark.matches ? 'dark' : 'light' });
+dark.addEventListener('change', tellTheme);
+tellTheme();
+
 (async () => {
   const status = document.getElementById('status');
   const radios = [...document.querySelectorAll('input')];

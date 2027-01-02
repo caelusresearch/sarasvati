@@ -25,6 +25,7 @@ Key placement is decided by the maintainer: propose options with their trade-off
   Its PDFs are tracked: rerun `scripts/build_pdfs.js` after changing a layout or a sample word.
 - `extension/`: the Chrome extension (Manifest V3). `npm run build:extension` adds the online page's
   `engine.js` and `layouts.js`. Keep its permissions to `activeTab`, `scripting` and `storage`.
+- `icons/`: the Sarasvati lotus as SVG. `scripts/extension_icons.js` draws the extension's icons from it.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
 - `keyboards/<id>/`: Keyman projects. Only the metadata (`.kpj`, `.kps`, readme/welcome pages,
   README, HISTORY, LICENSE) is tracked.
