@@ -22,6 +22,13 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
     await page.screenshot({ path: path.join(root, 'extension', 'icons', `${name}-${size}.png`), omitBackground: true });
     await page.close();
   }
+  async function heightOf(d) {
+    const page = await browser.newPage();
+    await page.setContent(`<svg><path d="${d}"/></svg>`);
+    const height = await page.evaluate(() => document.querySelector('path').getBBox().height);
+    await page.close();
+    return height;
+  }
   const tile = (side, padding) => `padding:${side * padding}px;border-radius:${side * 0.22}px;background:#fff`;
   const small = read('sarasvati-icon-small');
   for (const size of [16, 32]) {
@@ -35,17 +42,25 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
   // While a keyboard is on, its letter from the popup sits at the lower right of the lotus, like a
   // subscript. There is no room for the ripples under the lotus then, nor for dots behind the letter.
   const popup = fs.readFileSync(path.join(root, 'extension', 'popup.html'), 'utf8');
-  const petals = small.match(/<circle [^>]*>/g).filter((dot) => Number(dot.match(/cy="([^"]+)"/)[1]) < 76).join('');
+  const at = (dot, name) => Number(dot.match(new RegExp(` ${name}="([^"]+)"`))[1]);
+  const lotus = small.match(/<circle [^>]*>/g).filter((dot) => at(dot, 'cy') < 76);
   for (const id of ['bharati', 'sharada']) {
     const letter = popup.match(new RegExp(`value="${id}"><svg.*?<path d="([^"]+)"`))[1];
+    // The path is centred on (15, 12) by its drawn shape. These heights are
+    // whole pixels at 32 px, the size sharp screens use, with equal space above and below the letter.
+    const height = await heightOf(letter);
+    const letterHeight = id === 'bharati' ? 4 : 5;
     for (const [theme, color, back] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
       const inset = theme === 'light' ? 1 : 0;
+      const scale = 14 / 104;
+      const far = (dot, name) => inset + (at(dot, name) + 2 + at(dot, 'r')) * scale;
+      // Dots that the rectangle would cut are left out whole.
+      const petals = lotus.filter((dot) => far(dot, 'cx') < 5.6 || far(dot, 'cy') < 7.6).join('');
       const svg = `<svg viewBox="0 0 16 16">
-        <mask id="hole"><rect width="16" height="16" fill="#fff"/><rect x="5.25" y="7.25" width="11.5" height="9.5" rx="2.75"/></mask>
         <rect width="16" height="16" rx="3.5" fill="${back}"/>
-        <g mask="url(#hole)"><g fill="${color}" transform="translate(${inset} ${inset}) scale(${14 / 104}) translate(2 2)">${petals}</g></g>
+        <g fill="${color}" transform="translate(${inset} ${inset}) scale(${scale}) translate(2 2)">${petals}</g>
         <rect x="6.25" y="8.25" width="9.5" height="7.5" rx="2" fill="none" stroke="${color}" stroke-width=".5"/>
-        <path fill="${color}" stroke="${color}" stroke-width=".25" transform="translate(11 12) scale(.52) translate(-15 -12)" d="${letter}"/></svg>`;
+        <path fill="${color}" transform="translate(11 12) scale(${letterHeight / height}) translate(-15 -12)" d="${letter}"/></svg>`;
       for (const size of [16, 32, 48]) await draw(`${id}-${theme}`, size, svg);
     }
   }
