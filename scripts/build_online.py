@@ -63,19 +63,20 @@ def table(kb: KL.Keyboard) -> dict:
 
 
 def version_links(out: str) -> None:
-    """Add a hash of each script and style file to its link in index.html.
+    """Add a hash of each script and style file to its link in the pages.
 
     Browsers keep these files for hours, so without it an update shows the new page with old files.
     """
     def link(m: re.Match) -> str:
         with open(os.path.join(out, m[2]), "rb") as f:
             return f'{m[1]}"{m[2]}?v={hashlib.sha256(f.read()).hexdigest()[:10]}"'
-    path = os.path.join(out, "index.html")
-    with open(path, encoding="utf-8") as f:
-        page = f.read()
-    page = re.sub(r'(src=|href=)"([\w-]+\.(?:js|css|pdf))"', link, page)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(page)
+    for name in ("index.html", "extension-privacy.html"):
+        path = os.path.join(out, name)
+        with open(path, encoding="utf-8") as f:
+            page = f.read()
+        page = re.sub(r'(src=|href=)"([\w-]+\.(?:js|css|pdf))"', link, page)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
 
 
 def main(argv: list[str]) -> None:

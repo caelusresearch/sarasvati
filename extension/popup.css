@@ -1,0 +1,24 @@
+/* The colours of the online page (online/style.css). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #17161a); --text: light-dark(#141414, #ddd8cf); --muted: light-dark(#6b6b70, #9a948a);
+  --border: light-dark(#d5d5da, #3d3a44); --hover: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .06));
+  --brand: light-dark(#070d59, #b4c2f4); --accent: light-dark(#2a379e, #a7b6f3);
+}
+* { box-sizing: border-box }
+body { width: 300px; margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif }
+h1 { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted) }
+label { display: flex; min-height: 46px; align-items: center; gap: 10px; margin-bottom: 6px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer }
+label:hover { background: var(--hover) }
+label:has(:checked) { padding: 7px 11px; border: 2px solid var(--accent) }
+/* The arrow keys select as they move, so the selected row's border also shows the focus. */
+label:has(:focus-visible:not(:checked)) { outline: 2px solid var(--accent); outline-offset: 2px }
+input { position: absolute; opacity: 0 }
+label svg { flex: none; width: 30px; height: 24px; fill: var(--brand) }
+label rect { fill: none; stroke: var(--brand); stroke-width: 1.5 }
+small { margin-left: auto; font-size: 12px; color: var(--muted) }
+p { margin: 10px 0 0 }
+p:empty { display: none }
+kbd { padding: 1px 6px; border: 1px solid var(--border); border-radius: 4px; font: inherit; font-size: 12px }
+a { color: var(--accent) }
+.quiet { font-size: 12px; color: var(--muted) }

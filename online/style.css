@@ -150,3 +150,11 @@ dialog .actions { justify-content: flex-end }
   .key small { display: none } .key i { right: 3px; top: 3px; font-size: 13px }
   .key { border-radius: 5px } .key.named b { font-size: 9px }
 }
+
+/* extension-privacy.html */
+.policy { padding-block: 20px 48px }
+.policy > * { max-width: 68ch }
+.policy h2 { font-size: 19px; margin: 30px 0 6px }
+.policy p, .policy ul { margin: 0 0 12px }
+.policy ul { padding-left: 22px }
+.policy a { color: var(--accent) }

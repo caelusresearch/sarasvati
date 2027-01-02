@@ -72,8 +72,8 @@ new page with files the browser kept from the old one.
   on-screen keyboard and the practice words in `words.js`. Browsers won't start a selection inside
   a cluster such as स्त, so when a vowel joins one, `replace` retypes the whole word.
 - The header, menu, theme button and footer copy caelusresearch.io, so the page reads as part of that
-  site. The menu links are written out in `index.html`: when the menu there changes, change it here
-  too. `theme.js` sets White, Night or Auto before the page paints.
+  site. The menu links are written out in `index.html` and `extension-privacy.html`: when the menu there
+  changes, change it in both. `theme.js` sets White, Night or Auto before the page paints.
 - Browsers don't scroll a text box to text that a script types, so `reveal` finds the cursor's line in
   an unseen copy of the text and scrolls to it.
 - Long text makes the box fill the window below the header. It keeps its own text size, but the text is the same.
@@ -93,6 +93,40 @@ new page with files the browser kept from the old one.
   numeric keypad is left to the browser.
 - The page keeps the text and settings in the browser's local storage and sends it nowhere. The fonts come from
   Google Fonts. It uses no inline scripts or styles, so a strict Content-Security-Policy works.
+
+## The Chrome extension (`extension/`)
+
+Types into the text boxes of other websites. `npm run build:extension` writes `build/extension/`, to
+load in Chrome, and `build/sarasvati-extension.zip`, to upload to the store: the files in
+`extension/`, plus `engine.js` and `layouts.js` from the online page.
+
+- **Access.** The only access to pages is `activeTab`: Chrome grants it for one tab when the person
+  clicks the button or presses the shortcut there, and takes it back when the tab goes to another
+  site. So installing shows no warning about reading websites. Don't add host permissions without
+  asking the maintainer. Frames from another site, such as embedded comment boxes, stay out of reach.
+- `background.js` remembers the keyboard of each tab until the browser closes, puts the script into
+  the page again after a move within the same site, and shows its letter on the button,
+  drawn as in the popup, in place of the lotus. The lotus returns when the keyboard is off. A letter
+  beside the lotus was tried: at 16 px it can't be read.
+- `type.js` runs in the page. A vowel sign is added after its consonant and nothing is deleted, except
+  for the few keys that replace a letter (ऋ to ॠ). Before changing the text it sends the
+  `beforeinput` and `textInput` events of a real key, because editors such as Slate and Draft.js
+  make the change themselves; otherwise `execCommand` makes it, which keeps undo working.
+- Google Docs catches keys in a hidden box. It takes text from `beforeinput`, but deletes only on a
+  Backspace key event, so `type.js` sends one there.
+- Checked by hand on 2027-01-02 with CKEditor 5, CodeMirror 6, Draft.js, Lexical, Monaco, ProseMirror,
+  Quill, React, Slate and TinyMCE. Monaco with `editContext` on (VS Code on the web) gets no text from it.
+- `online/extension-privacy.html` is the privacy policy that the store asks for, at
+  <https://sarasvati.caelusresearch.io/extension-privacy>. Change it, and its date, before publishing
+  a version that reads, keeps or sends anything else.
+- The popup's क and ಕ are outlines from Tiro Devanagari Sanskrit and Noto Serif Kannada, so it needs
+  neither font.
+- The icon is the lotus in `icons/`, drawn as PNGs by `scripts/extension_icons.js` and tracked. Chrome
+  can't choose an icon by theme (checked in Chromium 159), so the popup and `type.js` tell
+  `background.js` the theme, and it sets the icon: the lotus alone in the dark theme, and dark
+  blue on a white tile otherwise, in the store, and until the first time. After the computer changes
+  theme, the icon follows the next time the popup opens or the keyboard is turned on, or at once
+  while a page with the keyboard is open.
 
 ## Submitting to the Keyman repository (`scripts/keyman_submission.py`)
 
@@ -121,6 +155,13 @@ Builds the online page, then checks its typing engine against the macOS simulato
 sequences per layout, and that the keys listed for each practice word type that word. It doesn't
 open a browser: after changing `page.js`, also type conjuncts with vowels (स्ते, ಸ್ಕಾ) by hand.
 `npm run serve` serves the page at <http://localhost:8765/build/online/>.
+
+### `npm run test:extension` (`tests/extension.js`)
+
+Loads the extension into a real Chromium, turns it on with its button, and types about 230 of the same
+sequences per layout into a text area, an input and a rich text box. It also checks passwords, frames,
+undo, moving within and between sites, and a small copy of how Google Docs listens. It needs
+`npm install --no-save playwright` and takes half a minute. Caps Lock and the numeric keypad aren't covered.
 
 ### Browser tests (`tests/web/`)
 
