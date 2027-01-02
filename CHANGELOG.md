@@ -4,7 +4,8 @@
 
 - Added a Chrome extension (`extension/`), a test version: it types Bharati and Sharada straight
   into web pages, only in the tabs where it is turned on. It isn't in the Chrome Web Store yet.
-  The same package works in Microsoft Edge, so its messages don't name a browser.
+  The same package works in Microsoft Edge, so its messages don't name a browser. Firefox has a
+  package of its own, built from the same files.
   Its privacy policy is at <https://sarasvati.caelusresearch.io/extension-privacy>.
 - Added an online typing page for both keyboards (`online/`), at
   <https://sarasvati.caelusresearch.io>, with PDFs to download: the Bharati layout, the

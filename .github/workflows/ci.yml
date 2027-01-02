@@ -26,6 +26,16 @@ jobs:
       - run: npm run test:online
       - run: npm run build:extension
 
+  firefox:
+    name: Extension in Firefox
+    runs-on: ubuntu-latest      # comes with Firefox and geckodriver
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: npm run test:extension:firefox
+
   build:
     name: Full build
     runs-on: macos-latest

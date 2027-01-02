@@ -23,7 +23,8 @@ Key placement is decided by the maintainer: propose options with their trade-off
 - `online/`: the online typing page, https://sarasvati.caelusresearch.io (Cloudflare Pages);
   `scripts/build_online.py` adds the layouts and writes `build/online/`.
   Its PDFs are tracked: rerun `scripts/build_pdfs.js` after changing a layout or a sample word.
-- `extension/`: the Chrome extension (Manifest V3). `npm run build:extension` adds the online page's
+- `extension/`: the browser extension (Manifest V3) for Chrome and Edge; `scripts/build_extension.py` adapts
+  its manifest for Firefox. `npm run build:extension` adds the online page's
   `engine.js` and `layouts.js`. Keep its permissions to `activeTab`, `scripting` and `storage`.
 - `icons/`: the Sarasvati lotus as SVG. `scripts/extension_icons.js` draws the extension's icons from it.
 - `scripts/`: generators and build helpers. `tests/`: model test and browser tests.
@@ -44,8 +45,9 @@ npm run build        # = ./build.sh: everything into build/ and dist/
 npm test             # tests/verify.py: Mac vs Keyman model, 20k sequences per layout
 npm run build:online # online typing page into build/online/
 npm run test:online  # builds it, then its engine vs the Mac model: 800 sequences per layout
-npm run build:extension # Chrome extension into build/extension/ and a .zip for the store
+npm run build:extension # extension into build/extension/ and build/extension-firefox/, each with a .zip for the store
 npm run test:extension  # the same, then types in a real Chromium (needs playwright)
+npm run test:extension:firefox # the same in a real Firefox (needs geckodriver); CI runs it
 npm run build:web    # KeymanWeb build + 800 test vectors per keyboard into build/web/
 npm run serve        # serves the repository at http://localhost:8765 for the browser tests
 ```
