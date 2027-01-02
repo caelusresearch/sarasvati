@@ -32,16 +32,21 @@ const read = (name) => fs.readFileSync(path.join(root, 'icons', name + '.svg'), 
   await draw('tile', 48, read('sarasvati-icon'), { scheme: 'light', tile: tile(48, 0.14) });
   // The store asks for a margin of 16 px around the 128 px icon.
   await draw('tile', 128, read('sarasvati-icon'), { scheme: 'light', margin: 16, tile: tile(96, 0.14) });
-  // The keyboard that is on: the popup's letter in its rectangle, for the toolbar. The rectangle is
-  // 16 wide, as much as Chrome shows, and the letter is a little larger in it so that it can be read.
+  // While a keyboard is on, its letter from the popup sits at the lower right of the lotus, like a
+  // subscript. There is no room for the ripples under the lotus then, nor for dots behind the letter.
   const popup = fs.readFileSync(path.join(root, 'extension', 'popup.html'), 'utf8');
+  const petals = small.match(/<circle [^>]*>/g).filter((dot) => Number(dot.match(/cy="([^"]+)"/)[1]) < 76).join('');
   for (const id of ['bharati', 'sharada']) {
     const letter = popup.match(new RegExp(`value="${id}"><svg.*?<path d="([^"]+)"`))[1];
-    for (const [theme, color, fill] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
-      // At 16 px the lines must fall on whole pixels to stay sharp.
-      const svg = (size) => `<svg viewBox="0 0 16 16"><rect x=".5" y="${size === 16 ? 1.5 : 2}" width="15" height="${size === 16 ? 13 : 12}" rx="3.25" fill="${fill}" stroke="${color}"/>
-        <path fill="${color}" transform="translate(8 8) scale(.68) translate(-15 -12)" d="${letter}"/></svg>`;
-      for (const size of [16, 32, 48]) await draw(`${id}-${theme}`, size, svg(size));
+    for (const [theme, color, back] of [['light', '#070d59', '#fff'], ['dark', '#b4c2f4', 'none']]) {
+      const inset = theme === 'light' ? 1 : 0;
+      const svg = `<svg viewBox="0 0 16 16">
+        <mask id="hole"><rect width="16" height="16" fill="#fff"/><rect x="5.25" y="7.25" width="11.5" height="9.5" rx="2.75"/></mask>
+        <rect width="16" height="16" rx="3.5" fill="${back}"/>
+        <g mask="url(#hole)"><g fill="${color}" transform="translate(${inset} ${inset}) scale(${14 / 104}) translate(2 2)">${petals}</g></g>
+        <rect x="6.25" y="8.25" width="9.5" height="7.5" rx="2" fill="none" stroke="${color}" stroke-width=".5"/>
+        <path fill="${color}" stroke="${color}" stroke-width=".25" transform="translate(11 12) scale(.52) translate(-15 -12)" d="${letter}"/></svg>`;
+      for (const size of [16, 32, 48]) await draw(`${id}-${theme}`, size, svg);
     }
   }
   await browser.close();
